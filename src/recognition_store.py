@@ -13,6 +13,7 @@ from fastapi import HTTPException
 RETENTION_SECONDS = 24 * 60 * 60
 UPLOAD_LEASE_SECONDS = 120
 UPLOAD_ROUTE = "/api/v1/images"
+RECOGNITION_ROUTE = "/api/v1/recognitions"
 
 
 def api_error(status: int, code: str, message: str) -> HTTPException:
@@ -46,6 +47,12 @@ class UploadStore:
                     content BLOB NOT NULL,
                     expires_at INTEGER NOT NULL
                 );
+                CREATE TABLE IF NOT EXISTS recognitions (
+                    recognition_id TEXT PRIMARY KEY,
+                    session_id TEXT NOT NULL REFERENCES sessions ON DELETE CASCADE,
+                    response_json TEXT NOT NULL,
+                    expires_at INTEGER NOT NULL
+                );
                 CREATE TABLE IF NOT EXISTS idempotency (
                     session_id TEXT NOT NULL REFERENCES sessions ON DELETE CASCADE,
                     route TEXT NOT NULL,
@@ -74,6 +81,7 @@ class UploadStore:
         with self.connect() as db:
             db.execute("DELETE FROM sessions WHERE expires_at <= ?", (now,))
             db.execute("DELETE FROM images WHERE expires_at <= ?", (now,))
+            db.execute("DELETE FROM recognitions WHERE expires_at <= ?", (now,))
             db.execute("DELETE FROM idempotency WHERE expires_at <= ?", (now,))
 
     def create_session(self):
@@ -103,9 +111,9 @@ class UploadStore:
             raise api_error(401, "SESSION_INVALID", "会话无效或已过期，请重新开始。")
         return session
 
-    def reserve_upload(self, session, key: str, request_hash: str):
+    def reserve(self, session, route: str, key: str, request_hash: str):
         now = int(time())
-        lookup = (session["session_id"], UPLOAD_ROUTE, key)
+        lookup = (session["session_id"], route, key)
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
             if session["expires_at"] <= now:
@@ -136,7 +144,8 @@ class UploadStore:
             )
         return attempt, None
 
-    def finish_upload(self, session, key, attempt, status, response, images):
+    @contextmanager
+    def finish(self, session, route, key, attempt, status, response):
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
             now = int(time())
@@ -149,11 +158,15 @@ class UploadStore:
                 SET status = ?, response_json = ?
                 WHERE session_id = ? AND route = ? AND key = ? AND attempt = ? AND status IS NULL
                 """,
-                (status, json.dumps(response, ensure_ascii=False), session["session_id"], UPLOAD_ROUTE, key, attempt),
+                (status, json.dumps(response, ensure_ascii=False), session["session_id"], route, key, attempt),
             )
             if result.rowcount != 1:
                 raise api_error(409, "REQUEST_IN_PROGRESS", "另一请求正在处理这次提交，请稍后再试。")
 
+            yield db
+
+    def finish_upload(self, session, key, attempt, status, response, images):
+        with self.finish(session, UPLOAD_ROUTE, key, attempt, status, response) as db:
             db.executemany(
                 """
                 INSERT INTO images (
@@ -166,3 +179,29 @@ class UploadStore:
                     for image_id, part, media_type, content, expires_at in images
                 ),
             )
+
+    def images_for(self, session, image_ids):
+        placeholders = ", ".join("?" for _ in image_ids)
+        with self.connect() as db:
+            rows = db.execute(
+                f"""
+                SELECT image_id, part, media_type, content, expires_at FROM images
+                WHERE session_id = ? AND expires_at > ? AND image_id IN ({placeholders})
+                """,
+                (session["session_id"], int(time()), *image_ids),
+            ).fetchall()
+        by_id = {row["image_id"]: row for row in rows}
+        if len(by_id) != len(image_ids):
+            raise api_error(404, "NOT_FOUND", "图片不可用，请重新选图。")
+        return [by_id[image_id] for image_id in image_ids]
+
+    def finish_recognition(self, session, key, attempt, status, response, expires_at):
+        with self.finish(session, RECOGNITION_ROUTE, key, attempt, status, response) as db:
+            if status == 200:
+                if expires_at <= int(time()):
+                    raise api_error(404, "NOT_FOUND", "图片不可用，请重新选图。")
+                db.execute(
+                    "INSERT INTO recognitions VALUES (?, ?, ?, ?)",
+                    (response["data"]["recognition_id"], session["session_id"],
+                     json.dumps(response["data"], ensure_ascii=False), expires_at),
+                )

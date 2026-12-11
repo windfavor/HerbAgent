@@ -22,7 +22,7 @@ python -m venv .venv
 
 打开 [多图预览](http://127.0.0.1:8000/demo/preview)，选择 1–3 张测试图片，填写部位，阅读授权说明后提交。页面创建匿名会话并调用正式上传接口，成功后按顺序显示图片 ID、部位和到期时间。浏览器只在本页内存保存会话令牌。
 
-净化后的图片保存在本机 SQLite，默认路径为 `.herbagent/runtime.sqlite3`，也可用环境变量 `HERBAGENT_DB_PATH` 指定。服务启动和运行期间会清理过期记录。当前页面用于验证本地上传，云端模型和 Android 真机验收见 [任务表](shared/tasks.md#t06)。
+净化后的图片保存在本机 SQLite，默认路径为 `.herbagent/runtime.sqlite3`，也可用环境变量 `HERBAGENT_DB_PATH` 指定。服务启动和运行期间会清理过期记录。本地上传后可点「确认外发并复核」。图文服务未配置时，页面会提示不可用并保留上传结果。模型、药材快照和小样要求见 [T06 交接记录](shared/change-vision.md#api-03-云端复核接线)。
 
 ## 阅读顺序
 

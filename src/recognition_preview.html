@@ -23,6 +23,14 @@
   </fieldset>
   <button id="upload" type="button">提交图片</button>
   <pre id="upload-result" aria-live="polite"></pre>
+  <section id="cloud-review" hidden>
+    <h2>云端复核</h2>
+    <label for="review-notes">补充观察（可选，最多 300 字）</label>
+    <textarea id="review-notes" maxlength="300"></textarea>
+    <button id="review" type="button">确认外发并复核</button>
+    <p id="review-status" role="status"></p>
+    <pre id="review-result"></pre>
+  </section>
 
   <template id="photo-card">
     <li>
@@ -103,6 +111,7 @@
     picker.addEventListener("change", () => {
       pending = null;
       uploadResult.textContent = "";
+      resetReview();
     });
 
     cloudConsent.addEventListener("change", () => {
@@ -122,6 +131,7 @@
         return;
       }
 
+      resetReview();
       const parts = partFields.map(field => field.value);
       uploadButton.disabled = true;
       uploadFields.disabled = true;
@@ -167,6 +177,10 @@
         uploadResult.textContent = response.ok
           ? JSON.stringify(result.data, null, 2)
           : result.message || "上传失败，请重试。";
+        if (response.ok) {
+          reviewImages = result.data.images;
+          cloudReview.hidden = false;
+        }
       } catch {
         uploadResult.textContent = "连接中断。保持当前选图和部位，再点一次即可重试。";
       } finally {
@@ -175,6 +189,77 @@
       }
     });
 
+    const cloudReview = document.querySelector("#cloud-review");
+    const reviewButton = document.querySelector("#review");
+    const reviewNotes = document.querySelector("#review-notes");
+    const reviewStatus = document.querySelector("#review-status");
+    const reviewResult = document.querySelector("#review-result");
+    let reviewImages = [];
+    let pendingReview = null;
+
+    function resetReview() {
+      reviewImages = [];
+      pendingReview = null;
+      cloudReview.hidden = true;
+      reviewStatus.textContent = "";
+      reviewResult.textContent = "";
+    }
+
+    reviewButton.addEventListener("click", async () => {
+      if (!reviewImages.length || !session || Date.parse(session.expires_at) <= Date.now()) {
+        reviewStatus.textContent = "图片会话已失效，请重新提交图片。";
+        return;
+      }
+      if (!cloudConsent.checked) {
+        reviewStatus.textContent = "图片外发授权已取消，请重新确认授权。";
+        return;
+      }
+      if (!window.confirm("复核会将净化后的图片、拍摄部位和补充内容发送给已配置的第三方图文模型。是否同意？")) {
+        return;
+      }
+
+      const notes = Array.from(reviewNotes.value).slice(0, 300).join("");
+      if (!pendingReview || pendingReview.notes !== notes) {
+        pendingReview = {key: crypto.randomUUID(), notes};
+      }
+
+      uploadFields.disabled = true;
+      uploadButton.disabled = true;
+      reviewNotes.disabled = true;
+      reviewButton.disabled = true;
+      reviewStatus.textContent = "正在进行云端复核…";
+      try {
+        const response = await fetch("/api/v1/recognitions", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${session.access_token}`,
+            "Idempotency-Key": pendingReview.key,
+          },
+          body: JSON.stringify({
+            session_id: session.session_id,
+            image_ids: reviewImages.map(image => image.image_id),
+            notes,
+            consent_cloud: true,
+          }),
+        });
+        const result = await response.json();
+        if (result.code !== "REQUEST_IN_PROGRESS") pendingReview = null;
+        if (response.ok) {
+          reviewStatus.textContent = "复核完成，以下候选供科普查询。";
+          reviewResult.textContent = JSON.stringify(result.data, null, 2);
+        } else {
+          reviewStatus.textContent = result.message || "复核失败，请稍后再试。";
+        }
+      } catch {
+        reviewStatus.textContent = "连接中断。保留选图和补充内容，再次确认即可重试。";
+      } finally {
+        uploadFields.disabled = false;
+        uploadButton.disabled = false;
+        reviewNotes.disabled = false;
+        reviewButton.disabled = false;
+      }
+    });
   </script>
 </body>
 </html>

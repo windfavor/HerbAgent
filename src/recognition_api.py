@@ -13,11 +13,16 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
 from fastapi.routing import APIRoute
+from pydantic import ValidationError
 from starlette.datastructures import UploadFile
 from starlette.formparsers import MultiPartException, MultiPartParser
 
 from recognition_images import MAX_IMAGE_BYTES, PARTS, read_image_bytes, validate_image
-from recognition_store import RETENTION_SECONDS, UploadStore, api_error, iso_time
+from recognition_cloud import RecognitionRequest, build_recognition, validated_local
+from recognition_store import (
+    RECOGNITION_ROUTE, RETENTION_SECONDS, UPLOAD_ROUTE, UploadStore, api_error, iso_time,
+)
+from recognition_vision import PROVIDER_TIMEOUT, GraphSnapshot, VisionSettings, call_vision
 
 logger = logging.getLogger(__name__)
 MAX_UPLOAD_BODY = 3 * MAX_IMAGE_BYTES + 64 * 1024
@@ -120,8 +125,7 @@ def form_fields(form):
     return sessions[0], consents[0] == "true", files, parts
 
 
-@router.post("/images", status_code=201)
-async def upload_images(request: Request):
+async def private_submission(request):
     store = request.app.state.upload_store
     scheme, _, token = request.headers.get("authorization", "").partition(" ")
     if scheme.lower() != "bearer" or not token or len(token.split()) != 1 or token.strip() != token:
@@ -131,6 +135,12 @@ async def upload_images(request: Request):
     keys = request.headers.getlist("idempotency-key")
     if len(keys) != 1 or not keys[0].strip():
         raise api_error(400, "INVALID_ARGUMENT", "请提供一个提交编号。")
+    return store, session, keys[0]
+
+
+@router.post("/images", status_code=201)
+async def upload_images(request: Request):
+    store, session, key = await private_submission(request)
     if request.headers.get("content-type", "").split(";", 1)[0].strip().lower() != "multipart/form-data":
         raise api_error(400, "INVALID_ARGUMENT", "请用表单提交图片。")
 
@@ -150,7 +160,7 @@ async def upload_images(request: Request):
         if not consent:
             raise api_error(403, "CLOUD_CONSENT_REQUIRED", "请先确认是否同意云端复核。")
         result = await run_in_threadpool(
-            save_batch, store, session, keys[0], files, parts, request.state.trace_id,
+            save_batch, store, session, key, files, parts, request.state.trace_id,
         )
     finally:
         await form.close()
@@ -162,7 +172,7 @@ def save_batch(store, session, key, files, parts, trace_id):
     fingerprint = [[part, media_type, sha256(content).hexdigest()]
                    for part, (media_type, content) in zip(parts, loaded)]
     request_hash = sha256(json.dumps(fingerprint).encode()).hexdigest()
-    attempt, previous = store.reserve_upload(session, key, request_hash)
+    attempt, previous = store.reserve(session, UPLOAD_ROUTE, key, request_hash)
     if previous is not None:
         return previous
 
@@ -187,3 +197,54 @@ def save_batch(store, session, key, files, parts, trace_id):
 
     store.finish_upload(session, key, attempt, status, response, images)
     return status, response
+
+
+@router.post("/recognitions")
+async def recognize_images(request: Request):
+    store, session, key = await private_submission(request)
+    if request.headers.get("content-type", "").split(";", 1)[0].strip().lower() != "application/json":
+        raise api_error(400, "INVALID_ARGUMENT", "请用 JSON 提交复核请求。")
+    try:
+        body = b"".join([chunk async for chunk in limited_body(request, 16 * 1024)])
+        job = RecognitionRequest.model_validate_json(body)
+    except ValidationError as error:
+        raise api_error(400, "INVALID_ARGUMENT", "复核参数不符合接口契约。") from error
+
+    if len(set(job.image_ids)) != len(job.image_ids):
+        raise api_error(400, "INVALID_ARGUMENT", "复核图片编号不能重复。")
+    if job.session_id != session["session_id"]:
+        raise api_error(403, "FORBIDDEN_RESOURCE", "只能复核当前会话的图片。")
+    if not job.consent_cloud:
+        raise api_error(403, "CLOUD_CONSENT_REQUIRED", "请在发送前确认图片外发授权。")
+
+    images = await run_in_threadpool(store.images_for, session, job.image_ids)
+    expires_at = min(image["expires_at"] for image in images)
+    request_hash = sha256(json.dumps(job.model_dump(), sort_keys=True).encode()).hexdigest()
+    attempt, previous = await run_in_threadpool(store.reserve, session, RECOGNITION_ROUTE, key, request_hash)
+    if previous is not None:
+        return reply(*previous)
+
+    trace_id = request.state.trace_id
+    try:
+        settings = VisionSettings.from_environment()
+        graph = await run_in_threadpool(GraphSnapshot.load)
+        local, local_status = await run_in_threadpool(validated_local, job.local_result, len(images), graph)
+        if expires_at <= int(time()):
+            raise api_error(404, "NOT_FOUND", "图片不可用，请重新选图。")
+        output = await asyncio.wait_for(
+            asyncio.to_thread(call_vision, settings, images, job.notes, local),
+            timeout=PROVIDER_TIMEOUT,
+        )
+        data = build_recognition(output, images, settings, graph, local, local_status, uuid4().hex)
+    except TimeoutError:
+        status = 504
+        response = envelope(trace_id, "REQUEST_TIMEOUT", "图文复核超时，可继续查看已有的本地结果。")
+    except HTTPException as error:
+        status = error.status_code
+        response = envelope(trace_id, **error.detail)
+    else:
+        status = 200
+        response = envelope(trace_id, data=data)
+
+    await run_in_threadpool(store.finish_recognition, session, key, attempt, status, response, expires_at)
+    return reply(status, response)
