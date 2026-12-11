@@ -1,0 +1,270 @@
+[
+  {
+    "id": "T01",
+    "name": "项目启动与计划",
+    "eff": 0.5,
+    "owner": "A+B",
+    "dates": "12-09",
+    "dep": "无",
+    "diff": "低",
+    "inputs": "用户材料、两份 Word 模板",
+    "outputs": "两份 Word、shared/decisions.md",
+    "acceptance_ref": "tasks.md#t01",
+    "allocations": [
+      {
+        "date": "2026-12-09",
+        "A": 0.25,
+        "B": 0.25
+      }
+    ]
+  },
+  {
+    "id": "T02",
+    "name": "需求与验收基线",
+    "eff": 0.5,
+    "owner": "A+B",
+    "dates": "12-09",
+    "dep": "T01",
+    "diff": "中",
+    "inputs": "CODEBUDDY.md、drafts/需求调研.md、用户确认、交接矩阵及原规划",
+    "outputs": "shared/requirements.md、shared/tasks.md、shared/wbs-data.json、shared/decisions.md",
+    "acceptance_ref": "tasks.md#t02",
+    "allocations": [
+      {
+        "date": "2026-12-09",
+        "A": 0.25,
+        "B": 0.25
+      }
+    ]
+  },
+  {
+    "id": "T03",
+    "name": "架构与契约设计",
+    "eff": 1,
+    "owner": "A+B",
+    "dates": "12-09",
+    "dep": "T02",
+    "diff": "中",
+    "inputs": "requirements.md、tasks.md、decisions.md 的 D12–D16",
+    "outputs": "shared/architecture.md、shared/contract-examples.json（14 个 API）、A/B 共审与待办记录",
+    "acceptance_ref": "tasks.md#t03",
+    "allocations": [
+      {
+        "date": "2026-12-09",
+        "A": 0.5,
+        "B": 0.5
+      }
+    ]
+  },
+  {
+    "id": "T04",
+    "name": "数据准备与技术小样",
+    "eff": 2,
+    "owner": "A+B",
+    "dates": "12-10",
+    "dep": "T03",
+    "diff": "高",
+    "inputs": "T03 契约与样例、候选数据及许可、目标设备和服务资料",
+    "outputs": "data/ 数据与清单、shared/data-manifest.md、shared/poc-report.md（小样证据、锁定项及发布配置）",
+    "acceptance_ref": "tasks.md#t04",
+    "allocations": [
+      {
+        "date": "2026-12-10",
+        "A": 1,
+        "B": 1
+      }
+    ]
+  },
+  {
+    "id": "T05",
+    "name": "移动端模型与特征融合",
+    "eff": 2,
+    "owner": "A",
+    "dates": "12-11、12-14",
+    "dep": "T04",
+    "diff": "高",
+    "inputs": "架构契约、图像数据、类别与图像形态清单",
+    "outputs": "src/recognition/、models/、shared/change-mobile.md",
+    "acceptance_ref": "tasks.md#t05",
+    "allocations": [
+      {
+        "date": "2026-12-11",
+        "A": 1
+      },
+      {
+        "date": "2026-12-14",
+        "A": 1
+      }
+    ]
+  },
+  {
+    "id": "T06",
+    "name": "多模态复核与识别解释",
+    "eff": 1,
+    "owner": "A",
+    "dates": "12-15",
+    "dep": "T05",
+    "diff": "高",
+    "inputs": "T03 图文复核契约、端侧候选格式、T04 图文服务配置",
+    "outputs": "src/recognition/ 云端接口及端云候选对照、shared/change-vision.md",
+    "acceptance_ref": "tasks.md#t06",
+    "allocations": [
+      {
+        "date": "2026-12-15",
+        "A": 1
+      }
+    ]
+  },
+  {
+    "id": "T07",
+    "name": "图谱、知识卡与规则推理",
+    "eff": 1,
+    "owner": "B",
+    "dates": "12-11",
+    "dep": "T04",
+    "diff": "高",
+    "inputs": "T03 图谱与来源契约、T04 规范语料及方剂数据",
+    "outputs": "src/knowledge/ 图谱、知识卡、名称/别名查找及配伍查询，data/graph/、shared/change-graph.md",
+    "acceptance_ref": "tasks.md#t07",
+    "allocations": [
+      {
+        "date": "2026-12-11",
+        "B": 1
+      }
+    ]
+  },
+  {
+    "id": "T08",
+    "name": "古籍 RAG 与追问",
+    "eff": 2,
+    "owner": "B",
+    "dates": "12-14、12-15",
+    "dep": "T07",
+    "diff": "高",
+    "inputs": "T07 图谱及只读查询、古籍及现代语料、上下文与问答契约",
+    "outputs": "src/knowledge/ 问答 API、会话上下文接口及页面，shared/change-rag.md",
+    "acceptance_ref": "tasks.md#t08",
+    "allocations": [
+      {
+        "date": "2026-12-14",
+        "B": 1
+      },
+      {
+        "date": "2026-12-15",
+        "B": 1
+      }
+    ]
+  },
+  {
+    "id": "T09",
+    "name": "既有方剂科普关联与规则挖掘",
+    "eff": 1,
+    "owner": "B",
+    "dates": "12-16",
+    "dep": "T07",
+    "diff": "高",
+    "inputs": "T07 方剂图谱、T04 事务规范和挖掘配置、方剂接口契约",
+    "outputs": "src/knowledge/ 方剂页面与挖掘、data/rules.json 与真实运行和复算记录、shared/change-formula.md",
+    "acceptance_ref": "tasks.md#t09",
+    "allocations": [
+      {
+        "date": "2026-12-16",
+        "B": 1
+      }
+    ]
+  },
+  {
+    "id": "T10",
+    "name": "识别页面与科普衔接",
+    "eff": 1,
+    "owner": "A",
+    "dates": "12-16",
+    "dep": "T06、T07、T08",
+    "diff": "中",
+    "inputs": "T06 识别、T07 名称/知识卡/配伍、T08 上下文/问答 API、T03 方剂和规则样例",
+    "outputs": "src/recognition/ 页面接线及跨线入口验证、shared/change-recognition-ui.md",
+    "acceptance_ref": "tasks.md#t10",
+    "allocations": [
+      {
+        "date": "2026-12-16",
+        "A": 1
+      }
+    ]
+  },
+  {
+    "id": "T11",
+    "name": "双功能线集成",
+    "eff": 0.5,
+    "owner": "A+B",
+    "dates": "12-17",
+    "dep": "T09、T10",
+    "diff": "中",
+    "inputs": "T09/T10 产物、T04 发布配置、契约样例、两线交接与自测证据",
+    "outputs": "可运行集成版本、shared/change-integration.md（真实跨线请求及结果）",
+    "acceptance_ref": "tasks.md#t11",
+    "allocations": [
+      {
+        "date": "2026-12-17",
+        "A": 0.25,
+        "B": 0.25
+      }
+    ]
+  },
+  {
+    "id": "T12",
+    "name": "交叉测试与效果评估",
+    "eff": 1.5,
+    "owner": "A+B",
+    "dates": "12-17",
+    "dep": "T11",
+    "diff": "高",
+    "inputs": "集成版本、契约用例与冻结评测集、来源定位记录、真实挖掘和事务快照",
+    "outputs": "shared/test-cases.md、shared/qa-report.md、eval/ 原始结果及互验证据",
+    "acceptance_ref": "tasks.md#t12",
+    "allocations": [
+      {
+        "date": "2026-12-17",
+        "A": 0.75,
+        "B": 0.75
+      }
+    ]
+  },
+  {
+    "id": "T13",
+    "name": "修复、课程材料与验收",
+    "eff": 1.5,
+    "owner": "A+B",
+    "dates": "12-18",
+    "dep": "T12",
+    "diff": "高",
+    "inputs": "缺陷清单、评测证据、课程交付要求",
+    "outputs": "最终代码与模型、部署说明、测试报告、PPT、关闭与个人总结",
+    "acceptance_ref": "tasks.md#t13",
+    "allocations": [
+      {
+        "date": "2026-12-18",
+        "A": 0.75,
+        "B": 0.75
+      }
+    ]
+  },
+  {
+    "id": "T14",
+    "name": "风险缓冲",
+    "eff": 0.5,
+    "owner": "A+B",
+    "dates": "12-18",
+    "dep": "经两人决定启用；未启用则在 T13 后复验与归档",
+    "diff": "—",
+    "inputs": "阻塞或缺陷记录、当日负载与受影响依赖",
+    "outputs": "shared/decisions.md 与受影响排期的更新记录，或复验与归档证据",
+    "acceptance_ref": "tasks.md#t14",
+    "allocations": [
+      {
+        "date": "2026-12-18",
+        "A": 0.25,
+        "B": 0.25
+      }
+    ]
+  }
+]

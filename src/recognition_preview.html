@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HerbAgent 多图预览</title>
+</head>
+<body>
+  <h1>药材图片预览</h1>
+  <label for="photo">选择同一株植物或同一样本的 1–3 张图片</label>
+  <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+  <p id="message" role="status">支持 JPG、PNG 和 WebP。</p>
+  <ol id="photos"></ol>
+  <button id="upload" type="button">发送到本地 FastAPI</button>
+  <pre id="upload-result" aria-live="polite"></pre>
+
+  <template id="photo-card">
+    <li>
+      <p class="filename"></p>
+      <img alt="药材图片预览" style="max-width: min(100%, 320px)">
+      <label>
+        拍摄部位
+        <select>
+          <option value="unknown">未知</option>
+          <option value="leaf">叶</option>
+          <option value="stem">茎</option>
+          <option value="root">根</option>
+          <option value="fruit">果实</option>
+          <option value="flower">花</option>
+          <option value="whole">整体</option>
+        </select>
+      </label>
+    </li>
+  </template>
+
+  <script>
+    const picker = document.querySelector("#photo");
+    const message = document.querySelector("#message");
+    const photos = document.querySelector("#photos");
+    const template = document.querySelector("#photo-card");
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+    const previewUrls = [];
+
+    picker.addEventListener("change", () => {
+      const files = Array.from(picker.files);
+
+      photos.replaceChildren();
+      for (const url of previewUrls) {
+        URL.revokeObjectURL(url);
+      }
+      previewUrls.length = 0;
+
+      if (files.length < 1 || files.length > 3) {
+        message.textContent = "请一次选择 1–3 张图片。";
+        picker.value = "";
+        return;
+      }
+
+      if (files.some(file => !allowedTypes.includes(file.type))) {
+        message.textContent = "这一批图片必须全部是 JPG、PNG 或 WebP。";
+        picker.value = "";
+        return;
+      }
+
+      for (const file of files) {
+        const card = template.content.cloneNode(true);
+        const image = card.querySelector("img");
+        const filename = card.querySelector(".filename");
+        const part = card.querySelector("select");
+        filename.textContent = file.name;
+
+        const url = URL.createObjectURL(file);
+        previewUrls.push(url);
+        image.addEventListener("error", () => {
+          image.hidden = true;
+          part.disabled = true;
+          filename.textContent = `${file.name} 无法预览，请重新选图。`;
+        });
+        image.src = url;
+        photos.append(card);
+      }
+
+      message.textContent = `已选择 ${files.length} 张图片。`;
+    });
+    
+    const uploadButton = document.querySelector("#upload");
+    const uploadResult = document.querySelector("#upload-result");
+
+    uploadButton.addEventListener("click", async () => {
+        const files = Array.from(picker.files);
+        const partFields = Array.from(photos.querySelectorAll("select"));
+
+        if (files.length === 0 || files.length !== partFields.length ||
+        partFields.some(field => field.disabled)) {
+            uploadResult.textContent = "请先选择能正常预览的图片。";
+            return;
+        }
+
+        const form = new FormData();
+        for (const [index, file] of files.entries()) {
+        form.append("files", file);
+        form.append("parts", partFields[index].value);
+        }
+
+        uploadButton.disabled = true;
+        uploadResult.textContent = "正在发送…";
+        try {
+            const response = await fetch("/demo/uploads", { method: "POST", body: form });
+            const result = await response.json();
+            uploadResult.textContent = JSON.stringify(result, null, 2);
+        } catch {
+            uploadResult.textContent = "发送失败，请检查 FastAPI 是否仍在运行。";
+        } finally {
+            uploadButton.disabled = false;
+        }
+    });
+
+  </script>
+</body>
+</html>

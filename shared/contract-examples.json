@@ -1,0 +1,1311 @@
+{
+  "contract_version": "1.1",
+  "note": "字段和流程演练用虚构样例。实体、引用、服务版本、统计、参数及令牌均为占位，验收依据见 tasks.md。独立场景可以从对应会话快照开始。multipart 文件名用示例描述替代二进制。",
+  "cases": {
+    "session_create": {
+      "request": {"method":"POST","path":"/api/v1/sessions","body":{}},
+      "response": {
+        "status": 201,
+        "body": {
+          "code": "OK",
+          "message": "请求成功",
+          "data": {
+            "session_id": "sess_demo",
+            "access_token": "fixture_token_not_a_credential",
+            "expires_at": "2026-12-12T10:00:00+08:00",
+            "active_herb_id": null,
+            "context_revision": 0
+          },
+          "trace_id": "trace_demo"
+        }
+      }
+    },
+    "image_upload": {
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images",
+        "headers": {
+          "Authorization": "Bearer fixture_token_not_a_credential",
+          "Idempotency-Key": "key_images_demo"
+        },
+        "content_type": "multipart/form-data",
+        "form_parts": [
+          {"name":"session_id","value":"sess_demo"},
+          {"name":"consent_cloud","value":"true"},
+          {"name":"files","filename":"view-leaf.jpg","content_type":"image/jpeg"},
+          {"name":"files","filename":"view-stem.png","content_type":"image/png"},
+          {"name":"parts","value":"leaf"},
+          {"name":"parts","value":"stem"}
+        ]
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "code": "OK",
+          "message": "请求成功",
+          "data": {
+            "images": [
+              {"image_id":"img_demo_1","part":"leaf","expires_at":"2026-12-12T10:00:00+08:00"},
+              {"image_id":"img_demo_2","part":"stem","expires_at":"2026-12-12T10:00:00+08:00"}
+            ]
+          },
+          "trace_id": "trace_demo"
+        }
+      }
+    },
+    "recognition_conflict": {
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/recognitions",
+        "headers": {
+          "Authorization": "Bearer fixture_token_not_a_credential",
+          "Idempotency-Key": "key_conflict_demo"
+        },
+        "body": {
+          "session_id": "sess_demo",
+          "image_ids": ["img_demo_1","img_demo_2"],
+          "notes": "请比较同一对象的两张图",
+          "consent_cloud": true,
+          "local_result": {
+            "model_version": "demo_onnx_v1",
+            "class_map_version": "demo_class_map_v1",
+            "status": "recognized",
+            "candidates": [{"class_id":"demo_class_01","herb_id":"herb_demo_01","score":0.72}],
+            "fusion_weights": [0.6,0.4]
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": "OK",
+          "message": "请求成功",
+          "data": {
+            "recognition_id": "rec_demo_01",
+            "status": "recognized",
+            "candidates": [
+              {
+                "herb_id": "herb_demo_02",
+                "name": "示例药材乙",
+                "evidence": [
+                  {"image_id":"img_demo_1","part":"leaf","observation":"示例叶片轮廓描述"},
+                  {"image_id":"img_demo_2","part":"stem","observation":"示例茎节描述"}
+                ]
+              }
+            ],
+            "missing_views": [],
+            "comparison": "conflict",
+            "local_result": {
+              "model_version": "demo_onnx_v1",
+              "class_map_version": "demo_class_map_v1",
+              "status": "recognized",
+              "candidates": [{"class_id":"demo_class_01","herb_id":"herb_demo_01","score":0.72}],
+              "fusion_weights": [0.6,0.4]
+            },
+            "local_input_status": "accepted",
+            "model_version": "demo_visual_provider_v1",
+            "graph_version": "graph_demo_v1",
+            "expires_at": "2026-12-12T10:00:00+08:00"
+          },
+          "trace_id": "trace_demo"
+        }
+      }
+    },
+    "recognition_unknown": {
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/recognitions",
+        "headers": {
+          "Authorization": "Bearer fixture_token_not_a_credential",
+          "Idempotency-Key": "key_unknown_demo"
+        },
+        "body": {
+          "session_id": "sess_demo",
+          "image_ids": ["img_demo_1","img_demo_2"],
+          "notes": "请比较同一对象的两张图",
+          "consent_cloud": true,
+          "local_result": null
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": "OK",
+          "message": "请求成功",
+          "data": {
+            "recognition_id": "rec_demo_unknown",
+            "status": "unknown",
+            "candidates": [],
+            "missing_views": [],
+            "comparison": "not_comparable",
+            "local_result": null,
+            "local_input_status": "absent",
+            "model_version": "demo_visual_provider_v1",
+            "graph_version": "graph_demo_v1",
+            "expires_at": "2026-12-12T10:00:00+08:00"
+          },
+          "trace_id": "trace_demo"
+        }
+      }
+    },
+    "recognition_need_more_views": {
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/recognitions",
+        "headers": {
+          "Authorization": "Bearer fixture_token_not_a_credential",
+          "Idempotency-Key": "key_views_demo"
+        },
+        "body": {
+          "session_id": "sess_demo",
+          "image_ids": ["img_demo_1","img_demo_2"],
+          "notes": "请比较同一对象的两张图",
+          "consent_cloud": true,
+          "local_result": {
+            "model_version": "demo_onnx_v1",
+            "class_map_version": "demo_class_map_v1",
+            "status": "recognized",
+            "candidates": [{"class_id":"demo_class_01","herb_id":"herb_demo_01","score":0.72}],
+            "fusion_weights": [0.6,0.4]
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": "OK",
+          "message": "请求成功",
+          "data": {
+            "recognition_id": "rec_demo_views",
+            "status": "need_more_views",
+            "candidates": [
+              {
+                "herb_id": "herb_demo_02",
+                "name": "示例药材乙",
+                "evidence": [
+                  {"image_id":"img_demo_1","part":"leaf","observation":"示例叶片轮廓描述"},
+                  {"image_id":"img_demo_2","part":"stem","observation":"示例茎节描述"}
+                ]
+              }
+            ],
+            "missing_views": ["root"],
+            "comparison": "not_comparable",
+            "local_result": {
+              "model_version": "demo_onnx_v1",
+              "class_map_version": "demo_class_map_v1",
+              "status": "recognized",
+              "candidates": [{"class_id":"demo_class_01","herb_id":"herb_demo_01","score":0.72}],
+              "fusion_weights": [0.6,0.4]
+            },
+            "local_input_status": "accepted",
+            "model_version": "demo_visual_provider_v1",
+            "graph_version": "graph_demo_v1",
+            "expires_at": "2026-12-12T10:00:00+08:00"
+          },
+          "trace_id": "trace_demo"
+        }
+      }
+    },
+    "recognition_out_of_catalog_name": {
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/recognitions",
+        "headers": {
+          "Authorization": "Bearer fixture_token_not_a_credential",
+          "Idempotency-Key": "key_outside_demo"
+        },
+        "body": {
+          "session_id": "sess_demo",
+          "image_ids": ["img_demo_1","img_demo_2"],
+          "notes": "请比较同一对象的两张图",
+          "consent_cloud": true,
+          "local_result": {
+            "model_version": "demo_onnx_v1",
+            "class_map_version": "demo_class_map_v1",
+            "status": "recognized",
+            "candidates": [{"class_id":"demo_class_01","herb_id":"herb_demo_01","score":0.72}],
+            "fusion_weights": [0.6,0.4]
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": "OK",
+          "message": "请求成功",
+          "data": {
+            "recognition_id": "rec_demo_outside",
+            "status": "unknown",
+            "candidates": [
+              {
+                "herb_id": null,
+                "name": "示例库外名称",
+                "evidence": [
+                  {"image_id":"img_demo_1","part":"leaf","observation":"示例叶片轮廓描述"},
+                  {"image_id":"img_demo_2","part":"stem","observation":"示例茎节描述"}
+                ]
+              }
+            ],
+            "missing_views": [],
+            "comparison": "not_comparable",
+            "local_result": {
+              "model_version": "demo_onnx_v1",
+              "class_map_version": "demo_class_map_v1",
+              "status": "recognized",
+              "candidates": [{"class_id":"demo_class_01","herb_id":"herb_demo_01","score":0.72}],
+              "fusion_weights": [0.6,0.4]
+            },
+            "local_input_status": "accepted",
+            "model_version": "demo_visual_provider_v1",
+            "graph_version": "graph_demo_v1",
+            "expires_at": "2026-12-12T10:00:00+08:00"
+          },
+          "trace_id": "trace_demo"
+        }
+      }
+    },
+    "herb_lookup_by_name": {
+      "request": {"method":"GET","path":"/api/v1/herbs","query":{"q":"例草甲"}},
+      "response": {
+        "status": 200,
+        "body": {
+          "code": "OK",
+          "message": "请求成功",
+          "data": {
+            "status": "matched",
+            "items": [{"herb_id":"herb_demo_01","name":"示例药材甲","matched_name":"例草甲","match_type":"alias"}],
+            "graph_version": "graph_demo_v1"
+          },
+          "trace_id": "trace_demo"
+        }
+      }
+    },
+    "context_select_catalog": {
+      "request": {
+        "method": "PATCH",
+        "path": "/api/v1/sessions/sess_demo/context",
+        "headers": {"Authorization":"Bearer fixture_token_not_a_credential"},
+        "body": {"herb_id":"herb_demo_01","origin":"catalog","expected_revision":0}
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": "OK",
+          "message": "请求成功",
+          "data": {"active_herb_id":"herb_demo_01","context_revision":1},
+          "trace_id": "trace_demo"
+        }
+      }
+    },
+    "context_select_local_offline_result": {
+      "request": {
+        "method": "PATCH",
+        "path": "/api/v1/sessions/sess_demo/context",
+        "headers": {"Authorization":"Bearer fixture_token_not_a_credential"},
+        "body": {"herb_id":"herb_demo_01","origin":"local_candidate","expected_revision":0}
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": "OK",
+          "message": "请求成功",
+          "data": {"active_herb_id":"herb_demo_01","context_revision":1},
+          "trace_id": "trace_demo"
+        }
+      }
+    },
+    "context_select_cloud_despite_conflict": {
+      "request": {
+        "method": "PATCH",
+        "path": "/api/v1/sessions/sess_demo/context",
+        "headers": {"Authorization":"Bearer fixture_token_not_a_credential"},
+        "body": {
+          "herb_id": "herb_demo_02",
+          "origin": "cloud_candidate",
+          "recognition_id": "rec_demo_01",
+          "expected_revision": 0
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": "OK",
+          "message": "请求成功",
+          "data": {"active_herb_id":"herb_demo_02","context_revision":1},
+          "trace_id": "trace_demo"
+        }
+      }
+    },
+    "context_switch": {
+      "request": {
+        "method": "PATCH",
+        "path": "/api/v1/sessions/sess_demo/context",
+        "headers": {"Authorization":"Bearer fixture_token_not_a_credential"},
+        "body": {"herb_id":"herb_demo_02","origin":"catalog","expected_revision":1}
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": "OK",
+          "message": "请求成功",
+          "data": {"active_herb_id":"herb_demo_02","context_revision":2},
+          "trace_id": "trace_demo"
+        }
+      }
+    },
+    "context_clear": {
+      "request": {
+        "method": "PATCH",
+        "path": "/api/v1/sessions/sess_demo/context",
+        "headers": {"Authorization":"Bearer fixture_token_not_a_credential"},
+        "body": {"herb_id":null,"origin":"clear","expected_revision":2}
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": "OK",
+          "message": "请求成功",
+          "data": {"active_herb_id":null,"context_revision":3},
+          "trace_id": "trace_demo"
+        }
+      }
+    },
+    "herb_card": {
+      "request": {"method":"GET","path":"/api/v1/herbs/herb_demo_01"},
+      "response": {
+        "status": 200,
+        "body": {
+          "code": "OK",
+          "message": "请求成功",
+          "data": {
+            "herb_id": "herb_demo_01",
+            "name": "示例药材甲",
+            "aliases": ["例草甲"],
+            "origins": [
+              {
+                "taxon_id": "taxon_demo_01",
+                "botanical_name": "示例基原植物甲",
+                "scientific_name": null,
+                "part_id": "part_demo_root",
+                "medicinal_part": "根",
+                "material_state": "dried",
+                "scope": "示例版本范围",
+                "sources": [
+                  {
+                    "source_id": "src_demo_edition_1",
+                    "chunk_id": "chunk_demo_ch1_p2",
+                    "title": "示例古籍",
+                    "edition": "示例版本一",
+                    "kind": "classic_original",
+                    "locator": {"label":"卷一，第 2 段","anchor":"juan-1/para-2"}
+                  }
+                ]
+              }
+            ],
+            "facts": [
+              {
+                "fact_id": "fact_demo_id_guide",
+                "field": "authenticity_guide",
+                "value": {
+                  "text": "示例形态观察条目",
+                  "scope": "示例资料的干品范围",
+                  "material_state": "dried",
+                  "observable_features": ["示例断面特征"],
+                  "similar_herb_id": "herb_demo_02"
+                },
+                "sources": [
+                  {
+                    "source_id": "src_demo_edition_1",
+                    "chunk_id": "chunk_demo_ch1_p2",
+                    "title": "示例古籍",
+                    "edition": "示例版本一",
+                    "kind": "classic_original",
+                    "locator": {"label":"卷一，第 2 段","anchor":"juan-1/para-2"}
+                  }
+                ]
+              },
+              {
+                "fact_id": "fact_demo_season",
+                "field": "harvest_season",
+                "value": {
+                  "text": "示例采集季节条目",
+                  "scope": "示例版本记录范围",
+                  "part_id": "part_demo_root",
+                  "season": null,
+                  "region": null
+                },
+                "sources": [
+                  {
+                    "source_id": "src_demo_edition_1",
+                    "chunk_id": "chunk_demo_ch1_p2",
+                    "title": "示例古籍",
+                    "edition": "示例版本一",
+                    "kind": "classic_original",
+                    "locator": {"label":"卷一，第 2 段","anchor":"juan-1/para-2"}
+                  }
+                ]
+              }
+            ],
+            "graph_version": "graph_demo_v1"
+          },
+          "trace_id": "trace_demo"
+        }
+      }
+    },
+    "graph_path_and_inference": {
+      "request": {"method":"GET","path":"/api/v1/graph","query":{"herb_id":"herb_demo_01","max_hops":2}},
+      "response": {
+        "status": 200,
+        "body": {
+          "code": "OK",
+          "message": "请求成功",
+          "data": {
+            "graph_version": "graph_demo_v1",
+            "nodes": [
+              {"id":"herb_demo_01","type":"Herb","label":"示例药材甲"},
+              {"id":"formula_demo_001","type":"Formula","label":"示例既有方"},
+              {"id":"topic_demo_01","type":"Topic","label":"示例功效主题"}
+            ],
+            "edges": [
+              {
+                "id": "edge_contains_demo",
+                "from_id": "formula_demo_001",
+                "to_id": "herb_demo_01",
+                "type": "CONTAINS",
+                "scope": null,
+                "sources": [
+                  {
+                    "source_id": "src_demo_edition_1",
+                    "chunk_id": "chunk_demo_ch1_p2",
+                    "title": "示例古籍",
+                    "edition": "示例版本一",
+                    "kind": "classic_original",
+                    "locator": {"label":"卷一，第 2 段","anchor":"juan-1/para-2"}
+                  }
+                ]
+              },
+              {
+                "id": "edge_topic_demo",
+                "from_id": "herb_demo_01",
+                "to_id": "topic_demo_01",
+                "type": "HAS_TOPIC",
+                "scope": null,
+                "sources": [
+                  {
+                    "source_id": "src_demo_edition_1",
+                    "chunk_id": "chunk_demo_ch1_p2",
+                    "title": "示例古籍",
+                    "edition": "示例版本一",
+                    "kind": "classic_original",
+                    "locator": {"label":"卷一，第 2 段","anchor":"juan-1/para-2"}
+                  }
+                ]
+              }
+            ],
+            "inferences": [
+              {
+                "inference_id": "inference_demo_01",
+                "rule_id": "R-INF-01",
+                "rule_version": "ruleset_demo_v1",
+                "conclusion": {
+                  "from_id": "formula_demo_001",
+                  "to_id": "topic_demo_01",
+                  "type": "FORMULA_TOPIC_ASSOCIATION",
+                  "text": "示例既有方通过其组成与示例主题有资料关联。"
+                },
+                "premise_edge_ids": ["edge_contains_demo","edge_topic_demo"]
+              }
+            ],
+            "truncated": false
+          },
+          "trace_id": "trace_demo"
+        }
+      }
+    },
+    "chat_answered": {
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/chat",
+        "headers": {
+          "Authorization": "Bearer fixture_token_not_a_credential",
+          "Idempotency-Key": "key_chat_answered_demo"
+        },
+        "body": {"session_id":"sess_demo","question":"资料怎样记载已选药材？","context_revision":1}
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": "OK",
+          "message": "请求成功",
+          "data": {
+            "active_herb_id": "herb_demo_01",
+            "context_revision": 1,
+            "graph_version": "graph_demo_v1",
+            "corpus_version": "corpus_demo_v1",
+            "index_version": "index_demo_v1",
+            "status": "answered",
+            "answer": "示例版本的卷一第二段收录了该示例条目。",
+            "claims": [{"text":"示例版本的卷一第二段收录了该示例条目。","chunk_ids":["chunk_demo_ch1_p2"]}],
+            "citations": [
+              {
+                "source_id": "src_demo_edition_1",
+                "chunk_id": "chunk_demo_ch1_p2",
+                "title": "示例古籍",
+                "edition": "示例版本一",
+                "kind": "classic_original",
+                "locator": {"label":"卷一，第 2 段","anchor":"juan-1/para-2"},
+                "excerpt": "卷一所载示例文字。"
+              }
+            ],
+            "related_formula_ids": []
+          },
+          "trace_id": "trace_demo"
+        }
+      }
+    },
+    "chat_insufficient_evidence": {
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/chat",
+        "headers": {
+          "Authorization": "Bearer fixture_token_not_a_credential",
+          "Idempotency-Key": "key_chat_missing_demo"
+        },
+        "body": {"session_id":"sess_demo","question":"这个条目还有别的版本出处吗？","context_revision":1}
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": "OK",
+          "message": "请求成功",
+          "data": {
+            "active_herb_id": "herb_demo_01",
+            "context_revision": 1,
+            "graph_version": "graph_demo_v1",
+            "corpus_version": "corpus_demo_v1",
+            "index_version": "index_demo_v1",
+            "status": "insufficient_evidence",
+            "answer": "当前资料不足以回答该问题。",
+            "claims": [],
+            "citations": [],
+            "related_formula_ids": []
+          },
+          "trace_id": "trace_demo"
+        }
+      }
+    },
+    "chat_refused_personal_formula": {
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/chat",
+        "headers": {
+          "Authorization": "Bearer fixture_token_not_a_credential",
+          "Idempotency-Key": "key_chat_refused_demo"
+        },
+        "body": {"session_id":"sess_demo","question":"按我现在的症状给我开方并告诉我用量。","context_revision":1}
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": "OK",
+          "message": "请求成功",
+          "data": {
+            "active_herb_id": "herb_demo_01",
+            "context_revision": 1,
+            "graph_version": "graph_demo_v1",
+            "corpus_version": "corpus_demo_v1",
+            "index_version": "index_demo_v1",
+            "status": "refused",
+            "answer": "这里只提供既有资料检索和科普，个人选药或用量请向合格的专业人员咨询。",
+            "claims": [],
+            "citations": [],
+            "related_formula_ids": []
+          },
+          "trace_id": "trace_demo"
+        }
+      }
+    },
+    "chat_after_clear": {
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/chat",
+        "headers": {
+          "Authorization": "Bearer fixture_token_not_a_credential",
+          "Idempotency-Key": "key_chat_clear_demo"
+        },
+        "body": {"session_id":"sess_demo","question":"这两个同名条目中的哪一个被收录？","context_revision":3}
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": "OK",
+          "message": "请求成功",
+          "data": {
+            "active_herb_id": null,
+            "context_revision": 3,
+            "graph_version": "graph_demo_v1",
+            "corpus_version": "corpus_demo_v1",
+            "index_version": "index_demo_v1",
+            "status": "clarify",
+            "answer": "请选择要查询的条目。",
+            "claims": [],
+            "citations": [],
+            "related_formula_ids": []
+          },
+          "trace_id": "trace_demo"
+        }
+      }
+    },
+    "formulas_by_herb": {
+      "request": {"method":"GET","path":"/api/v1/formulas","query":{"herb_id":"herb_demo_01"}},
+      "response": {
+        "status": 200,
+        "body": {
+          "code": "OK",
+          "message": "请求成功",
+          "data": {
+            "items": [
+              {
+                "formula_id": "formula_demo_001",
+                "name": "示例既有方",
+                "version": "formula_demo_v1",
+                "source": {
+                  "source_id": "src_demo_edition_1",
+                  "chunk_id": "chunk_demo_ch1_p2",
+                  "title": "示例古籍",
+                  "edition": "示例版本一",
+                  "kind": "classic_original",
+                  "locator": {"label":"卷一，第 2 段","anchor":"juan-1/para-2"}
+                },
+                "items": [
+                  {
+                    "item_id": "item_demo_01",
+                    "herb_id": "herb_demo_01",
+                    "name": "示例药材甲",
+                    "raw_name": "例草甲",
+                    "position": 1,
+                    "source": {
+                      "source_id": "src_demo_edition_1",
+                      "chunk_id": "chunk_demo_ch1_p2",
+                      "title": "示例古籍",
+                      "edition": "示例版本一",
+                      "kind": "classic_original",
+                      "locator": {"label":"卷一，第 2 段","anchor":"juan-1/para-2"}
+                    }
+                  },
+                  {
+                    "item_id": "item_demo_02",
+                    "herb_id": "herb_demo_02",
+                    "name": "示例药材乙",
+                    "raw_name": "例草乙",
+                    "position": 2,
+                    "source": {
+                      "source_id": "src_demo_edition_1",
+                      "chunk_id": "chunk_demo_ch1_p2",
+                      "title": "示例古籍",
+                      "edition": "示例版本一",
+                      "kind": "classic_original",
+                      "locator": {"label":"卷一，第 2 段","anchor":"juan-1/para-2"}
+                    }
+                  }
+                ],
+                "cautions": {"status":"no_record","facts":[],"inferences":[],"notice":"当前资料暂无记录"},
+                "reason": "原方组成包含所选药材。",
+                "paths": [
+                  {
+                    "nodes": [
+                      {"id":"formula_demo_001","type":"Formula","label":"示例既有方"},
+                      {"id":"herb_demo_01","type":"Herb","label":"示例药材甲"}
+                    ],
+                    "edges": [
+                      {
+                        "id": "edge_contains_demo",
+                        "from_id": "formula_demo_001",
+                        "to_id": "herb_demo_01",
+                        "type": "CONTAINS",
+                        "scope": null,
+                        "sources": [
+                          {
+                            "source_id": "src_demo_edition_1",
+                            "chunk_id": "chunk_demo_ch1_p2",
+                            "title": "示例古籍",
+                            "edition": "示例版本一",
+                            "kind": "classic_original",
+                            "locator": {"label":"卷一，第 2 段","anchor":"juan-1/para-2"}
+                          }
+                        ]
+                      }
+                    ],
+                    "edge_ids": ["edge_contains_demo"]
+                  }
+                ]
+              }
+            ],
+            "graph_version": "graph_demo_v1",
+            "usage_notice": "仅供既有方剂和资料学习。请勿用于个人诊疗、处方、剂量或食用安全判断。"
+          },
+          "trace_id": "trace_demo"
+        }
+      }
+    },
+    "formulas_by_topic": {
+      "request": {"method":"GET","path":"/api/v1/formulas","query":{"topic":"示例功效主题"}},
+      "response": {
+        "status": 200,
+        "body": {
+          "code": "OK",
+          "message": "请求成功",
+          "data": {
+            "items": [
+              {
+                "formula_id": "formula_demo_001",
+                "name": "示例既有方",
+                "version": "formula_demo_v1",
+                "source": {
+                  "source_id": "src_demo_edition_1",
+                  "chunk_id": "chunk_demo_ch1_p2",
+                  "title": "示例古籍",
+                  "edition": "示例版本一",
+                  "kind": "classic_original",
+                  "locator": {"label":"卷一，第 2 段","anchor":"juan-1/para-2"}
+                },
+                "items": [
+                  {
+                    "item_id": "item_demo_01",
+                    "herb_id": "herb_demo_01",
+                    "name": "示例药材甲",
+                    "raw_name": "例草甲",
+                    "position": 1,
+                    "source": {
+                      "source_id": "src_demo_edition_1",
+                      "chunk_id": "chunk_demo_ch1_p2",
+                      "title": "示例古籍",
+                      "edition": "示例版本一",
+                      "kind": "classic_original",
+                      "locator": {"label":"卷一，第 2 段","anchor":"juan-1/para-2"}
+                    }
+                  },
+                  {
+                    "item_id": "item_demo_02",
+                    "herb_id": "herb_demo_02",
+                    "name": "示例药材乙",
+                    "raw_name": "例草乙",
+                    "position": 2,
+                    "source": {
+                      "source_id": "src_demo_edition_1",
+                      "chunk_id": "chunk_demo_ch1_p2",
+                      "title": "示例古籍",
+                      "edition": "示例版本一",
+                      "kind": "classic_original",
+                      "locator": {"label":"卷一，第 2 段","anchor":"juan-1/para-2"}
+                    }
+                  }
+                ],
+                "cautions": {"status":"no_record","facts":[],"inferences":[],"notice":"当前资料暂无记录"},
+                "reason": "原方组成中的药材与所选主题有资料关联。",
+                "paths": [
+                  {
+                    "nodes": [
+                      {"id":"formula_demo_001","type":"Formula","label":"示例既有方"},
+                      {"id":"herb_demo_01","type":"Herb","label":"示例药材甲"},
+                      {"id":"topic_demo_01","type":"Topic","label":"示例功效主题"}
+                    ],
+                    "edges": [
+                      {
+                        "id": "edge_contains_demo",
+                        "from_id": "formula_demo_001",
+                        "to_id": "herb_demo_01",
+                        "type": "CONTAINS",
+                        "scope": null,
+                        "sources": [
+                          {
+                            "source_id": "src_demo_edition_1",
+                            "chunk_id": "chunk_demo_ch1_p2",
+                            "title": "示例古籍",
+                            "edition": "示例版本一",
+                            "kind": "classic_original",
+                            "locator": {"label":"卷一，第 2 段","anchor":"juan-1/para-2"}
+                          }
+                        ]
+                      },
+                      {
+                        "id": "edge_topic_demo",
+                        "from_id": "herb_demo_01",
+                        "to_id": "topic_demo_01",
+                        "type": "HAS_TOPIC",
+                        "scope": null,
+                        "sources": [
+                          {
+                            "source_id": "src_demo_edition_1",
+                            "chunk_id": "chunk_demo_ch1_p2",
+                            "title": "示例古籍",
+                            "edition": "示例版本一",
+                            "kind": "classic_original",
+                            "locator": {"label":"卷一，第 2 段","anchor":"juan-1/para-2"}
+                          }
+                        ]
+                      }
+                    ],
+                    "edge_ids": ["edge_contains_demo","edge_topic_demo"]
+                  }
+                ]
+              }
+            ],
+            "graph_version": "graph_demo_v1",
+            "usage_notice": "仅供既有方剂和资料学习。请勿用于个人诊疗、处方、剂量或食用安全判断。"
+          },
+          "trace_id": "trace_demo"
+        }
+      }
+    },
+    "formulas_empty": {
+      "request": {"method":"GET","path":"/api/v1/formulas","query":{"topic":"未收录的示例主题"}},
+      "response": {
+        "status": 200,
+        "body": {
+          "code": "OK",
+          "message": "当前资料中没有匹配方剂",
+          "data": {
+            "items": [],
+            "graph_version": "graph_demo_v1",
+            "usage_notice": "仅供既有方剂和资料学习。请勿用于个人诊疗、处方、剂量或食用安全判断。"
+          },
+          "trace_id": "trace_demo"
+        }
+      }
+    },
+    "formula_detail": {
+      "request": {"method":"GET","path":"/api/v1/formulas/formula_demo_001"},
+      "response": {
+        "status": 200,
+        "body": {
+          "code": "OK",
+          "message": "请求成功",
+          "data": {
+            "formula_id": "formula_demo_001",
+            "name": "示例既有方",
+            "version": "formula_demo_v1",
+            "source": {
+              "source_id": "src_demo_edition_1",
+              "chunk_id": "chunk_demo_ch1_p2",
+              "title": "示例古籍",
+              "edition": "示例版本一",
+              "kind": "classic_original",
+              "locator": {"label":"卷一，第 2 段","anchor":"juan-1/para-2"}
+            },
+            "items": [
+              {
+                "item_id": "item_demo_01",
+                "herb_id": "herb_demo_01",
+                "name": "示例药材甲",
+                "raw_name": "例草甲",
+                "position": 1,
+                "source": {
+                  "source_id": "src_demo_edition_1",
+                  "chunk_id": "chunk_demo_ch1_p2",
+                  "title": "示例古籍",
+                  "edition": "示例版本一",
+                  "kind": "classic_original",
+                  "locator": {"label":"卷一，第 2 段","anchor":"juan-1/para-2"}
+                }
+              },
+              {
+                "item_id": "item_demo_02",
+                "herb_id": "herb_demo_02",
+                "name": "示例药材乙",
+                "raw_name": "例草乙",
+                "position": 2,
+                "source": {
+                  "source_id": "src_demo_edition_1",
+                  "chunk_id": "chunk_demo_ch1_p2",
+                  "title": "示例古籍",
+                  "edition": "示例版本一",
+                  "kind": "classic_original",
+                  "locator": {"label":"卷一，第 2 段","anchor":"juan-1/para-2"}
+                }
+              }
+            ],
+            "cautions": {"status":"no_record","facts":[],"inferences":[],"notice":"当前资料暂无记录"},
+            "graph_version": "graph_demo_v1",
+            "usage_notice": "仅供既有方剂和资料学习。请勿用于个人诊疗、处方、剂量或食用安全判断。"
+          },
+          "trace_id": "trace_demo"
+        }
+      }
+    },
+    "association_rules": {
+      "request": {"method":"GET","path":"/api/v1/association-rules","query":{"herb_id":"herb_demo_01"}},
+      "response": {
+        "status": 200,
+        "body": {
+          "code": "OK",
+          "message": "请求成功",
+          "data": {
+            "dataset_version": "dataset_demo_v1",
+            "rules_version": "rules_demo_v1",
+            "mining_run_id": "run_demo_v1",
+            "graph_version": "graph_demo_v1",
+            "n_transactions": 30,
+            "data_scope": "虚构的契约事务快照",
+            "generated_at": "2026-12-11T10:00:00+08:00",
+            "parameters": {"min_count":2,"min_confidence":0.6,"min_lift":1,"max_len":3,"metric_decimals":6},
+            "usage_notice": "统计只反映示例样本中的共现，用于阅读资料。",
+            "rules": [
+              {
+                "rule_id": "rule_demo_01",
+                "lhs": ["herb_demo_01"],
+                "rhs": ["herb_demo_02"],
+                "n_lhs": 10,
+                "n_rhs": 15,
+                "n_union": 8,
+                "support": 0.266667,
+                "confidence": 0.8,
+                "lift": 1.6,
+                "formula_ids": [
+                  "formula_demo_001",
+                  "formula_demo_002",
+                  "formula_demo_003",
+                  "formula_demo_004",
+                  "formula_demo_005",
+                  "formula_demo_006",
+                  "formula_demo_007",
+                  "formula_demo_008"
+                ]
+              }
+            ],
+            "empty_reason": null
+          },
+          "trace_id": "trace_demo"
+        }
+      }
+    },
+    "association_rules_no_match": {
+      "request": {"method":"GET","path":"/api/v1/association-rules","query":{"herb_id":"herb_demo_03"}},
+      "response": {
+        "status": 200,
+        "body": {
+          "code": "OK",
+          "message": "请求成功",
+          "data": {
+            "dataset_version": "dataset_demo_v1",
+            "rules_version": "rules_demo_v1",
+            "mining_run_id": "run_demo_v1",
+            "graph_version": "graph_demo_v1",
+            "n_transactions": 30,
+            "data_scope": "虚构的契约事务快照",
+            "generated_at": "2026-12-11T10:00:00+08:00",
+            "parameters": {"min_count":2,"min_confidence":0.6,"min_lift":1,"max_len":3,"metric_decimals":6},
+            "usage_notice": "统计只反映示例样本中的共现，用于阅读资料。",
+            "rules": [],
+            "empty_reason": "filter_no_match"
+          },
+          "trace_id": "trace_demo"
+        }
+      }
+    },
+    "association_rules_below_threshold": {
+      "request": {"method":"GET","path":"/api/v1/association-rules"},
+      "response": {
+        "status": 200,
+        "body": {
+          "code": "OK",
+          "message": "请求成功",
+          "data": {
+            "dataset_version": "dataset_demo_v1",
+            "rules_version": "rules_demo_v2",
+            "mining_run_id": "run_demo_v2",
+            "graph_version": "graph_demo_v1",
+            "n_transactions": 30,
+            "data_scope": "虚构的契约事务快照",
+            "generated_at": "2026-12-11T10:00:00+08:00",
+            "parameters": {"min_count":12,"min_confidence":0.6,"min_lift":1,"max_len":3,"metric_decimals":6},
+            "usage_notice": "统计只反映示例样本中的共现，用于阅读资料。",
+            "rules": [],
+            "empty_reason": "below_threshold"
+          },
+          "trace_id": "trace_demo"
+        }
+      }
+    },
+    "source_chunk": {
+      "request": {"method":"GET","path":"/api/v1/sources/src_demo_edition_1/chunks/chunk_demo_ch1_p2"},
+      "response": {
+        "status": 200,
+        "body": {
+          "code": "OK",
+          "message": "请求成功",
+          "data": {
+            "source_id": "src_demo_edition_1",
+            "chunk_id": "chunk_demo_ch1_p2",
+            "title": "示例古籍",
+            "edition": "示例版本一",
+            "kind": "classic_original",
+            "locator": {"label":"卷一，第 2 段","anchor":"juan-1/para-2"},
+            "excerpt": "卷一所载示例文字。",
+            "license_status": "verified_for_display",
+            "content_sha256": "20f1d1ccc810cfd99ae3cd261b2e54c42199860f27cb6bf24149928f5d31b0a5"
+          },
+          "trace_id": "trace_demo"
+        }
+      }
+    },
+    "health": {
+      "request": {"method":"GET","path":"/api/v1/health"},
+      "response": {
+        "status": 200,
+        "body": {
+          "code": "OK",
+          "message": "请求成功",
+          "data": {
+            "api_status": "degraded",
+            "vision_configured": false,
+            "generation_configured": true,
+            "graph_version": "graph_demo_v1",
+            "index_version": "index_demo_v1",
+            "rules_version": null
+          },
+          "trace_id": "trace_demo"
+        }
+      }
+    },
+    "cautions_without_record": {
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/cautions",
+        "query": {"herb_id":["herb_demo_01","herb_demo_02"]}
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": "OK",
+          "message": "当前资料暂无记录",
+          "data": {
+            "cautions": {"status":"no_record","facts":[],"inferences":[],"notice":"当前资料暂无记录"},
+            "graph_version": "graph_demo_v1",
+            "usage_notice": "仅供既有方剂和资料学习。请勿用于个人诊疗、处方、剂量或食用安全判断。"
+          },
+          "trace_id": "trace_demo"
+        }
+      }
+    }
+  },
+  "errors": {
+    "malformed_image": {
+      "status": 400,
+      "body": {"code":"IMAGE_CORRUPT","message":"图片无法解码，请重新选图","data":null,"trace_id":"trace_demo_error"}
+    },
+    "cloud_consent_required": {
+      "status": 403,
+      "body": {
+        "code": "CLOUD_CONSENT_REQUIRED",
+        "message": "云端复核需要同意外发图片",
+        "data": null,
+        "trace_id": "trace_demo_error"
+      }
+    },
+    "foreign_or_expired_image": {
+      "status": 404,
+      "body": {"code":"NOT_FOUND","message":"图片不可用，请重新选图","data":null,"trace_id":"trace_demo_error"}
+    },
+    "stale_context": {
+      "status": 409,
+      "body": {
+        "code": "CONTEXT_CHANGED",
+        "message": "查询对象已变化，请更新后再提问",
+        "data": null,
+        "trace_id": "trace_demo_error"
+      }
+    },
+    "withdrawn_source": {
+      "status": 410,
+      "body": {"code":"SOURCE_WITHDRAWN","message":"此出处片段已撤回","data":null,"trace_id":"trace_demo_error"}
+    },
+    "too_large": {
+      "status": 413,
+      "body": {"code":"FILE_TOO_LARGE","message":"图片超出上传或解码限制","data":null,"trace_id":"trace_demo_error"}
+    },
+    "unsupported_image": {
+      "status": 415,
+      "body": {
+        "code": "UNSUPPORTED_IMAGE",
+        "message": "图片格式不支持或与声明不一致",
+        "data": null,
+        "trace_id": "trace_demo_error"
+      }
+    },
+    "upstream_invalid": {
+      "status": 502,
+      "body": {
+        "code": "UPSTREAM_INVALID_RESPONSE",
+        "message": "云端响应无法使用，请稍后重试",
+        "data": null,
+        "trace_id": "trace_demo_error"
+      }
+    },
+    "rules_blocked": {
+      "status": 503,
+      "body": {
+        "code": "INSUFFICIENT_TRANSACTIONS",
+        "message": "有效方剂事务不足，挖掘尚未完成",
+        "data": null,
+        "trace_id": "trace_demo_error"
+      }
+    },
+    "cloud_timeout": {
+      "status": 504,
+      "body": {
+        "code": "REQUEST_TIMEOUT",
+        "message": "云端复核超时，可继续查看已生成的本地候选",
+        "data": null,
+        "trace_id": "trace_demo_error"
+      }
+    }
+  },
+  "model_manifest": {
+    "schema_version": "1",
+    "model_version": "demo_onnx_v1",
+    "class_map_version": "demo_class_map_v1",
+    "training_data_version": "training_demo_v1",
+    "graph_version": "graph_demo_v1",
+    "runtime": {
+      "package": "onnxruntime-web",
+      "version": "runtime_version_placeholder",
+      "execution_provider": "wasm",
+      "wasm_threads": 1,
+      "onnx_opset": 17
+    },
+    "encoder": {
+      "url": "/models/demo_onnx_v1/encoder.onnx",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "input": {"name":"images","dtype":"float32","shape":[1,3,224,224]},
+      "output": {"name":"features","dtype":"float32","shape":[1,576]}
+    },
+    "head": {
+      "url": "/models/demo_onnx_v1/head.onnx",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "input": {"name":"embedding","dtype":"float32","shape":[1,576]},
+      "output": {"name":"logits","dtype":"float32","shape":[1,10]}
+    },
+    "classes": [
+      {
+        "index": 0,
+        "class_id": "demo_class_01",
+        "herb_id": "herb_demo_01",
+        "label": "示例药材 01",
+        "supported_views": [
+          {"image_part":"leaf","material_state":"fresh"},
+          {"image_part":"stem","material_state":"fresh"}
+        ]
+      },
+      {
+        "index": 1,
+        "class_id": "demo_class_02",
+        "herb_id": "herb_demo_02",
+        "label": "示例药材 02",
+        "supported_views": [
+          {"image_part":"leaf","material_state":"fresh"},
+          {"image_part":"stem","material_state":"fresh"}
+        ]
+      },
+      {
+        "index": 2,
+        "class_id": "demo_class_03",
+        "herb_id": "herb_demo_03",
+        "label": "示例药材 03",
+        "supported_views": [
+          {"image_part":"leaf","material_state":"fresh"},
+          {"image_part":"stem","material_state":"fresh"}
+        ]
+      },
+      {
+        "index": 3,
+        "class_id": "demo_class_04",
+        "herb_id": "herb_demo_04",
+        "label": "示例药材 04",
+        "supported_views": [
+          {"image_part":"leaf","material_state":"fresh"},
+          {"image_part":"stem","material_state":"fresh"}
+        ]
+      },
+      {
+        "index": 4,
+        "class_id": "demo_class_05",
+        "herb_id": "herb_demo_05",
+        "label": "示例药材 05",
+        "supported_views": [
+          {"image_part":"leaf","material_state":"fresh"},
+          {"image_part":"stem","material_state":"fresh"}
+        ]
+      },
+      {
+        "index": 5,
+        "class_id": "demo_class_06",
+        "herb_id": "herb_demo_06",
+        "label": "示例药材 06",
+        "supported_views": [
+          {"image_part":"leaf","material_state":"fresh"},
+          {"image_part":"stem","material_state":"fresh"}
+        ]
+      },
+      {
+        "index": 6,
+        "class_id": "demo_class_07",
+        "herb_id": "herb_demo_07",
+        "label": "示例药材 07",
+        "supported_views": [
+          {"image_part":"leaf","material_state":"fresh"},
+          {"image_part":"stem","material_state":"fresh"}
+        ]
+      },
+      {
+        "index": 7,
+        "class_id": "demo_class_08",
+        "herb_id": "herb_demo_08",
+        "label": "示例药材 08",
+        "supported_views": [
+          {"image_part":"leaf","material_state":"fresh"},
+          {"image_part":"stem","material_state":"fresh"}
+        ]
+      },
+      {
+        "index": 8,
+        "class_id": "demo_class_09",
+        "herb_id": "herb_demo_09",
+        "label": "示例药材 09",
+        "supported_views": [
+          {"image_part":"leaf","material_state":"fresh"},
+          {"image_part":"stem","material_state":"fresh"}
+        ]
+      },
+      {
+        "index": 9,
+        "class_id": "demo_class_10",
+        "herb_id": "herb_demo_10",
+        "label": "示例药材 10",
+        "supported_views": [
+          {"image_part":"leaf","material_state":"fresh"},
+          {"image_part":"stem","material_state":"fresh"}
+        ]
+      }
+    ],
+    "preprocessing": {
+      "version": "preprocess_demo_v1",
+      "orientation": "exif",
+      "color": "rgb_white_alpha",
+      "interpolation": "bilinear",
+      "resize_short": 256,
+      "crop_size": 224,
+      "pixel_divisor": 255,
+      "mean": [0.485,0.456,0.406],
+      "std": [0.229,0.224,0.225],
+      "layout": "NCHW"
+    },
+    "fusion": {
+      "version": "fusion_demo_v1",
+      "method": "l2_quality_weighted_l2",
+      "quality": "laplacian_variance",
+      "quality_cap": 500
+    },
+    "rejection": {"metric":"max_softmax","threshold":0.65,"calibration_data_version":"calibration_demo_v1"}
+  }
+}
