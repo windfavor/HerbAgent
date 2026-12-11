@@ -20,7 +20,9 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m uvicorn recognition_demo:app --app-dir src
 ```
 
-打开 [多图预览](http://127.0.0.1:8000/demo/preview)，选择 1–3 张图片，填写部位并发送到本机。练习接口会校验上传大小、图像格式和解码结果，通过后按原顺序回显文件名和部位。T06 的正式上传与云端复核要求见 [任务表](shared/tasks.md#t06)。
+打开 [多图预览](http://127.0.0.1:8000/demo/preview)，选择 1–3 张测试图片，填写部位，阅读授权说明后提交。页面创建匿名会话并调用正式上传接口，成功后按顺序显示图片 ID、部位和到期时间。浏览器只在本页内存保存会话令牌。
+
+净化后的图片保存在本机 SQLite，默认路径为 `.herbagent/runtime.sqlite3`，也可用环境变量 `HERBAGENT_DB_PATH` 指定。服务启动和运行期间会清理过期记录。当前页面用于验证本地上传，云端模型和 Android 真机验收见 [任务表](shared/tasks.md#t06)。
 
 ## 阅读顺序
 
