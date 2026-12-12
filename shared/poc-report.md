@@ -127,4 +127,15 @@ Apriori 复算样例为生姜 → 大枣，`N=30, n(X)=14, n(Y)=14, n(X∪Y)=11`
 
 新版小样快照 `t04-a-vision-pilot-test-v2` 为 `herb_jinyinhua` 增加精确识别映射词「忍冬」「Lonicera japonica」「Lonicera japonica Thunb.」。这里映射植物识别候选到科普条目，保留模型给出的原始候选名称。来源说明忍冬与金银花的植物基原关系。[香港植物标本室](https://herbarium.gov.hk/en/hk-plant-database/plant-detail/index.html?oID=5198&pType=species) · [神农 Alpha 的药材出处](https://shennongalpha.westlake.edu.cn/zh/knowledge/nmm-01ae)
 
-本地根据已记录候选与视图复现模型输出时，「忍冬」可映射到 `herb_jinyinhua`。山银花、忍冬属和忍冬藤不会命中该映射。新版快照的真实复测和 B 线金银花知识卡仍待执行。
+本地根据已记录候选与视图复现模型输出时，「忍冬」可映射到 `herb_jinyinhua`。山银花、忍冬属和忍冬藤不会命中该映射。B 线金银花知识卡仍待收录。
+
+### T04 金银花双端真实复测
+
+A 线成员确认电脑和手机均完成复测。服务端记录的两次请求均返回 HTTP 200、`recognized`。模型为 `qwen3.8-flash`，映射快照为 `t04-a-vision-pilot-test-v2`。
+
+| 服务端候选名称 | 药材 ID | 状态 |
+|---|---|---|
+| 金银花 | `herb_jinyinhua` | `recognized` |
+| 忍冬 | `herb_jinyinhua` | `recognized` |
+
+两次请求都提交了一张图片，选择的拍摄部位均为 `whole`。当前服务端记录没有区分设备来源，也没有采集请求时延。ADB 核对手机型号为 RMX3800、Android 16，Chrome 安装包版本为 108.0.5359.128，USB 转发端口为 8000。薄荷和金银花已有真实云端复核记录，手机端 ONNX 推理与离线测试待执行。
