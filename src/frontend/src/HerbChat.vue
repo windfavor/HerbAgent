@@ -1,7 +1,9 @@
 <script setup>
-import { computed, onBeforeUnmount, ref } from 'vue'
+import { computed, onMounted, onBeforeUnmount, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import SourceLinks from './SourceLinks.vue'
+import KnowledgeLink from './KnowledgeLink.vue'
+import { usageNotice } from './usageNotice.js'
 
 const route = useRoute()
 const suggestion = computed(() => typeof route.query.herb === 'string' ? route.query.herb : '')
@@ -15,6 +17,17 @@ const turns = ref([])
 const feedback = ref('')
 const sending = ref(false)
 const changing = ref(false)
+const transcript = ref(null)
+const submitted = ref('')
+const viewportHeight = ref('')
+const viewport = window.visualViewport
+function fitKeyboard() {
+  viewportHeight.value = viewport && viewport.height < window.innerHeight ? Math.floor(viewport.height) + 'px' : ''
+}
+onMounted(() => viewport?.addEventListener('resize', fitKeyboard))
+watch([() => turns.value.length, submitted, feedback], () => {
+  if (transcript.value) transcript.value.scrollTop = transcript.value.scrollHeight
+}, { flush: 'post' })
 let opening
 let searchController
 let pendingTurn
@@ -109,6 +122,7 @@ async function ask() {
   if (!text || sending.value || changing.value) return
   feedback.value = ''
   sending.value = true
+  submitted.value = text
   try {
     const current = await ensureSession()
     const revision = current.context_revision
@@ -130,24 +144,32 @@ async function ask() {
     feedback.value = error.code ? error.message : '连接中断，保持原问题后可重试。'
   } finally {
     sending.value = false
+    submitted.value = ''
   }
 }
 
-onBeforeUnmount(() => searchController?.abort())
+onBeforeUnmount(() => {
+  searchController?.abort()
+  viewport?.removeEventListener('resize', fitKeyboard)
+})
 </script>
 
 <template>
-  <main class="chat">
-    <header>
+  <main class="b-page chat" :style="viewportHeight ? { height: viewportHeight } : undefined">
+    <header class="b-heading">
+      <nav class="b-actions">
+      <RouterLink to="/">返回首页</RouterLink>
+      <RouterLink :to="{ name: 'herb-directory' }">本草阁</RouterLink>
       <RouterLink :to="{ name: 'herb-card', params: { herbId: session?.active_herb_id || 'demo_mint' } }">药材知识卡</RouterLink>
+      </nav>
       <h1>古籍问答</h1>
-      <p>查询古籍和药材资料，答复附原文出处。</p>
     </header>
-    <section class="context" aria-label="当前药材">
+    <details class="b-panel context">
+      <summary>当前药材 · {{ activeName || '未选择' }}</summary>
       <div class="row">
-        <p><strong>当前药材</strong> {{ activeName || '未选择' }}</p>
-        <button v-if="activeName" type="button" :disabled="changing" @click="change(null)">清除</button>
-        <button v-else-if="suggestion" type="button" :disabled="changing" @click="chooseSuggestion">选择来源药材</button>
+
+        <button v-if="activeName || turns.length" type="button" :disabled="changing" @click="change(null)">{{ activeName ? '清除药材' : '清除追问上下文' }}</button>
+        <button v-if="!activeName && suggestion" type="button" :disabled="changing" @click="chooseSuggestion">选择知识卡中的药材</button>
       </div>
       <form role="search" @submit.prevent="search">
         <label for="chat-herb">查找药材</label>
@@ -164,55 +186,64 @@ onBeforeUnmount(() => searchController?.abort())
           </button>
         </li>
       </ul>
-    </section>
-    <section class="turns" aria-label="对话">
+    </details>
+    <section ref="transcript" class="turns" aria-label="对话" role="log" tabindex="0">
       <article v-for="turn in turns" :key="turn.key">
+        <p class="question">{{ turn.question }}</p>
+        <div class="answer b-panel">
         <small v-if="turn.subject">{{ turn.subject }}</small>
-        <h2>{{ turn.question }}</h2>
-        <p class="answer">{{ turn.result.answer }}</p>
+        <p class="answer-text">{{ turn.result.answer.endsWith(usageNotice) ? turn.result.answer.slice(0, -usageNotice.length).trimEnd() : turn.result.answer }}</p>
         <div v-if="turn.result.related_formula_ids?.length">
           <h3>关联方剂</h3>
           <ul>
             <li v-for="id in turn.result.related_formula_ids" :key="id">
-              <RouterLink :to="{ name: 'formula-detail', params: { formulaId: id } }">{{ id }}</RouterLink>
+              <KnowledgeLink kind="formula" :id="id" />
             </li>
           </ul>
         </div>
         <div v-if="turn.result.citations.length">
           <h3>引用</h3>
-          <p v-for="citation in turn.result.citations" :key="citation.chunk_id">
-            <strong>{{ citation.kind === 'classic_original' ? '古籍原文' : citation.kind === 'modern_commentary' ? '现代注解' : '现代参考' }}</strong>
-            {{ citation.excerpt }}
-          </p>
           <SourceLinks :sources="turn.result.citations" />
         </div>
+        </div>
       </article>
+      <template v-if="submitted">
+        <p class="question">{{ submitted }}</p>
+        <p class="answer b-panel" role="status">正在检索资料…</p>
+      </template>
     </section>
-    <form class="compose" @submit.prevent="ask">
+    <form class="compose b-panel" @submit.prevent="ask">
+      <p class="b-muted usage">{{ usageNotice }}</p>
       <label for="chat-question">你的问题</label>
-      <textarea id="chat-question" v-model="question" maxlength="1000" rows="3" placeholder="例如：桂枝的性味与归经是什么？"></textarea>
+      <textarea id="chat-question" v-model="question" maxlength="1000" rows="2" :disabled="sending" placeholder="例如：桂枝的性味与归经是什么？"></textarea>
       <div class="row">
         <p v-if="feedback" role="alert">{{ feedback }}</p>
-        <p v-else-if="sending" role="status">正在检索资料…</p>
-        <button type="submit" :disabled="sending || changing || !question.trim()">发送</button>
+        <button type="submit" :disabled="sending || changing || !question.trim()">{{ feedback ? '重试发送' : '发送' }}</button>
       </div>
     </form>
   </main>
 </template>
 
 <style scoped>
-.chat { max-width: 44rem; margin: auto; padding: 1rem; color: #1d3026; font: 1rem/1.55 system-ui, sans-serif; }
-h1 { margin: 0.25rem 0; } h2 { font-size: 1.05rem; margin: 0 0 0.5rem; }
-h3 { font-size: 0.9rem; }
-header, section, form, article { margin-bottom: 0.8rem; }
-.context, article, .compose { border: 1px solid #cbd9cb; border-radius: 0.55rem; padding: 0.8rem; }
-.row { display: flex; gap: 0.55rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-label { display: block; font-weight: 600; margin-bottom: 0.3rem; }
-input, textarea, button { font: inherit; padding: 0.45rem; border: 1px solid #a4b9a9; border-radius: 0.35rem; }
-input { min-width: 0; flex: 1; }
-textarea { width: 100%; box-sizing: border-box; resize: vertical; }
-button { background: #285a43; color: white; }
-button:disabled { opacity: 0.55; }
-.answer { white-space: pre-wrap; overflow-wrap: anywhere; }
-a { color: #285a43; }
+.chat { max-width: 52rem; height: 100dvh; min-height: 0; display: flex; flex-direction: column; gap: .5rem; padding-bottom: max(.45rem, env(safe-area-inset-bottom)); overflow: hidden; }
+.b-heading { margin: 0; padding-bottom: .25rem; }
+.b-heading h1 { margin: .1rem 0; }
+.b-actions a { min-height: 36px; }
+.context { flex: none; padding-block: .35rem; max-height: 31dvh; overflow: auto; }
+.context summary { cursor: pointer; min-height: 44px; line-height: 44px; }
+.turns { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: .25rem .2rem; scroll-padding-block: 1rem; }
+.question, .answer { width: fit-content; max-width: min(94%, 42rem); box-sizing: border-box; margin-block: .35rem .7rem; }
+.question { margin-inline-start: auto; border-radius: .75rem .75rem .15rem .75rem; padding: .6rem .8rem; background: var(--b-green); color: white; white-space: pre-wrap; }
+.answer { border-radius: .75rem .75rem .75rem .15rem; }
+.answer-text { margin: 0; white-space: pre-wrap; }
+.answer h3 { font-size: .9rem; margin-bottom: .25rem; }
+.compose { flex: none; padding: .5rem .75rem; }
+.usage { margin: 0; }
+label { display: block; font-weight: 600; }
+.row { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.row input { flex: 1; }
+.compose .row { justify-content: flex-end; }
+.compose textarea { width: 100%; resize: vertical; max-height: 25dvh; }
+.compose [role=alert] { flex: 1; margin: 0; }
+
 </style>

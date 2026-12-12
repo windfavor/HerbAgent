@@ -131,19 +131,24 @@ async def chat(request: Request, body: ChatInput):
                     "trace_id": trace_id, "question": question,
                 })
 
-    attempt, topic = reservation["attempt"], None
+    attempt = reservation["attempt"]
+    topic = target_herb_id = None
+    formula_ids = []
     try:
         try:
             state = await asyncio.wait_for(run(), timeout=REQUEST_BUDGET_SECONDS)
             await run_in_threadpool(verify_citations, state["result"])
             topic = state.get("topic")
+            target_herb_id = state.get("target_herb_id")
+            if topic in {"formula", "formula_list"}:
+                formula_ids = state["result"]["related_formula_ids"]
             status, payload = 200, envelope(trace_id, "OK", "请求成功", state["result"])
         except asyncio.TimeoutError:
             status, payload = 504, envelope(trace_id, "REQUEST_TIMEOUT", "本轮问答超时，请重试")
         except KnowledgeError as error:
             status, payload = error.status, envelope(trace_id, error.code, error.message)
         await run_in_threadpool(
-            store.finish, session_id, body.context_revision, keys[0], attempt, status, payload, question, topic,
+            store.finish, session_id, body.context_revision, keys[0], attempt, status, payload, question, topic, target_herb_id, formula_ids,
         )
         return JSONResponse(payload, status_code=status)
     finally:

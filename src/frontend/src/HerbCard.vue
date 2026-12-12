@@ -59,17 +59,23 @@ watch(() => props.herbId, async (id, _previousId, onCleanup) => {
 </script>
 
 <template>
-  <main class="card" aria-label="药材知识卡">
+  <main class="b-page card" aria-label="药材知识卡">
+    <nav class="b-actions"><RouterLink to="/">返回首页</RouterLink><RouterLink :to="{ name: 'herb-directory' }">本草阁</RouterLink></nav>
     <HerbLookup />
     <template v-if="status === 'ready'">
+      <header class="b-heading">
       <h1>{{ herb.name }}</h1>
+      <div class="b-actions">
       <RouterLink :to="{ name: 'herb-chat', query: { herb: herb.herb_id } }">古籍问答</RouterLink>
-      · <RouterLink :to="{ name: 'formulas', query: { herb_id: herb.herb_id } }">既有方剂</RouterLink>
-      <p class="notice">{{ usageNotice }}</p>
+      <RouterLink :to="{ name: 'formulas', query: { herb_id: herb.herb_id } }">既有方剂</RouterLink>
+      <a href="#knowledge-graph">知识图谱</a>
+      </div>
+      <p class="notice b-muted">{{ usageNotice }}</p>
       <p v-if="herb.graph_version === 'demo'" class="demo">联调样例</p>
-      <h2>药材别名</h2>
-      <p>{{ herb.aliases.join('、') || '暂无资料' }}</p>
-      <section>
+            </header>
+      <section class="b-panel"><h2>药材别名</h2>
+      <p>{{ herb.aliases.join('、') || '暂无资料' }}</p></section>
+      <section class="b-panel">
         <h2>基原与药用部位</h2>
         <p v-if="!herb.origins.length">暂无资料</p>
         <div v-for="origin in herb.origins" :key="JSON.stringify(origin)">
@@ -85,7 +91,7 @@ watch(() => props.herbId, async (id, _previousId, onCleanup) => {
           <SourceLinks :sources="origin.sources" />
         </div>
       </section>
-      <section v-for="[field, title] in factSections" :key="field">
+      <section class="b-panel" v-for="[field, title] in factSections" :key="field">
         <h2>{{ title }}</h2>
         <p v-if="!factsFor(field).length">暂无资料</p>
         <div v-for="fact in factsFor(field)" :key="fact.fact_id">
@@ -101,7 +107,7 @@ watch(() => props.herbId, async (id, _previousId, onCleanup) => {
           <SourceLinks :sources="fact.sources" />
         </div>
       </section>
-      <HerbGraph :herb-id="herb.herb_id" :version="herb.graph_version" />
+      <HerbGraph id="knowledge-graph" class="b-panel" :herb-id="herb.herb_id" :version="herb.graph_version" />
     </template>
     <p v-else-if="status === 'loading'" role="status">正在加载药材资料…</p>
     <p v-else-if="status === 'not-found'" role="status">未找到该药材</p>
@@ -109,42 +115,11 @@ watch(() => props.herbId, async (id, _previousId, onCleanup) => {
   </main>
 </template>
 
-<style>
-body {
-  margin: 0;
-  background: #f1f5f1;
-  color: #1d3026;
-  font-family: system-ui, "Microsoft YaHei", sans-serif;
-  line-height: 1.6;
-}
-
-.card {
-  box-sizing: border-box;
-  max-width: 36rem;
-  margin: 3rem auto;
-  width: calc(100% - 2rem);
-  padding: 1.5rem;
-  background: white;
-  border: 1px solid #cbd9cb;
-  border-radius: 0.75rem;
-}
-
-h1, h2, p {
-  margin: 0;
-}
-
-h1 { margin-top: 1rem; }
-.notice { color: #3a644a; font-size: 0.875rem; }
-h2 {
-  margin-top: 1.5rem;
-  font-size: 1rem;
-}
-
-.demo {
-  color: #3a644a;
-  font-size: 0.875rem;
-}
-@media (max-width: 480px) {
-  .card { margin: 0.75rem auto; width: calc(100% - 1rem); padding: 0.85rem; }
-}
+<style scoped>
+.card { max-width: 52rem; }
+.b-panel { margin-block: .65rem; }
+.b-panel h2 { margin-top: 0; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: .2rem .75rem; }
+dd { margin: 0; }
+dt { color: var(--b-muted); }
 </style>

@@ -86,6 +86,23 @@ def canonical_id(db, herb_id):
     return herb["herb_id"]
 
 
+def find_formulas(db, herb_id: str | None, topic: str, limit: int) -> list[dict]:
+    paths = matching_paths(db, herb_id, topic)
+    items = []
+    for formula_id in sorted(paths, key=lambda key: (min(map(len, paths[key])), key)):
+        formula = load_formula(db, formula_id)
+        if formula is None:
+            continue
+        reason = "同时匹配所选药材及主题" if herb_id and topic else "原方含所选药材" if herb_id else "方中药材有相关主题资料"
+        items.append({
+            **formula, "reason": reason,
+            "paths": [describe_path(db, edges) for edges in paths[formula_id]],
+        })
+        if len(items) == limit:
+            break
+    return items
+
+
 @router.get("/formulas")
 def search_formulas(
     request: Request, herb_id: str | None = None, topic: str | None = None,
@@ -98,19 +115,7 @@ def search_formulas(
     with read_knowledge() as db:
         version = graph_version(db)
         key = canonical_id(db, herb_id)
-        paths = matching_paths(db, key, topic)
-        items = []
-        for formula_id in sorted(paths, key=lambda key: (min(map(len, paths[key])), key)):
-            formula = load_formula(db, formula_id)
-            if formula is None:
-                continue
-            reason = "同时匹配所选药材及主题" if key and topic else "原方含所选药材" if key else "方中药材有相关主题资料"
-            items.append({
-                **formula, "reason": reason,
-                "paths": [describe_path(db, edges) for edges in paths[formula_id]],
-            })
-            if len(items) == limit:
-                break
+        items = find_formulas(db, key, topic, limit)
         return success(request, {"items": items, "graph_version": version, "usage_notice": USAGE_NOTICE})
 
 
