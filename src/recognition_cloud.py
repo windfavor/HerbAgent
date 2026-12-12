@@ -110,22 +110,38 @@ def build_recognition(output, images, settings, graph, local_result, local_statu
 
     candidates = []
     for candidate in vision.candidates:
-        ids = labels.get(normalize_name(candidate.name), set())
-        views = {entry.view for entry in candidate.evidence}
-        if (not candidate.name.strip() or (vision.status == "recognized" and not views)
-                or len(views) != len(candidate.evidence)
-                or any(view < 1 or view > len(images) for view in views)
-                or any(not entry.observation.strip() for entry in candidate.evidence)):
-            raise api_error(502, "UPSTREAM_INVALID_RESPONSE", "图文模型引用了无效的图片或观察依据。")
+        name = candidate.name.strip()
+        if not name:
+            raise api_error(502, "UPSTREAM_INVALID_RESPONSE", "图文模型没有返回有效的候选名称。")
+
+        observations_by_view = {}
+        for entry in candidate.evidence:
+            if not 1 <= entry.view <= len(images):
+                raise api_error(
+                    502, "UPSTREAM_INVALID_RESPONSE",
+                    f"图文模型引用了第 {entry.view} 张图，本次只有 {len(images)} 张。请重试。",
+                )
+            observation = entry.observation.strip()
+            if not observation:
+                raise api_error(502, "UPSTREAM_INVALID_RESPONSE", "图文模型返回了空白的图片观察依据。")
+
+            observations = observations_by_view.setdefault(entry.view, [])
+            if observation not in observations:
+                observations.append(observation)
+
+        if vision.status == "recognized" and not observations_by_view:
+            raise api_error(502, "UPSTREAM_INVALID_RESPONSE", "图文模型给出了候选，但没有返回对应图片的观察依据。")
+
+        ids = labels.get(normalize_name(name), set())
         candidates.append({
             "herb_id": next(iter(ids)) if len(ids) == 1 else None,
-            "name": candidate.name.strip(),
+            "name": name,
             "evidence": [
                 {
-                    "image_id": images[entry.view - 1]["image_id"],
-                    "part": images[entry.view - 1]["part"],
-                    "observation": entry.observation.strip(),
-                } for entry in candidate.evidence
+                    "image_id": images[view - 1]["image_id"],
+                    "part": images[view - 1]["part"],
+                    "observation": "；".join(observations),
+                } for view, observations in observations_by_view.items()
             ],
         })
 
