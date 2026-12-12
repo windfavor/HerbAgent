@@ -1,6 +1,7 @@
 <script setup>
 import { usageNotice } from './usageNotice.js'
-import { ref, watch } from 'vue'
+import { nextTick, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import SourceLinks from './SourceLinks.vue'
 import HerbLookup from './HerbLookup.vue'
 import HerbGraph from './HerbGraph.vue'
@@ -9,14 +10,16 @@ const props = defineProps({
   herbId: { type: String, required: true },
 })
 
+const route = useRoute()
 const herb = ref(null)
+const cautions = ref(null)
+const cautionsStatus = ref('loading')
 const status = ref('loading')
 
 const materialStates = { fresh: '鲜品', dried: '干燥品', processed: '加工品' }
 const factSections = [
   ['properties', '性味与归经'],
   ['effects', '传统功效'],
-  ['cautions', '配伍注意'],
   ['authenticity_guide', '鉴别资料'],
   ['harvest_season', '采集季节'],
 ]
@@ -35,6 +38,8 @@ watch(() => props.herbId, async (id, _previousId, onCleanup) => {
   const controller = new AbortController()
   onCleanup(() => controller.abort())
   herb.value = null
+  cautions.value = null
+  cautionsStatus.value = 'loading'
   status.value = 'loading'
 
   try {
@@ -54,13 +59,36 @@ watch(() => props.herbId, async (id, _previousId, onCleanup) => {
     status.value = 'ready'
   } catch {
     if (!controller.signal.aborted) status.value = 'error'
+    return
+  }
+
+  try {
+    const params = new URLSearchParams({ herb_id: herb.value.herb_id })
+    const response = await fetch('/api/v1/cautions?' + params, { signal: controller.signal })
+    if (!response.ok) throw new Error('Cautions lookup failed')
+    const { data } = await response.json()
+    if (controller.signal.aborted) return
+    if (data.graph_version !== herb.value.graph_version) throw new Error('Graph version changed')
+    cautions.value = data.cautions
+    cautionsStatus.value = 'ready'
+  } catch {
+    if (!controller.signal.aborted) cautionsStatus.value = 'error'
   }
 }, { immediate: true })
+
+watch([status, () => route.hash], async ([cardStatus, hash]) => {
+  if (cardStatus !== 'ready' || !hash) return
+  await nextTick()
+  document.getElementById(hash.slice(1))?.scrollIntoView()
+})
 </script>
 
 <template>
   <main class="b-page card" aria-label="药材知识卡">
-    <nav class="b-actions"><RouterLink to="/">返回首页</RouterLink><RouterLink :to="{ name: 'herb-directory' }">本草阁</RouterLink></nav>
+    <nav class="b-actions">
+      <a href="/demo/onnx/">返回识别</a>
+      <RouterLink :to="{ name: 'herb-directory' }">本草阁</RouterLink>
+    </nav>
     <HerbLookup />
     <template v-if="status === 'ready'">
       <header class="b-heading">
@@ -68,7 +96,9 @@ watch(() => props.herbId, async (id, _previousId, onCleanup) => {
       <div class="b-actions">
       <RouterLink :to="{ name: 'herb-chat', query: { herb: herb.herb_id } }">古籍问答</RouterLink>
       <RouterLink :to="{ name: 'formulas', query: { herb_id: herb.herb_id } }">既有方剂</RouterLink>
+      <RouterLink :to="{ name: 'association-rules', query: { herb_id: herb.herb_id } }">关联规则</RouterLink>
       <a href="#knowledge-graph">知识图谱</a>
+      <a href="#cautions">配伍注意</a>
       </div>
       <p class="notice b-muted">{{ usageNotice }}</p>
       <p v-if="herb.graph_version === 'demo'" class="demo">联调样例</p>
@@ -91,7 +121,20 @@ watch(() => props.herbId, async (id, _previousId, onCleanup) => {
           <SourceLinks :sources="origin.sources" />
         </div>
       </section>
-      <section class="b-panel" v-for="[field, title] in factSections" :key="field">
+      <section id="cautions" class="b-panel">
+        <h2>配伍注意</h2>
+        <p v-if="cautionsStatus === 'loading'" role="status">正在查询配伍资料…</p>
+        <p v-else-if="cautionsStatus === 'error'" role="alert">配伍资料暂不可用，请刷新重试。</p>
+        <template v-else>
+          <p>{{ cautions.notice }}</p>
+          <div v-for="fact in cautions.facts" :key="fact.fact_id">
+            <p>{{ fact.value.text }}</p>
+            <p v-if="fact.value.scope">适用范围：{{ fact.value.scope }}</p>
+            <SourceLinks :sources="fact.sources" />
+          </div>
+        </template>
+      </section>
+      <section v-for="[field, title] in factSections" :id="field" :key="field" class="b-panel">
         <h2>{{ title }}</h2>
         <p v-if="!factsFor(field).length">暂无资料</p>
         <div v-for="fact in factsFor(field)" :key="fact.fact_id">

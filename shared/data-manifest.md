@@ -1,4 +1,4 @@
-# T04 B 线数据来源清单
+# T04 数据来源清单
 
 核验日期为 2026-12-12。首批快照为 `graph_t07_poc_v1`，只有一味药材、一种列名基原、一项性味与归经事实和两条短证据片段。种子文件为 `data/graph/mint.sql`。
 
@@ -35,7 +35,7 @@
 - [麻黄汤校对资料](https://sys01.lib.hkbu.edu.hk/cmed/cmfid/detail.php?id=F00001)
 - [葛根汤校对资料](https://dep.mohw.gov.tw/DOCMAP/cp-866-5548-108.html)
 
-[首批十种药材 ID](herb-ids.json) 是待 A/B 共审的候选清单，共有 1 条既有薄荷卡 ID、8 条本批方剂药味 ID、1 条未入库的陈皮候选。没有预设模型类别编号，也没有将候选清单写成训练标签或已验收的识别范围。后续共同确认基原、药用部位、可拍部位、鲜干形态、图片许可和模型映射。
+[共享药材 ID 清单](herb-ids.json) 待 A/B 共审。首批含 1 条既有薄荷卡 ID、8 条本批方剂药味 ID 和 1 条未入库的陈皮候选。金银花已补为 A 线识别小样，使用 `herb_jinyinhua`，待知识库收录。没有预设模型类别编号，也没有将候选清单写成训练标签或已验收的识别范围。后续共同确认基原、药用部位、可拍部位、鲜干形态、图片许可和模型映射。
 
 ## T04 扩充快照
 
@@ -67,3 +67,18 @@ Wikisource 固定修订网页在本机直连超时。通过可访问的 GitHub �
 
 - [官方药典公告及附件](https://dep.mohw.gov.tw/DOCMAP/fp-759-63293-108.html) · [政府网站资料开放声明](https://www.mohw.gov.tw/www/cp-81-155-1.html)
 - [同版镜像·桂枝个论](https://chinese-medicine.com.tw/wp-content/uploads/2022/01/%E8%87%BA%E7%81%A3%E4%B8%AD%E8%97%A5%E5%85%B8%E7%AC%AC%E5%9B%9B%E7%89%88-%E9%9B%BB%E5%AD%90%E6%9B%B80929.pdf#page=401) · [同版镜像·细辛注意事项](https://chinese-medicine.com.tw/wp-content/uploads/2022/01/%E8%87%BA%E7%81%A3%E4%B8%AD%E8%97%A5%E5%85%B8%E7%AC%AC%E5%9B%9B%E7%89%88-%E9%9B%BB%E5%AD%90%E6%9B%B80929.pdf#page=464)
+
+## T04 A 线识别小样
+
+本地样本在仓库旁的 `test_pics/`，共 5 张植物照片和 1 张用于范围外测试的流程图。下表按本地文件名匹配来源页，许可栏记录已核对的信息。云端测试前需核对所选照片的署名、许可条件及模型服务的数据使用方式。
+
+| 本地文件 | 样本标签 | 拍摄部位或用途 | 作者及来源页许可 |
+|---|---|---|---|
+| `Mentha_canadensis_15-p.bot-mentha.cana-02.jpg` | 薄荷 · `demo_mint` | 部位待核 | [Wikimedia Commons 来源页](https://commons.wikimedia.org/wiki/File:Mentha_canadensis_15-p.bot-mentha.cana-02.jpg)，作者及许可待逐页核对 |
+| `Mentha_canadensis_15-p.bot-mentha.cana-03.jpg` | 薄荷 · `demo_mint` | 叶 | Gilles Ayotte，[CC BY-SA 4.0 来源页](https://commons.wikimedia.org/wiki/File:Mentha_canadensis_15-p.bot-mentha.cana-03.jpg) |
+| `1280px-Japanese_honeysuckle_(3151892929).jpg` | 金银花 · `herb_jinyinhua` | 金银花照片，部位待按原图标注 | John Tann，[CC BY 2.0 来源页](https://commons.wikimedia.org/wiki/File:Japanese_honeysuckle_(3151892929).jpg) |
+| `3840px-Japanese_honeysuckle_(25537257552).jpg` | 金银花 · `herb_jinyinhua` | 金银花照片，部位待按原图标注 | Melissa McMasters，[CC BY 2.0 来源页](https://commons.wikimedia.org/wiki/File:Japanese_honeysuckle_(25537257552).jpg) |
+| `1280px-2019-05-23_13_53_08_Japanese_Honeysuckle_flowers_…Virginia.jpg` | 金银花 · `herb_jinyinhua` | 花 | [Wikimedia Commons 来源页](https://commons.wikimedia.org/wiki/File:2019-05-23_13_53_08_Japanese_Honeysuckle_flowers_along_Old_Dairy_Road_in_the_Franklin_Farm_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg)，作者及许可待逐页核对 |
+| `mermaid-diagram.png` | 范围外 | 本地回归用流程图 | 本地文件，来源及外发许可待核 |
+
+两张薄荷照片的编号属于同一素材系列，暂按同一组管理。三张金银花照片分别保留来源记录，尚无同一实物的多视角证据。此批样本用于上传和协议小样，后续需补有分组证据的训练与独立测试照片。

@@ -80,10 +80,11 @@ def change_context(request: Request, session_id: str, body: ContextInput):
         if body.origin == "cloud_candidate":
             if body.recognition_id is None or not body.recognition_id.strip():
                 raise invalid()
-            # API-03 formal recognition records are not yet available. Never
-            # turn a caller-supplied candidate into an authenticated selection.
-            raise not_found("没有可核验的当前会话识别记录")
-        if body.recognition_id is not None:
+            if not request.app.state.upload_store.has_recognized_candidate(
+                session_id, body.recognition_id, body.herb_id,
+            ):
+                raise not_found("没有可核验的当前会话识别记录")
+        elif body.recognition_id is not None:
             raise invalid()
         herb_id = canonical_herb(body.herb_id)
     data = store.change(session_id, body.expected_revision, herb_id)
