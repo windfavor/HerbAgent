@@ -4,7 +4,11 @@ from typing import Annotated, Literal
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 
-app = FastAPI()
+from recognition_api import lifespan, router
+from recognition_images import read_image_bytes, validate_image
+
+app = FastAPI(lifespan=lifespan)
+app.include_router(router)
 
 
 @app.get("/demo/recognition")
@@ -38,6 +42,10 @@ def receive_uploads(
 
     if len(files) != len(parts):
         raise HTTPException(status_code=400, detail="每张图片都需要一个部位。")
+
+    for position, file in enumerate(files, start=1):
+        media_type, content = read_image_bytes(file, position)
+        validate_image(content, media_type, position)
 
     return {
         "items": [
