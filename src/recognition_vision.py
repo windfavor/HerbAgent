@@ -9,7 +9,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from recognition_store import api_error
+from .recognition_store import api_error
 
 MAX_PROVIDER_RESPONSE = 256 * 1024
 PROVIDER_TIMEOUT = 25

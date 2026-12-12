@@ -4,8 +4,8 @@ from typing import Annotated, Literal
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 
-from recognition_api import lifespan, router
-from recognition_images import read_image_bytes, validate_image
+from .recognition_api import lifespan, router
+from .recognition_images import read_image_bytes, validate_image
 
 app = FastAPI(lifespan=lifespan)
 app.include_router(router)

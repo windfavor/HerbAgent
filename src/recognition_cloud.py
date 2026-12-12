@@ -6,7 +6,7 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from recognition_store import api_error, iso_time
+from .recognition_store import api_error, iso_time
 
 Part = Literal["leaf", "stem", "root", "fruit", "flower", "whole", "unknown"]
 Nonempty = Annotated[str, Field(min_length=1)]

@@ -17,12 +17,12 @@ from pydantic import ValidationError
 from starlette.datastructures import UploadFile
 from starlette.formparsers import MultiPartException, MultiPartParser
 
-from recognition_images import MAX_IMAGE_BYTES, PARTS, read_image_bytes, validate_image
-from recognition_cloud import RecognitionRequest, build_recognition, validated_local
-from recognition_store import (
+from .recognition_images import MAX_IMAGE_BYTES, PARTS, read_image_bytes, validate_image
+from .recognition_cloud import RecognitionRequest, build_recognition, validated_local
+from .recognition_store import (
     RECOGNITION_ROUTE, RETENTION_SECONDS, UPLOAD_ROUTE, UploadStore, api_error, iso_time,
 )
-from recognition_vision import PROVIDER_TIMEOUT, GraphSnapshot, VisionSettings, call_vision
+from .recognition_vision import PROVIDER_TIMEOUT, GraphSnapshot, VisionSettings, call_vision
 
 logger = logging.getLogger(__name__)
 MAX_UPLOAD_BODY = 3 * MAX_IMAGE_BYTES + 64 * 1024

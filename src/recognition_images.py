@@ -4,7 +4,7 @@ from struct import error as StructError
 from PIL import Image, ImageOps
 from starlette.datastructures import UploadFile
 
-from recognition_store import api_error
+from .recognition_store import api_error
 
 PARTS = ("leaf", "stem", "root", "fruit", "flower", "whole", "unknown")
 IMAGE_FORMATS = {"image/jpeg": "JPEG", "image/png": "PNG", "image/webp": "WEBP"}
