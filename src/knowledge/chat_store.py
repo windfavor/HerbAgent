@@ -26,6 +26,8 @@ class ChatStore:
                     context_revision INTEGER NOT NULL,
                     question TEXT NOT NULL,
                     topic TEXT,
+                    target_herb_id TEXT,
+                    formula_ids TEXT NOT NULL DEFAULT '[]',
                     answer TEXT NOT NULL
                 );
                 CREATE INDEX IF NOT EXISTS chat_history ON chat_messages
@@ -36,6 +38,13 @@ class ChatStore:
                     lease_until INTEGER NOT NULL
                 );
             """)
+            db.execute("BEGIN IMMEDIATE")
+            columns = {row[1] for row in db.execute("PRAGMA table_info(chat_messages)")}
+            if "target_herb_id" not in columns:
+                db.execute("ALTER TABLE chat_messages ADD COLUMN target_herb_id TEXT")
+            if "formula_ids" not in columns:
+                db.execute("ALTER TABLE chat_messages ADD COLUMN formula_ids TEXT NOT NULL DEFAULT '[]'")
+            db.commit()
 
     def authorize(self, authorization: str, session_id: str):
         scheme, _, token = authorization.partition(" ")
@@ -111,23 +120,22 @@ class ChatStore:
                     SET attempt=excluded.attempt, lease_until=excluded.lease_until
                 """, (*lookup, fingerprint, attempt, lease_until, current["expires_at"]),
             )
-            # Unbound name resolution is intentionally scoped to its own turn.
-            history = []
-            if current["active_herb_id"] is not None:
-                history = [dict(row) for row in db.execute(
-                    """
-                    SELECT topic, question, answer FROM chat_messages
-                    WHERE session_id=? AND context_revision=?
-                    ORDER BY message_id DESC LIMIT ?
-                    """, (session_id, revision, HISTORY_LIMIT),
-                )][::-1]
+            history = [dict(row) for row in db.execute(
+                """
+                SELECT topic, target_herb_id, formula_ids FROM chat_messages
+                WHERE session_id=? AND context_revision=?
+                ORDER BY message_id DESC LIMIT ?
+                """, (session_id, revision, HISTORY_LIMIT),
+            )][::-1]
+            for message in history:
+                message["formula_ids"] = json.loads(message["formula_ids"])
             return {"attempt": attempt, "active_herb_id": current["active_herb_id"], "history": history}
 
     def release(self, session_id, attempt):
         with self.sessions.connect() as db:
             db.execute("DELETE FROM chat_leases WHERE session_id=? AND attempt=?", (session_id, attempt))
 
-    def finish(self, session_id, revision, key, attempt, status, payload, question, topic):
+    def finish(self, session_id, revision, key, attempt, status, payload, question, topic, target_herb_id, formula_ids):
         with self.sessions.connect() as db:
             db.execute("BEGIN IMMEDIATE")
             current = self.snapshot(db, session_id)
@@ -149,7 +157,11 @@ class ChatStore:
                 raise KnowledgeError(409, "REQUEST_IN_PROGRESS", "本次请求已经失效，请重新提交")
             if status == 200 and payload["data"]["status"] == "answered":
                 db.execute(
-                    "INSERT INTO chat_messages (session_id, context_revision, question, topic, answer) VALUES (?, ?, ?, ?, ?)",
-                    (session_id, revision, question, topic, payload["data"]["answer"]),
+                    """
+                    INSERT INTO chat_messages
+                        (session_id, context_revision, question, topic, target_herb_id, formula_ids, answer)
+                    VALUES (?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (session_id, revision, question, topic, target_herb_id, json.dumps(formula_ids), payload["data"]["answer"]),
                 )
             db.execute("DELETE FROM chat_leases WHERE session_id=? AND attempt=?", (session_id, attempt))

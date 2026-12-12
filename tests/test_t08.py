@@ -120,7 +120,7 @@ class ChatIntegration(unittest.TestCase):
         account = self.session()
         bound = self.answer(self.ask(account, 0, "CINNAMOMI RAMULUS 的性味与归经是什么？"))
         self.assertIsNone(bound["active_herb_id"])
-        self.answer(self.ask(account, 0, "它的性味是什么？"), "clarify")
+        self.answer(self.ask(account, 0, "性味是什么？"), "clarify")
         classic = self.answer(self.ask(account, 0, "《傷寒論》白虎加人參湯方在哪一條？"))
         self.assertIn("shl_2607901_formula_026_1", {i["chunk_id"] for i in classic["citations"]})
         self.assertEqual(classic["citations"][0]["kind"], "classic_original")
@@ -132,6 +132,60 @@ class ChatIntegration(unittest.TestCase):
         self.assertIn("暂无记录", missing["answer"])
         self.outcome(self.change(account, 0, "herb_guizhi", origin="cloud_candidate",
                                  recognition_id="unverified"), 404, "NOT_FOUND")
+
+    def test_unselected_mint_reference_and_named_formula_comparison(self):
+        account, other = self.session(), self.session()
+        self.assertIsNone(self.answer(self.ask(account, 0, "薄荷的性味是什么？"))["active_herb_id"])
+        origin = self.answer(self.ask(account, 0, "它的植物基原是什么？"))
+        self.assertIn("Mentha", origin["answer"])
+        self.assertIsNone(origin["active_herb_id"])
+        self.answer(self.ask(other, 0, "它的植物基原是什么？"), "clarify")
+        left = self.answer(self.ask(account, 0, "桂枝汤由哪些药材组成？"))
+        self.assertIn("芍藥", left["answer"])
+        self.assertEqual(len(left["related_formula_ids"]), 1)
+        compared = self.answer(self.ask(account, 0, "比较桂枝汤和麻黄汤的组成"))
+        self.assertIn("两方共有", compared["answer"])
+        self.assertEqual(len(compared["related_formula_ids"]), 2)
+        self.assertGreaterEqual(len(compared["citations"]), 2)
+        self.answer(self.ask(account, 0, "比较桂枝汤和无名汤的组成"), "clarify")
+        self.answer(self.ask(account, 0, "桂枝汤和麻黄汤我该用哪个？"), "refused")
+        self.outcome(self.change(account, 0, "herb_guizhi"), 200, "OK")
+        self.assertIn("Cinnamomum", self.answer(self.ask(account, 1, "它的植物基原是什么？"))["answer"])
+        self.outcome(self.change(account, 1, None, origin="clear"), 200, "OK")
+        self.answer(self.ask(account, 2, "它的植物基原是什么？"), "clarify")
+
+    def test_formula_routing_uses_t09_and_follows_named_subject(self):
+        account = self.session()
+        with patch("src.knowledge.vector_probe.search", side_effect=AssertionError("structured query used BGE")):
+            query = self.answer(self.ask(account, 0, "和温通经脉相关的方剂有哪些？"))
+            expected = self.client.get("/api/v1/formulas", params={"topic": "温通经脉", "limit": 4}).json()["data"]
+            self.assertEqual(query["related_formula_ids"], [item["formula_id"] for item in expected["items"]])
+            by_herb = self.answer(self.ask(account, 0, "含有桂枝的既有方剂有哪些？"))
+            expected = self.client.get("/api/v1/formulas", params={"herb_id": "herb_guizhi", "limit": 4}).json()["data"]
+            self.assertEqual(by_herb["related_formula_ids"], [item["formula_id"] for item in expected["items"]])
+            self.answer(self.ask(account, 0, "宣散风热有哪些方剂？"), "insufficient_evidence")
+            compared = self.answer(self.ask(account, 0, "比較桂枝湯、麻黃湯與葛根湯的組成"))
+            self.assertIn("各方共有", compared["answer"])
+            self.assertEqual(compared["related_formula_ids"], [
+                "formula_guizhi_tang", "formula_mahuang_tang", "formula_gegen_tang",
+            ])
+            self.assertGreaterEqual(len(compared["citations"]), 3)
+            self.answer(self.ask(account, 0, "比较桂枝汤、麻黄汤和无名汤的组成"), "clarify")
+            self.answer(self.ask(account, 0, "桂枝汤适合我的体质吗？"), "refused")
+            self.answer(self.ask(account, 0, "桂枝汤跟麻黄汤的组成有何异同？"))
+            last = self.answer(self.ask(account, 0, "后者的出处呢？"))
+            self.assertEqual(last["related_formula_ids"], ["formula_mahuang_tang"])
+            self.outcome(self.change(account, 0, None, origin="clear"), 200, "OK")
+            self.answer(self.ask(account, 1, "后者的出处呢？"), "clarify")
+
+    def test_unbound_source_followup_preserves_herb_and_revision(self):
+        account = self.session()
+        self.answer(self.ask(account, 0, "薄荷的性味是什么？"))
+        origin = self.answer(self.ask(account, 0, "它的植物基原是什么？"))
+        source = self.answer(self.ask(account, 0, "那，它的出处呢？"))
+        self.assertEqual(source["claims"], origin["claims"])
+        self.assertIsNone(source["active_herb_id"])
+        self.answer(self.ask(account, 0, "性味是什么？"), "clarify")
 
     def test_03_safety_and_idempotency(self):
         account = self.session()

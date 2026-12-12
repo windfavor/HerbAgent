@@ -52,7 +52,7 @@ npm.cmd --prefix src/frontend run dev
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m uvicorn main:app --app-dir src
+.\.venv\Scripts\python.exe -m uvicorn src.main:app --host 127.0.0.1 --port 8000
 ```
 
 再开一个 PowerShell 终端运行知识卡前端。

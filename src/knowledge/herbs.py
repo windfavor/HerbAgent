@@ -134,3 +134,20 @@ def get_cautions(
         if formula_id and db.execute("SELECT 1 FROM formulas WHERE formula_id = ?", (formula_id,)).fetchone() is None:
             raise not_found("未找到该方剂")
         return success(request, {**load_cautions(db, canonical, formula_id), "graph_version": version})
+
+
+@router.get("/knowledge-ui/herb-directory")
+def herb_directory(request: Request):
+    checked_query(request)
+    with read_knowledge() as db:
+        version = graph_version(db)
+        items = {
+            row["herb_id"]: {**dict(row), "aliases": []}
+            for row in db.execute("SELECT herb_id, name FROM herbs ORDER BY name, herb_id")
+        }
+        for row in db.execute("""
+            SELECT DISTINCT herb_id, alias FROM herb_aliases JOIN chunks USING (chunk_id)
+            WHERE license_status = 'verified_for_display' ORDER BY alias
+        """):
+            items[row["herb_id"]]["aliases"].append(row["alias"])
+        return success(request, {"items": list(items.values()), "graph_version": version})
