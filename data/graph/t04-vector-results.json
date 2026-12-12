@@ -1,0 +1,553 @@
+[
+  {
+    "query": "《傷寒論》白虎加人參湯方在哪一條？",
+    "indexed_chunks": 184,
+    "index": {
+      "corpus_version": "graph_t04_poc_v3-9936d88c6cac",
+      "corpus_sha256": "9936d88c6cace4679f3205c7e935ceb05d3e7aa9ac0d3a9ed708e42bb0ee718c",
+      "embedding_model_id": "BAAI/bge-small-zh-v1.5",
+      "export_revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+      "onnx_sha256": "b9837c19ce154ff0726d398ee77abbc03a7faf0476c6f93016c84e531be7ebb5",
+      "tokenizer_sha256": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26",
+      "dimension": 512,
+      "pooling": "CLS/l2",
+      "max_tokens": 256,
+      "padding": "right/longest-in-batch",
+      "query_prefix": "为这个句子生成表示以用于检索相关文章：",
+      "document_input": "locator_label + newline + excerpt",
+      "index_version": "aeba4cb28a5d1c6843f6c367de05644887c579d28ec6592d1bc3c36c4ba0a441"
+    },
+    "hits": [
+      {
+        "source_id": "shanghanlun_wikisource_2607901",
+        "chunk_id": "shl_2607901_formula_026_1",
+        "title": "傷寒論",
+        "edition": "維基文庫轉錄，固定修訂 2607901（2025-10-18）",
+        "kind": "classic_original",
+        "locator": {
+          "label": "辨太陽病脈證並治（上）第五 · 白虎加人參湯方 · 转录第 380–381 行",
+          "anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L380-L381"
+        },
+        "excerpt": "白虎加人參湯方",
+        "content_sha256": "33c411920acbbc20f1f0b00438a7e60db53505c826face595d66b1d17f74aeab",
+        "entity_ids": [
+          "formula_shl_026_1",
+          "herb_jingmi",
+          "herb_renshen",
+          "herb_shigao",
+          "herb_zhigancao",
+          "herb_zhimu"
+        ],
+        "cosine_distance": 0.308272
+      },
+      {
+        "source_id": "shanghanlun_wikisource_2607901",
+        "chunk_id": "shl_2607901_clause_039",
+        "title": "傷寒論",
+        "edition": "維基文庫轉錄，固定修訂 2607901（2025-10-18）",
+        "kind": "classic_original",
+        "locator": {
+          "label": "辨太陽病脈證並治（中）第六 · 条 39 · 转录第 455 行",
+          "anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L455"
+        },
+        "excerpt": "傷寒脈浮緩，身不疼，但重，乍有輕時，無少陰證者，大青龍湯發之。",
+        "content_sha256": "508c6dd4da41af70da404e9bd44cf4e7474e35efa8981556d4135daa1e77daf7",
+        "entity_ids": [],
+        "cosine_distance": 0.358839
+      },
+      {
+        "source_id": "shanghanlun_wikisource_2607901",
+        "chunk_id": "shl_2607901_clause_105",
+        "title": "傷寒論",
+        "edition": "維基文庫轉錄，固定修訂 2607901（2025-10-18）",
+        "kind": "classic_original",
+        "locator": {
+          "label": "辨太陽病脈證並治（中）第六 · 条 105 · 转录第 685 行",
+          "anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L685"
+        },
+        "excerpt": "傷寒十三日，過經，譫語者，以有熱也，當以湯下之。",
+        "content_sha256": "b2e60c1570315b59ebed84785d2b99aeaa77078fb7c47d60ee48e9ab268870f7",
+        "entity_ids": [],
+        "cosine_distance": 0.360658
+      },
+      {
+        "source_id": "shanghanlun_wikisource_2607901",
+        "chunk_id": "shl_2607901_clause_101",
+        "title": "傷寒論",
+        "edition": "維基文庫轉錄，固定修訂 2607901（2025-10-18）",
+        "kind": "classic_original",
+        "locator": {
+          "label": "辨太陽病脈證並治（中）第六 · 条 101 · 转录第 669 行",
+          "anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L669"
+        },
+        "excerpt": "傷寒中風，有柴胡證，但見一證便是，不必悉具。",
+        "content_sha256": "c870f8a214b13995752c0d6fc8d6de785eb4df188ed05fd2957b16f80258f2fe",
+        "entity_ids": [],
+        "cosine_distance": 0.374092
+      },
+      {
+        "source_id": "shanghanlun_wikisource_2607901",
+        "chunk_id": "shl_2607901_clause_041",
+        "title": "傷寒論",
+        "edition": "維基文庫轉錄，固定修訂 2607901（2025-10-18）",
+        "kind": "classic_original",
+        "locator": {
+          "label": "辨太陽病脈證並治（中）第六 · 条 41 · 转录第 463 行",
+          "anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L463"
+        },
+        "excerpt": "傷寒心下有水氣，咳而微喘，發熱不渴。",
+        "content_sha256": "3b7c607107c5290847b70fad3db9cd3de7994fd5eeec342d9e9c63a25d867294",
+        "entity_ids": [],
+        "cosine_distance": 0.377903
+      }
+    ],
+    "elapsed_seconds": 1.18,
+    "expected_chunk": "shl_2607901_formula_026_1",
+    "rank": 1
+  },
+  {
+    "query": "栀子与香豉组成的古方在哪里？",
+    "indexed_chunks": 184,
+    "index": {
+      "corpus_version": "graph_t04_poc_v3-9936d88c6cac",
+      "corpus_sha256": "9936d88c6cace4679f3205c7e935ceb05d3e7aa9ac0d3a9ed708e42bb0ee718c",
+      "embedding_model_id": "BAAI/bge-small-zh-v1.5",
+      "export_revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+      "onnx_sha256": "b9837c19ce154ff0726d398ee77abbc03a7faf0476c6f93016c84e531be7ebb5",
+      "tokenizer_sha256": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26",
+      "dimension": 512,
+      "pooling": "CLS/l2",
+      "max_tokens": 256,
+      "padding": "right/longest-in-batch",
+      "query_prefix": "为这个句子生成表示以用于检索相关文章：",
+      "document_input": "locator_label + newline + excerpt",
+      "index_version": "aeba4cb28a5d1c6843f6c367de05644887c579d28ec6592d1bc3c36c4ba0a441"
+    },
+    "hits": [
+      {
+        "source_id": "shanghanlun_wikisource_2607901",
+        "chunk_id": "shl_2607901_formula_076_3",
+        "title": "傷寒論",
+        "edition": "維基文庫轉錄，固定修訂 2607901（2025-10-18）",
+        "kind": "classic_original",
+        "locator": {
+          "label": "辨太陽病脈證並治（中）第六 · 梔子生薑豉湯方 · 转录第 591–592 行",
+          "anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L591-L592"
+        },
+        "excerpt": "梔子生薑豉湯方",
+        "content_sha256": "3288b96440fe38d475757fb6c1ea971705ee35e1896c3379da946f76875da289",
+        "entity_ids": [
+          "formula_shl_076_3",
+          "herb_shengjiang",
+          "herb_xiangchi",
+          "herb_zhizi"
+        ],
+        "cosine_distance": 0.435359
+      },
+      {
+        "source_id": "shanghanlun_wikisource_2607901",
+        "chunk_id": "shl_2607901_formula_076_1",
+        "title": "傷寒論",
+        "edition": "維基文庫轉錄，固定修訂 2607901（2025-10-18）",
+        "kind": "classic_original",
+        "locator": {
+          "label": "辨太陽病脈證並治（中）第六 · 梔子豉湯方 · 转录第 583–584 行",
+          "anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L583-L584"
+        },
+        "excerpt": "梔子豉湯方",
+        "content_sha256": "33b10a64e2733b53b23774e2ed0e35fe9de82465ec1a31b61b1068cdbb16d4f2",
+        "entity_ids": [
+          "formula_shl_076_1",
+          "herb_xiangchi",
+          "herb_zhizi"
+        ],
+        "cosine_distance": 0.439515
+      },
+      {
+        "source_id": "shanghanlun_wikisource_2607901",
+        "chunk_id": "shl_2607901_formula_076_2",
+        "title": "傷寒論",
+        "edition": "維基文庫轉錄，固定修訂 2607901（2025-10-18）",
+        "kind": "classic_original",
+        "locator": {
+          "label": "辨太陽病脈證並治（中）第六 · 梔子甘草豉湯方 · 转录第 587–588 行",
+          "anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L587-L588"
+        },
+        "excerpt": "梔子甘草豉湯方",
+        "content_sha256": "7ace045ac1c11e95f00d664994789d13a3965913ca95294bbddd7e428c1afc79",
+        "entity_ids": [
+          "formula_shl_076_2",
+          "herb_xiangchi",
+          "herb_zhigancao",
+          "herb_zhizi"
+        ],
+        "cosine_distance": 0.452735
+      },
+      {
+        "source_id": "shanghanlun_wikisource_2607901",
+        "chunk_id": "shl_2607901_formula_034_1",
+        "title": "傷寒論",
+        "edition": "維基文庫轉錄，固定修訂 2607901（2025-10-18）",
+        "kind": "classic_original",
+        "locator": {
+          "label": "辨太陽病脈證並治（中）第六 · 葛根黃芩黃連湯方 · 转录第 435–436 行",
+          "anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L435-L436"
+        },
+        "excerpt": "葛根黃芩黃連湯方",
+        "content_sha256": "4f9ec27242f25aecf74626abfd169433884eae9d36511faf19a6f2a840f1ea8a",
+        "entity_ids": [
+          "formula_shl_034_1",
+          "herb_gegen",
+          "herb_huanglian",
+          "herb_huangqin",
+          "herb_zhigancao"
+        ],
+        "cosine_distance": 0.517917
+      },
+      {
+        "source_id": "shanghanlun_wikisource_2607901",
+        "chunk_id": "shl_2607901_formula_038_1",
+        "title": "傷寒論",
+        "edition": "維基文庫轉錄，固定修訂 2607901（2025-10-18）",
+        "kind": "classic_original",
+        "locator": {
+          "label": "辨太陽病脈證並治（中）第六 · 大青龍湯方 · 转录第 451–452 行",
+          "anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L451-L452"
+        },
+        "excerpt": "大青龍湯方",
+        "content_sha256": "35e7f1b2b1c51c2aea1f428830f7a926e0f8f18242cc0046a7184b03b03e6524",
+        "entity_ids": [
+          "formula_shl_038_1",
+          "herb_dazao",
+          "herb_guizhi",
+          "herb_mahuang",
+          "herb_shengjiang",
+          "herb_shigao",
+          "herb_xingren",
+          "herb_zhigancao"
+        ],
+        "cosine_distance": 0.521467
+      }
+    ],
+    "elapsed_seconds": 0.128,
+    "expected_chunk": "shl_2607901_formula_076_1",
+    "rank": 2
+  },
+  {
+    "query": "查找薄荷的性味和归经",
+    "indexed_chunks": 184,
+    "index": {
+      "corpus_version": "graph_t04_poc_v3-9936d88c6cac",
+      "corpus_sha256": "9936d88c6cace4679f3205c7e935ceb05d3e7aa9ac0d3a9ed708e42bb0ee718c",
+      "embedding_model_id": "BAAI/bge-small-zh-v1.5",
+      "export_revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+      "onnx_sha256": "b9837c19ce154ff0726d398ee77abbc03a7faf0476c6f93016c84e531be7ebb5",
+      "tokenizer_sha256": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26",
+      "dimension": 512,
+      "pooling": "CLS/l2",
+      "max_tokens": 256,
+      "padding": "right/longest-in-batch",
+      "query_prefix": "为这个句子生成表示以用于检索相关文章：",
+      "document_input": "locator_label + newline + excerpt",
+      "index_version": "aeba4cb28a5d1c6843f6c367de05644887c579d28ec6592d1bc3c36c4ba0a441"
+    },
+    "hits": [
+      {
+        "source_id": "tw_thp4_2021",
+        "chunk_id": "thp4_mint_412_properties",
+        "title": "臺灣中藥典",
+        "edition": "第四版（2021）",
+        "kind": "modern_reference",
+        "locator": {
+          "label": "第 412 页「薄荷」性味與歸經",
+          "anchor": "https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=572"
+        },
+        "excerpt": "辛，涼。歸肺、肝經。",
+        "content_sha256": "2867b199f808e845b021e46890f158043dc5682224bb79ce20c2953d25eb9253",
+        "entity_ids": [
+          "demo_mint"
+        ],
+        "cosine_distance": 0.251006
+      },
+      {
+        "source_id": "tw_thp4_2021",
+        "chunk_id": "thp4_mint_411_origin",
+        "title": "臺灣中藥典",
+        "edition": "第四版（2021）",
+        "kind": "modern_reference",
+        "locator": {
+          "label": "第 411 页「薄荷」基原段",
+          "anchor": "https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=571"
+        },
+        "excerpt": "及同屬近緣植物之乾燥地上部分。",
+        "content_sha256": "8bfa9ad93b68d4f316d2f63a91f92d4e2318e38cc47f085cc52c7856757aa6b3",
+        "entity_ids": [
+          "demo_mint"
+        ],
+        "cosine_distance": 0.413641
+      },
+      {
+        "source_id": "shanghanlun_wikisource_2607901",
+        "chunk_id": "shl_2607901_formula_079_1",
+        "title": "傷寒論",
+        "edition": "維基文庫轉錄，固定修訂 2607901（2025-10-18）",
+        "kind": "classic_original",
+        "locator": {
+          "label": "辨太陽病脈證並治（中）第六 · 梔子厚朴湯方 · 转录第 601–602 行",
+          "anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L601-L602"
+        },
+        "excerpt": "梔子厚朴湯方",
+        "content_sha256": "6e428320be0a40cce8f2e8e42c95f2ec0bcedfd0bc490bd6145b85cf292913fc",
+        "entity_ids": [
+          "formula_shl_079_1",
+          "herb_houpo",
+          "herb_zhishi",
+          "herb_zhizi"
+        ],
+        "cosine_distance": 0.543604
+      },
+      {
+        "source_id": "shanghanlun_wikisource_2607901",
+        "chunk_id": "shl_2607901_formula_034_1",
+        "title": "傷寒論",
+        "edition": "維基文庫轉錄，固定修訂 2607901（2025-10-18）",
+        "kind": "classic_original",
+        "locator": {
+          "label": "辨太陽病脈證並治（中）第六 · 葛根黃芩黃連湯方 · 转录第 435–436 行",
+          "anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L435-L436"
+        },
+        "excerpt": "葛根黃芩黃連湯方",
+        "content_sha256": "4f9ec27242f25aecf74626abfd169433884eae9d36511faf19a6f2a840f1ea8a",
+        "entity_ids": [
+          "formula_shl_034_1",
+          "herb_gegen",
+          "herb_huanglian",
+          "herb_huangqin",
+          "herb_zhigancao"
+        ],
+        "cosine_distance": 0.544607
+      },
+      {
+        "source_id": "shanghanlun_wikisource_2607901",
+        "chunk_id": "shl_2607901_formula_076_2",
+        "title": "傷寒論",
+        "edition": "維基文庫轉錄，固定修訂 2607901（2025-10-18）",
+        "kind": "classic_original",
+        "locator": {
+          "label": "辨太陽病脈證並治（中）第六 · 梔子甘草豉湯方 · 转录第 587–588 行",
+          "anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L587-L588"
+        },
+        "excerpt": "梔子甘草豉湯方",
+        "content_sha256": "7ace045ac1c11e95f00d664994789d13a3965913ca95294bbddd7e428c1afc79",
+        "entity_ids": [
+          "formula_shl_076_2",
+          "herb_xiangchi",
+          "herb_zhigancao",
+          "herb_zhizi"
+        ],
+        "cosine_distance": 0.545281
+      }
+    ],
+    "elapsed_seconds": 0.101,
+    "expected_chunk": "thp4_mint_412_properties",
+    "rank": 1
+  },
+  {
+    "query": "太陽病的頭項強痛與惡寒記載",
+    "indexed_chunks": 184,
+    "index": {
+      "corpus_version": "graph_t04_poc_v3-9936d88c6cac",
+      "corpus_sha256": "9936d88c6cace4679f3205c7e935ceb05d3e7aa9ac0d3a9ed708e42bb0ee718c",
+      "embedding_model_id": "BAAI/bge-small-zh-v1.5",
+      "export_revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+      "onnx_sha256": "b9837c19ce154ff0726d398ee77abbc03a7faf0476c6f93016c84e531be7ebb5",
+      "tokenizer_sha256": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26",
+      "dimension": 512,
+      "pooling": "CLS/l2",
+      "max_tokens": 256,
+      "padding": "right/longest-in-batch",
+      "query_prefix": "为这个句子生成表示以用于检索相关文章：",
+      "document_input": "locator_label + newline + excerpt",
+      "index_version": "aeba4cb28a5d1c6843f6c367de05644887c579d28ec6592d1bc3c36c4ba0a441"
+    },
+    "hits": [
+      {
+        "source_id": "shanghanlun_wikisource_2607901",
+        "chunk_id": "shl_2607901_taiyang",
+        "title": "傷寒論",
+        "edition": "維基文庫轉錄，固定修訂 2607901（2025-10-18）",
+        "kind": "classic_original",
+        "locator": {
+          "label": "卷二 · 辨太陽病脈證並治（上）第五 · 太陽之為病",
+          "anchor": "https://zh.wikisource.org/w/index.php?oldid=2607901&title=%E5%82%B7%E5%AF%92%E8%AB%96#%E8%BE%A8%E5%A4%AA%E9%99%BD%E7%97%85%E8%84%88%E8%AD%89%E4%B8%A6%E6%B2%BB%EF%BC%88%E4%B8%8A%EF%BC%89%E7%AC%AC%E4%BA%94:~:text=%E9%A0%AD%E9%A0%85%E5%BC%B7%E7%97%9B%E8%80%8C%E6%83%A1%E5%AF%92"
+        },
+        "excerpt": "頭項強痛而惡寒",
+        "content_sha256": "1e7320f49dce063a56d66c4cb9a38282b7a07b2853db49775ace892a013cd9f2",
+        "entity_ids": [],
+        "cosine_distance": 0.251004
+      },
+      {
+        "source_id": "shanghanlun_wikisource_2607901",
+        "chunk_id": "shl_2607901_clause_091",
+        "title": "傷寒論",
+        "edition": "維基文庫轉錄，固定修訂 2607901（2025-10-18）",
+        "kind": "classic_original",
+        "locator": {
+          "label": "辨太陽病脈證並治（中）第六 · 条 91 · 转录第 641 行",
+          "anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L641"
+        },
+        "excerpt": "傷寒，醫下之，續得下利清穀不止，身疼痛者，急當救裏。",
+        "content_sha256": "fc94a5398bcac5af52ac8c55c51de2714fbe81648913be636dec36a87eff27a7",
+        "entity_ids": [],
+        "cosine_distance": 0.261701
+      },
+      {
+        "source_id": "shanghanlun_wikisource_2607901",
+        "chunk_id": "shl_2607901_clause_003",
+        "title": "傷寒論",
+        "edition": "維基文庫轉錄，固定修訂 2607901（2025-10-18）",
+        "kind": "classic_original",
+        "locator": {
+          "label": "辨太陽病脈證並治（上）第五 · 条 3 · 转录第 305 行",
+          "anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L305"
+        },
+        "excerpt": "太陽病，或已發熱，或未發熱，必惡寒，體痛，嘔逆，脈陰陽俱緊者，名為傷寒。",
+        "content_sha256": "4bcbd6257419caf894f33fc8ac161ab9825eb7bdeef6c8e4460758e29d312610",
+        "entity_ids": [],
+        "cosine_distance": 0.271026
+      },
+      {
+        "source_id": "shanghanlun_wikisource_2607901",
+        "chunk_id": "shl_2607901_clause_039",
+        "title": "傷寒論",
+        "edition": "維基文庫轉錄，固定修訂 2607901（2025-10-18）",
+        "kind": "classic_original",
+        "locator": {
+          "label": "辨太陽病脈證並治（中）第六 · 条 39 · 转录第 455 行",
+          "anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L455"
+        },
+        "excerpt": "傷寒脈浮緩，身不疼，但重，乍有輕時，無少陰證者，大青龍湯發之。",
+        "content_sha256": "508c6dd4da41af70da404e9bd44cf4e7474e35efa8981556d4135daa1e77daf7",
+        "entity_ids": [],
+        "cosine_distance": 0.281241
+      },
+      {
+        "source_id": "shanghanlun_wikisource_2607901",
+        "chunk_id": "shl_2607901_clause_007",
+        "title": "傷寒論",
+        "edition": "維基文庫轉錄，固定修訂 2607901（2025-10-18）",
+        "kind": "classic_original",
+        "locator": {
+          "label": "辨太陽病脈證並治（上）第五 · 条 7 · 转录第 313 行",
+          "anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L313"
+        },
+        "excerpt": "病有發熱惡寒者，發於陽也；無熱惡寒者，發於陰也。",
+        "content_sha256": "c4e8d0a364d775919de298532b78a83a91e4542364f810f9791320a26185d3a3",
+        "entity_ids": [],
+        "cosine_distance": 0.289553
+      }
+    ],
+    "elapsed_seconds": 0.089,
+    "expected_chunk": "shl_2607901_taiyang",
+    "rank": 1
+  },
+  {
+    "query": "找陽明少陽證不見、傷寒不傳的條文",
+    "indexed_chunks": 184,
+    "index": {
+      "corpus_version": "graph_t04_poc_v3-9936d88c6cac",
+      "corpus_sha256": "9936d88c6cace4679f3205c7e935ceb05d3e7aa9ac0d3a9ed708e42bb0ee718c",
+      "embedding_model_id": "BAAI/bge-small-zh-v1.5",
+      "export_revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+      "onnx_sha256": "b9837c19ce154ff0726d398ee77abbc03a7faf0476c6f93016c84e531be7ebb5",
+      "tokenizer_sha256": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26",
+      "dimension": 512,
+      "pooling": "CLS/l2",
+      "max_tokens": 256,
+      "padding": "right/longest-in-batch",
+      "query_prefix": "为这个句子生成表示以用于检索相关文章：",
+      "document_input": "locator_label + newline + excerpt",
+      "index_version": "aeba4cb28a5d1c6843f6c367de05644887c579d28ec6592d1bc3c36c4ba0a441"
+    },
+    "hits": [
+      {
+        "source_id": "shanghanlun_wikisource_2607901",
+        "chunk_id": "shl_2607901_buchuan",
+        "title": "傷寒論",
+        "edition": "維基文庫轉錄，固定修訂 2607901（2025-10-18）",
+        "kind": "classic_original",
+        "locator": {
+          "label": "卷二 · 辨太陽病脈證並治（上）第五 · 傷寒二三日",
+          "anchor": "https://zh.wikisource.org/w/index.php?oldid=2607901&title=%E5%82%B7%E5%AF%92%E8%AB%96#%E8%BE%A8%E5%A4%AA%E9%99%BD%E7%97%85%E8%84%88%E8%AD%89%E4%B8%A6%E6%B2%BB%EF%BC%88%E4%B8%8A%EF%BC%89%E7%AC%AC%E4%BA%94:~:text=%E9%99%BD%E6%98%8E%E5%B0%91%E9%99%BD%E8%AD%89%E4%B8%8D%E8%A6%8B%E8%80%85"
+        },
+        "excerpt": "陽明少陽證不見者",
+        "content_sha256": "c066d76d4a2e6568e8a0f231e4dbd13cbbf269f2ecf85eddcaedac4f3dd92421",
+        "entity_ids": [],
+        "cosine_distance": 0.204308
+      },
+      {
+        "source_id": "shanghanlun_wikisource_2607901",
+        "chunk_id": "shl_2607901_clause_269",
+        "title": "傷寒論",
+        "edition": "維基文庫轉錄，固定修訂 2607901（2025-10-18）",
+        "kind": "classic_original",
+        "locator": {
+          "label": "辨少陽病脈證並治第九 · 条 269 · 转录第 1191 行",
+          "anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1191"
+        },
+        "excerpt": "傷寒六七日，無大熱，其人躁煩者，此為陽去入陰故也。",
+        "content_sha256": "be6989d6d068282a8033022b29c6a84c7047f99df2c59abaa2c49133df72756f",
+        "entity_ids": [],
+        "cosine_distance": 0.236735
+      },
+      {
+        "source_id": "shanghanlun_wikisource_2607901",
+        "chunk_id": "shl_2607901_clause_184",
+        "title": "傷寒論",
+        "edition": "維基文庫轉錄，固定修訂 2607901（2025-10-18）",
+        "kind": "classic_original",
+        "locator": {
+          "label": "辨陽明病脈證並治第八 · 条 184 · 转录第 979 行",
+          "anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L979"
+        },
+        "excerpt": "問曰：惡寒何故自罷？答曰：陽明居中，主土也，萬物所歸，無所復傳，始雖惡寒，二日自止，此為陽明病也。",
+        "content_sha256": "b245eec8c630dd5e68ff0ed7921be7a564c341e45ddd9f1b4a764465411c3132",
+        "entity_ids": [],
+        "cosine_distance": 0.243185
+      },
+      {
+        "source_id": "shanghanlun_wikisource_2607901",
+        "chunk_id": "shl_2607901_clause_187",
+        "title": "傷寒論",
+        "edition": "維基文庫轉錄，固定修訂 2607901（2025-10-18）",
+        "kind": "classic_original",
+        "locator": {
+          "label": "辨陽明病脈證並治第八 · 条 187 · 转录第 985 行",
+          "anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L985"
+        },
+        "excerpt": "傷寒脈浮而緩，手足自溫者，是為繫在太陰。",
+        "content_sha256": "23bc38e218755ffe42cd46126d879ea17213f95dc90c043a747412bf62905f35",
+        "entity_ids": [],
+        "cosine_distance": 0.244949
+      },
+      {
+        "source_id": "shanghanlun_wikisource_2607901",
+        "chunk_id": "shl_2607901_clause_212",
+        "title": "傷寒論",
+        "edition": "維基文庫轉錄，固定修訂 2607901（2025-10-18）",
+        "kind": "classic_original",
+        "locator": {
+          "label": "辨陽明病脈證並治第八 · 条 212 · 转录第 1043 行",
+          "anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1043"
+        },
+        "excerpt": "傷寒若吐若下後，不解，不大便五六日，上至十餘日。",
+        "content_sha256": "e4f58e7abee61642342f005c034d4eb2602e1defdface7543d3716855d0371af",
+        "entity_ids": [],
+        "cosine_distance": 0.248931
+      }
+    ],
+    "elapsed_seconds": 0.087,
+    "expected_chunk": "shl_2607901_buchuan",
+    "rank": 1
+  }
+]

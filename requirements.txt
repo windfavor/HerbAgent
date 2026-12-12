@@ -1,5 +1,17 @@
-fastapi==0.167.0
-uvicorn==0.56.0
-python-multipart==0.0.34
-Pillow==13.0.0
-starlette==1.10.0
+# Python 3.10 compatibility set
+fastapi==0.162.5; python_version < "3.11"
+uvicorn==0.54.0; python_version < "3.11"
+python-multipart==0.0.32; python_version < "3.11"
+Pillow==12.2.0; python_version < "3.11"
+starlette==1.7.0; python_version < "3.11"
+
+# Upstream A-line versions
+fastapi==0.167.0; python_version >= "3.11"
+uvicorn==0.56.0; python_version >= "3.11"
+python-multipart==0.0.34; python_version >= "3.11"
+Pillow==13.0.0; python_version >= "3.11"
+starlette==1.10.0; python_version >= "3.11"
+
+# T08 workflow and OpenAI-compatible HTTP transport
+langgraph==1.2.25
+httpx==0.29.0

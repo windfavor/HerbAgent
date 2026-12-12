@@ -1,7 +1,7 @@
 import json
 import sqlite3
 from contextlib import closing, contextmanager
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from hashlib import sha256
 from pathlib import Path
 from secrets import token_urlsafe
@@ -20,7 +20,7 @@ def api_error(status: int, code: str, message: str) -> HTTPException:
 
 
 def iso_time(timestamp: int) -> str:
-    return datetime.fromtimestamp(timestamp, UTC).isoformat()
+    return datetime.fromtimestamp(timestamp, timezone.utc).isoformat()
 
 
 class UploadStore:

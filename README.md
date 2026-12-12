@@ -10,19 +10,27 @@
 - CODEBUDDY.md、drafts/需求调研.md、shared/需求、任务、交接矩阵和架构文件：对应Demo中的文档结构。
 - roles/：可直接交给后续需求与规划、架构设计角色的提示词。
 
-## 运行 A 线原型
+## 本地运行 A/B 线
 
-在仓库根目录用 PowerShell 执行。已有 `.venv` 时，从第二条命令开始。
+从仓库根目录在 PowerShell 中启动。已有虚拟环境时可以跳过创建步骤。
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m uvicorn recognition_demo:app --app-dir src
+.\.venv\Scripts\python.exe -m src.knowledge.import_data
+.\.venv\Scripts\python.exe -m uvicorn src.main:app --host 127.0.0.1 --port 8000
 ```
 
-打开 [多图预览](http://127.0.0.1:8000/demo/preview)，选择 1–3 张测试图片，填写部位，阅读授权说明后提交。页面创建匿名会话并调用正式上传接口，成功后按顺序显示图片 ID、部位和到期时间。浏览器只在本页内存保存会话令牌。
+另开一个 PowerShell 窗口，从仓库根目录启动 Vue 前端。
 
-净化后的图片保存在本机 SQLite，默认路径为 `.herbagent/runtime.sqlite3`，也可用环境变量 `HERBAGENT_DB_PATH` 指定。服务启动和运行期间会清理过期记录。当前页面用于验证本地上传，云端模型和 Android 真机验收见 [任务表](shared/tasks.md#t06)。
+```powershell
+npm.cmd --prefix src/frontend ci
+npm.cmd --prefix src/frontend run dev
+```
+
+打开 [薄荷知识卡](http://127.0.0.1:5173/herbs/demo_mint) 或 [多图预览](http://127.0.0.1:5173/demo/preview)。Vite 将 `/api` 和 `/demo` 转发到同一个 FastAPI 后端。多图预览也可以 [直接从后端打开](http://127.0.0.1:8000/demo/preview)。选择 1–3 张测试图片、填写部位并确认授权后，页面创建匿名会话并提交图片。会话令牌只保存在当页内存。
+
+图片使用 `.herbagent/runtime.sqlite3`，可用 `HERBAGENT_DB_PATH` 指定。知识库使用 `.herbagent/knowledge.sqlite3`，可用 `HERBAGENT_KNOWLEDGE_DB_PATH` 指定。两者分别保存。向量小样还需安装 `src/knowledge/requirements-vector.txt` 并准备固定版本权重，见 [技术小样报告](shared/poc-report.md#t04-扩充快照实测与逐项验收)。
 
 ## 阅读顺序
 
@@ -33,7 +41,7 @@ python -m venv .venv
 
 ## 使用说明
 
-仓库包含立项与规划材料及 A 线本地原型。验收数值是建议目标；技术方案已经写成可执行的初稿，仍需在12月10日完成小样验证。
+仓库包含立项与规划材料、A 线本地上传原型及 B 线知识卡和 T04 数据小样。当前验收证据见 shared 目录的开发交接记录。
 成员A、成员B仅为实名占位，不代表固定前端/后端岗位。两人均实现各自功能所需的页面、接口、数据与自测，并相互验收。
 全部技术点均已安排；若出现数据授权、端侧兼容或效果问题，先记录证据，再由两名成员决定是否调整，更新任务表与计划，不自动删除功能。
 需补充：两位成员姓名/学号、指导教师、最终10类识别清单、数据授权记录、可用模型账号。评审与批准栏保留待签，不预填通过。

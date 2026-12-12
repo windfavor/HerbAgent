@@ -1,0 +1,67 @@
+{
+  "version": "t04-herb-ids-draft-v1",
+  "review_status": "pending_ab_review",
+  "notes": "共享 ID 候选清单，顺序与识别模型 class_id 或 logit 索引无关。",
+  "herbs": [
+    {
+      "herb_id": "demo_mint",
+      "name": "薄荷",
+      "scope": "knowledge_card",
+      "note": "既有知识卡 ID，兼容 demo-mint"
+    },
+    {
+      "herb_id": "herb_guizhi",
+      "name": "桂枝",
+      "scope": "formula_ingredient",
+      "note": "方剂组成"
+    },
+    {
+      "herb_id": "herb_shaoyao",
+      "name": "芍药",
+      "scope": "formula_ingredient",
+      "note": "保留古籍名称，不先拆为白芍或赤芍"
+    },
+    {
+      "herb_id": "herb_zhigancao",
+      "name": "炙甘草",
+      "scope": "formula_ingredient",
+      "note": "古籍甘草（炙），与生甘草分开"
+    },
+    {
+      "herb_id": "herb_shengjiang",
+      "name": "生姜",
+      "scope": "formula_ingredient",
+      "note": "与干姜分开"
+    },
+    {
+      "herb_id": "herb_dazao",
+      "name": "大枣",
+      "scope": "formula_ingredient",
+      "note": "方剂组成"
+    },
+    {
+      "herb_id": "herb_gegen",
+      "name": "葛根",
+      "scope": "formula_ingredient",
+      "note": "方剂组成"
+    },
+    {
+      "herb_id": "herb_mahuang",
+      "name": "麻黄",
+      "scope": "formula_ingredient",
+      "note": "方剂组成，基原与识别视图待核"
+    },
+    {
+      "herb_id": "herb_xingren",
+      "name": "杏仁",
+      "scope": "formula_ingredient",
+      "note": "保留古籍名称，苦杏仁等现代品种归并待核"
+    },
+    {
+      "herb_id": "herb_chenpi",
+      "name": "陈皮",
+      "scope": "candidate_only",
+      "note": "候选占位，本批未入知识库"
+    }
+  ]
+}

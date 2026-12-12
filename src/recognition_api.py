@@ -16,8 +16,8 @@ from fastapi.routing import APIRoute
 from starlette.datastructures import UploadFile
 from starlette.formparsers import MultiPartException, MultiPartParser
 
-from recognition_images import MAX_IMAGE_BYTES, PARTS, read_image_bytes, validate_image
-from recognition_store import RETENTION_SECONDS, UploadStore, api_error, iso_time
+from .recognition_images import MAX_IMAGE_BYTES, PARTS, read_image_bytes, validate_image
+from .recognition_store import RETENTION_SECONDS, UploadStore, api_error, iso_time
 
 logger = logging.getLogger(__name__)
 MAX_UPLOAD_BODY = 3 * MAX_IMAGE_BYTES + 64 * 1024

@@ -7,5 +7,5 @@ node_modules/
 .env.*
 !.env.example
 ~$*.docx
-.herbagent/
 /src/frontend/dist/
+.herbagent/
