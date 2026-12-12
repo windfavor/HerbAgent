@@ -1,4 +1,5 @@
 <script setup>
+import { usageNotice } from './usageNotice.js'
 import { ref, watch } from 'vue'
 import SourceLinks from './SourceLinks.vue'
 import HerbLookup from './HerbLookup.vue'
@@ -63,7 +64,8 @@ watch(() => props.herbId, async (id, _previousId, onCleanup) => {
     <template v-if="status === 'ready'">
       <h1>{{ herb.name }}</h1>
       <RouterLink :to="{ name: 'herb-chat', query: { herb: herb.herb_id } }">古籍问答</RouterLink>
-      <p class="notice">传统资料仅供科普学习。</p>
+      · <RouterLink :to="{ name: 'formulas', query: { herb_id: herb.herb_id } }">既有方剂</RouterLink>
+      <p class="notice">{{ usageNotice }}</p>
       <p v-if="herb.graph_version === 'demo'" class="demo">联调样例</p>
       <h2>药材别名</h2>
       <p>{{ herb.aliases.join('、') || '暂无资料' }}</p>

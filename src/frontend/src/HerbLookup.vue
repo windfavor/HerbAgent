@@ -54,10 +54,12 @@ onBeforeUnmount(clear)
     <p v-else-if="state === 'ambiguous'" role="status">这个名称有多个匹配项，请选择一味药材。</p>
     <ul v-if="matches.length">
       <li v-for="item in matches" :key="item.herb_id">
-        <RouterLink :to="{ name: 'herb-card', params: { herbId: item.herb_id } }" @click="clear">
-          {{ item.name }}
-          <small v-if="item.match_type === 'alias'">（匹配 {{ item.matched_name }}）</small>
-        </RouterLink>
+        <slot name="result" :item="item" :clear="clear">
+          <RouterLink :to="{ name: 'herb-card', params: { herbId: item.herb_id } }" @click="clear">
+            {{ item.name }}
+            <small v-if="item.match_type === 'alias'">（匹配 {{ item.matched_name }}）</small>
+          </RouterLink>
+        </slot>
       </li>
     </ul>
   </div>
