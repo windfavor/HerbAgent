@@ -205,6 +205,22 @@
       reviewResult.textContent = "";
     }
 
+    function cloudReviewMessage(data) {
+      if (data.status === "need_more_views") {
+        const partNames = {
+          leaf: "叶", stem: "茎", root: "根", fruit: "果实", flower: "花", whole: "整株", unknown: "其他部位",
+        };
+        const parts = data.missing_views.map(part => partNames[part]).filter(Boolean);
+        return parts.length
+          ? `请补拍同一株植物的${parts.join("、")}。当前候选仅供参考。`
+          : "请补拍同一株植物的其他部位。当前候选仅供参考。";
+      }
+      if (data.status === "unknown") {
+        return "暂时无法确认库内候选，可补拍其他部位或按名称查询。";
+      }
+      return "复核完成，已匹配的候选会显示药材 ID。";
+    }
+
     reviewButton.addEventListener("click", async () => {
       if (!reviewImages.length || !session || Date.parse(session.expires_at) <= Date.now()) {
         reviewStatus.textContent = "图片会话已失效，请重新提交图片。";
@@ -246,7 +262,7 @@
         const result = await response.json();
         if (result.code !== "REQUEST_IN_PROGRESS") pendingReview = null;
         if (response.ok) {
-          reviewStatus.textContent = "复核完成，以下候选供科普查询。";
+          reviewStatus.textContent = cloudReviewMessage(result.data);
           reviewResult.textContent = JSON.stringify(result.data, null, 2);
         } else {
           reviewStatus.textContent = result.message || "复核失败，请稍后再试。";

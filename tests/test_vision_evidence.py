@@ -58,6 +58,33 @@ class RecognitionEvidenceTests(unittest.TestCase):
             self.assertEqual(error.exception.status_code, 502)
             self.assertIn(expected, error.exception.detail["message"])
 
+    def test_out_of_catalog_first_candidate_cannot_be_confirmed(self):
+        output = {
+            "status": "recognized",
+            "missing_views": [],
+            "candidates": [
+                {"name": "库外候选", "evidence": [{"view": 1, "observation": "观察一"}]},
+                {"name": "薄荷", "evidence": [{"view": 1, "observation": "观察二"}]},
+            ],
+        }
+        result = build_recognition(output, self.images, self.settings, self.graph, None, "absent", "test")
+        self.assertEqual(result["status"], "unknown")
+        self.assertEqual([item["name"] for item in result["candidates"]], ["库外候选", "薄荷"])
+        self.assertEqual([item["herb_id"] for item in result["candidates"]], [None, None])
+
+    def test_qualified_tentative_name_stays_unmapped(self):
+        output = {
+            "status": "need_more_views",
+            "missing_views": ["flower", "stem", "whole"],
+            "candidates": [
+                {"name": "薄荷（唇形科薄荷属）", "evidence": [{"view": 1, "observation": "观察"}]},
+            ],
+        }
+        result = build_recognition(output, self.images, self.settings, self.graph, None, "absent", "test")
+        self.assertEqual(result["status"], "need_more_views")
+        self.assertEqual(result["missing_views"], ["flower", "stem", "whole"])
+        self.assertIsNone(result["candidates"][0]["herb_id"])
+
     def test_provider_labels_each_image_in_request_order(self):
         for item in self.images:
             item.update({"content": b"local fixture", "media_type": "image/png"})

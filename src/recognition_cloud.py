@@ -145,8 +145,14 @@ def build_recognition(output, images, settings, graph, local_result, local_statu
             ],
         })
 
+    status = vision.status
+    if status == "recognized" and candidates[0]["herb_id"] is None:
+        status = "unknown"
+        for candidate in candidates:
+            candidate["herb_id"] = None
+
     comparison = "not_comparable"
-    if (vision.status == "recognized" and candidates[0]["herb_id"] is not None
+    if (status == "recognized" and candidates[0]["herb_id"] is not None
             and local_result is not None and local_result["status"] == "recognized"):
         comparison = (
             "agreement" if candidates[0]["herb_id"] == local_result["candidates"][0]["herb_id"]
@@ -154,7 +160,7 @@ def build_recognition(output, images, settings, graph, local_result, local_statu
         )
     return {
         "recognition_id": recognition_id,
-        "status": vision.status,
+        "status": status,
         "candidates": candidates,
         "missing_views": vision.missing_views,
         "comparison": comparison,
