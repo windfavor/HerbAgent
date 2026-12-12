@@ -13,7 +13,7 @@ const maxPhotos = 3;
 const selectedPhotos = [];
 
 const manifestUrl = new URL("./models/manifest.json", location.href);
-const cacheName = "herbagent-onnx-pilot-v5";
+const cacheName = "herbagent-onnx-pilot-v6";
 const modelNames = ["encoder.onnx", "head.onnx"];
 const runtimeNames = ["ort.wasm.min.mjs", "ort-wasm-simd-threaded.mjs", "ort-wasm-simd-threaded.wasm"];
 const assetNames = [...modelNames, ...runtimeNames];
@@ -54,7 +54,7 @@ async function verifiedAsset(name, info, base) {
 }
 
 async function cacheOffline(assets, manifestResponse) {
-  const workerUrl = new URL("./worker.js?v=5", location.href);
+  const workerUrl = new URL("./worker.js?v=6", location.href);
   const workers = navigator.serviceWorker;
   const usesThisWorker = () => workers.controller?.scriptURL === workerUrl.href;
   if (!usesThisWorker()) {
@@ -308,7 +308,7 @@ button.addEventListener("click", async () => {
       const item = document.createElement("li");
       item.dataset.weight = weights[index];
       item.dataset.herbId = single.herb_id;
-      item.textContent = `第 ${index + 1} 张（${photos[index].label}），权重 ${(weights[index] * 100).toFixed(1)}%，单图首选 ${single.label}`;
+      item.textContent = `第 ${index + 1} 张（${photos[index].label}），权重 ${(weights[index] * 100).toFixed(1)}%，单图首选 ${single.label}（${single.herb_id}），模型分数 ${single.score.toFixed(3)}`;
       views.append(item);
     }
     views.hidden = false;
