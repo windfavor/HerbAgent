@@ -1,4 +1,4 @@
-const cacheName = "herbagent-onnx-pilot-v1";
+const cacheName = "herbagent-onnx-pilot-v2";
 const root = "/demo/onnx/";
 
 self.addEventListener("install", event => {

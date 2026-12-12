@@ -5,7 +5,7 @@ const result = document.querySelector("#result");
 const details = document.querySelector("#details");
 
 const manifestUrl = new URL("./models/manifest.json", location.href);
-const cacheName = "herbagent-onnx-pilot-v1";
+const cacheName = "herbagent-onnx-pilot-v2";
 const modelNames = ["encoder.onnx", "head.onnx"];
 const runtimeNames = ["ort.wasm.min.mjs", "ort-wasm-simd-threaded.mjs", "ort-wasm-simd-threaded.wasm"];
 const assetNames = [...modelNames, ...runtimeNames];
@@ -37,19 +37,26 @@ async function verifiedAsset(name, info, base) {
 }
 
 async function cacheOffline(assets, manifestResponse) {
-  await navigator.serviceWorker.register("./worker.js");
-  const changed = () => new Promise(resolve => {
-    const complete = () => {
-      clearTimeout(timer);
-      navigator.serviceWorker.removeEventListener("controllerchange", complete);
-      resolve();
-    };
-    const timer = setTimeout(complete, 5000);
-    navigator.serviceWorker.addEventListener("controllerchange", complete);
-    if (navigator.serviceWorker.controller) complete();
-  });
-  await changed();
-  if (!navigator.serviceWorker.controller) throw new Error("离线组件未能接管页面。");
+  const workerUrl = new URL("./worker.js?v=2", location.href);
+  const workers = navigator.serviceWorker;
+  const usesThisWorker = () => workers.controller?.scriptURL === workerUrl.href;
+  if (!usesThisWorker()) {
+    await workers.register(workerUrl, {updateViaCache: "none"});
+    await new Promise((resolve, reject) => {
+      const finish = error => {
+        clearTimeout(timer);
+        workers.removeEventListener("controllerchange", onControllerChange);
+        if (error) reject(error);
+        else resolve();
+      };
+      const onControllerChange = () => {
+        if (usesThisWorker()) finish();
+      };
+      const timer = setTimeout(() => finish(new Error("新版离线组件未能接管页面。")), 10000);
+      workers.addEventListener("controllerchange", onControllerChange);
+      onControllerChange();
+    });
+  }
 
   const cache = await caches.open(cacheName);
   for (const asset of Object.values(assets)) {
@@ -99,7 +106,8 @@ async function loadPilot() {
 }
 
 async function preprocess(file) {
-  const bitmap = await createImageBitmap(file, {imageOrientation: "from-image"});
+  // The default applies EXIF orientation even on Chrome versions that reject "from-image".
+  const bitmap = await createImageBitmap(file);
   try {
     const ratio = 256 / Math.min(bitmap.width, bitmap.height);
     const width = Math.round(bitmap.width * ratio);
