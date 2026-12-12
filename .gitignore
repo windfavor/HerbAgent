@@ -8,3 +8,4 @@ node_modules/
 !.env.example
 ~$*.docx
 .herbagent/
+/src/frontend/dist/

@@ -37,3 +37,22 @@ python -m venv .venv
 成员A、成员B仅为实名占位，不代表固定前端/后端岗位。两人均实现各自功能所需的页面、接口、数据与自测，并相互验收。
 全部技术点均已安排；若出现数据授权、端侧兼容或效果问题，先记录证据，再由两名成员决定是否调整，更新任务表与计划，不自动删除功能。
 需补充：两位成员姓名/学号、指导教师、最终10类识别清单、数据授权记录、可用模型账号。评审与批准栏保留待签，不预填通过。
+
+## 运行 B 线知识卡
+
+在仓库根目录安装共享的 Python 依赖，再启动同时提供识别和知识卡的后端。
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn main:app --app-dir src
+```
+
+再开一个 PowerShell 终端运行知识卡前端。
+
+```powershell
+Set-Location src/frontend
+npm.cmd ci
+npm.cmd run dev
+```
+
+打开 [薄荷联调样例](http://127.0.0.1:5173/herbs/demo-mint)。
