@@ -1,0 +1,1064 @@
+{
+  "algorithm": "Apriori",
+  "implementation_version": "t04-v1",
+  "graph_version": "graph_t04_poc_v2",
+  "dataset_version": "t04-shanghanlun-2607901-v1",
+  "transaction_sha256": "afc8e9ef8acfb01692cdfb74e06de5e98b5b0caa01ba6f8a8923761cc1c3eaa5",
+  "n_transactions": 3,
+  "scope": "T04 古籍三方小样，统计仅解释样本共现",
+  "parameters": {
+    "min_count": 2,
+    "min_confidence": 0.6,
+    "min_lift": 1.0,
+    "max_len": 2,
+    "metric_decimals": 6
+  },
+  "transactions": [
+    {
+      "formula_id": "formula_gegen_tang",
+      "name": "葛根汤",
+      "version": "維基文庫轉錄，固定修訂 2607901（2025-10-18）",
+      "chunk_id": "shl_2607901_gegen",
+      "items": [
+        {
+          "item_id": "formula_gegen_tang_1",
+          "position": 1,
+          "raw_name": "葛根",
+          "herb_id": "herb_gegen",
+          "chunk_id": "shl_2607901_gegen",
+          "edge_id": "formula_gegen_tang:contains:herb_gegen"
+        },
+        {
+          "item_id": "formula_gegen_tang_2",
+          "position": 2,
+          "raw_name": "麻黃",
+          "herb_id": "herb_mahuang",
+          "chunk_id": "shl_2607901_gegen",
+          "edge_id": "formula_gegen_tang:contains:herb_mahuang"
+        },
+        {
+          "item_id": "formula_gegen_tang_3",
+          "position": 3,
+          "raw_name": "桂枝",
+          "herb_id": "herb_guizhi",
+          "chunk_id": "shl_2607901_gegen",
+          "edge_id": "formula_gegen_tang:contains:herb_guizhi"
+        },
+        {
+          "item_id": "formula_gegen_tang_4",
+          "position": 4,
+          "raw_name": "生薑",
+          "herb_id": "herb_shengjiang",
+          "chunk_id": "shl_2607901_gegen",
+          "edge_id": "formula_gegen_tang:contains:herb_shengjiang"
+        },
+        {
+          "item_id": "formula_gegen_tang_5",
+          "position": 5,
+          "raw_name": "甘草（炙）",
+          "herb_id": "herb_zhigancao",
+          "chunk_id": "shl_2607901_gegen",
+          "edge_id": "formula_gegen_tang:contains:herb_zhigancao"
+        },
+        {
+          "item_id": "formula_gegen_tang_6",
+          "position": 6,
+          "raw_name": "芍藥",
+          "herb_id": "herb_shaoyao",
+          "chunk_id": "shl_2607901_gegen",
+          "edge_id": "formula_gegen_tang:contains:herb_shaoyao"
+        },
+        {
+          "item_id": "formula_gegen_tang_7",
+          "position": 7,
+          "raw_name": "大棗",
+          "herb_id": "herb_dazao",
+          "chunk_id": "shl_2607901_gegen",
+          "edge_id": "formula_gegen_tang:contains:herb_dazao"
+        }
+      ],
+      "herb_ids": [
+        "herb_dazao",
+        "herb_gegen",
+        "herb_guizhi",
+        "herb_mahuang",
+        "herb_shaoyao",
+        "herb_shengjiang",
+        "herb_zhigancao"
+      ]
+    },
+    {
+      "formula_id": "formula_guizhi_tang",
+      "name": "桂枝汤",
+      "version": "維基文庫轉錄，固定修訂 2607901（2025-10-18）",
+      "chunk_id": "shl_2607901_guizhi",
+      "items": [
+        {
+          "item_id": "formula_guizhi_tang_1",
+          "position": 1,
+          "raw_name": "桂枝",
+          "herb_id": "herb_guizhi",
+          "chunk_id": "shl_2607901_guizhi",
+          "edge_id": "formula_guizhi_tang:contains:herb_guizhi"
+        },
+        {
+          "item_id": "formula_guizhi_tang_2",
+          "position": 2,
+          "raw_name": "芍藥",
+          "herb_id": "herb_shaoyao",
+          "chunk_id": "shl_2607901_guizhi",
+          "edge_id": "formula_guizhi_tang:contains:herb_shaoyao"
+        },
+        {
+          "item_id": "formula_guizhi_tang_3",
+          "position": 3,
+          "raw_name": "甘草（炙）",
+          "herb_id": "herb_zhigancao",
+          "chunk_id": "shl_2607901_guizhi",
+          "edge_id": "formula_guizhi_tang:contains:herb_zhigancao"
+        },
+        {
+          "item_id": "formula_guizhi_tang_4",
+          "position": 4,
+          "raw_name": "生薑",
+          "herb_id": "herb_shengjiang",
+          "chunk_id": "shl_2607901_guizhi",
+          "edge_id": "formula_guizhi_tang:contains:herb_shengjiang"
+        },
+        {
+          "item_id": "formula_guizhi_tang_5",
+          "position": 5,
+          "raw_name": "大棗",
+          "herb_id": "herb_dazao",
+          "chunk_id": "shl_2607901_guizhi",
+          "edge_id": "formula_guizhi_tang:contains:herb_dazao"
+        }
+      ],
+      "herb_ids": [
+        "herb_dazao",
+        "herb_guizhi",
+        "herb_shaoyao",
+        "herb_shengjiang",
+        "herb_zhigancao"
+      ]
+    },
+    {
+      "formula_id": "formula_mahuang_tang",
+      "name": "麻黄汤",
+      "version": "維基文庫轉錄，固定修訂 2607901（2025-10-18）",
+      "chunk_id": "shl_2607901_mahuang",
+      "items": [
+        {
+          "item_id": "formula_mahuang_tang_1",
+          "position": 1,
+          "raw_name": "麻黃",
+          "herb_id": "herb_mahuang",
+          "chunk_id": "shl_2607901_mahuang",
+          "edge_id": "formula_mahuang_tang:contains:herb_mahuang"
+        },
+        {
+          "item_id": "formula_mahuang_tang_2",
+          "position": 2,
+          "raw_name": "桂枝",
+          "herb_id": "herb_guizhi",
+          "chunk_id": "shl_2607901_mahuang",
+          "edge_id": "formula_mahuang_tang:contains:herb_guizhi"
+        },
+        {
+          "item_id": "formula_mahuang_tang_3",
+          "position": 3,
+          "raw_name": "甘草（炙）",
+          "herb_id": "herb_zhigancao",
+          "chunk_id": "shl_2607901_mahuang",
+          "edge_id": "formula_mahuang_tang:contains:herb_zhigancao"
+        },
+        {
+          "item_id": "formula_mahuang_tang_4",
+          "position": 4,
+          "raw_name": "杏仁",
+          "herb_id": "herb_xingren",
+          "chunk_id": "shl_2607901_mahuang",
+          "edge_id": "formula_mahuang_tang:contains:herb_xingren"
+        }
+      ],
+      "herb_ids": [
+        "herb_guizhi",
+        "herb_mahuang",
+        "herb_xingren",
+        "herb_zhigancao"
+      ]
+    }
+  ],
+  "candidate_rules": [
+    {
+      "lhs": [
+        "herb_dazao"
+      ],
+      "rhs": [
+        "herb_guizhi"
+      ],
+      "n_lhs": 2,
+      "n_rhs": 3,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 1.0,
+      "lift": 1.0,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_guizhi"
+      ],
+      "rhs": [
+        "herb_dazao"
+      ],
+      "n_lhs": 3,
+      "n_rhs": 2,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 0.666667,
+      "lift": 1.0,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_dazao"
+      ],
+      "rhs": [
+        "herb_shaoyao"
+      ],
+      "n_lhs": 2,
+      "n_rhs": 2,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 1.0,
+      "lift": 1.5,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_shaoyao"
+      ],
+      "rhs": [
+        "herb_dazao"
+      ],
+      "n_lhs": 2,
+      "n_rhs": 2,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 1.0,
+      "lift": 1.5,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_dazao"
+      ],
+      "rhs": [
+        "herb_shengjiang"
+      ],
+      "n_lhs": 2,
+      "n_rhs": 2,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 1.0,
+      "lift": 1.5,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_shengjiang"
+      ],
+      "rhs": [
+        "herb_dazao"
+      ],
+      "n_lhs": 2,
+      "n_rhs": 2,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 1.0,
+      "lift": 1.5,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_dazao"
+      ],
+      "rhs": [
+        "herb_zhigancao"
+      ],
+      "n_lhs": 2,
+      "n_rhs": 3,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 1.0,
+      "lift": 1.0,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_zhigancao"
+      ],
+      "rhs": [
+        "herb_dazao"
+      ],
+      "n_lhs": 3,
+      "n_rhs": 2,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 0.666667,
+      "lift": 1.0,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_guizhi"
+      ],
+      "rhs": [
+        "herb_mahuang"
+      ],
+      "n_lhs": 3,
+      "n_rhs": 2,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 0.666667,
+      "lift": 1.0,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_mahuang_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_mahuang"
+      ],
+      "rhs": [
+        "herb_guizhi"
+      ],
+      "n_lhs": 2,
+      "n_rhs": 3,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 1.0,
+      "lift": 1.0,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_mahuang_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_guizhi"
+      ],
+      "rhs": [
+        "herb_shaoyao"
+      ],
+      "n_lhs": 3,
+      "n_rhs": 2,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 0.666667,
+      "lift": 1.0,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_shaoyao"
+      ],
+      "rhs": [
+        "herb_guizhi"
+      ],
+      "n_lhs": 2,
+      "n_rhs": 3,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 1.0,
+      "lift": 1.0,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_guizhi"
+      ],
+      "rhs": [
+        "herb_shengjiang"
+      ],
+      "n_lhs": 3,
+      "n_rhs": 2,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 0.666667,
+      "lift": 1.0,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_shengjiang"
+      ],
+      "rhs": [
+        "herb_guizhi"
+      ],
+      "n_lhs": 2,
+      "n_rhs": 3,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 1.0,
+      "lift": 1.0,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_guizhi"
+      ],
+      "rhs": [
+        "herb_zhigancao"
+      ],
+      "n_lhs": 3,
+      "n_rhs": 3,
+      "n_union": 3,
+      "support": 1.0,
+      "confidence": 1.0,
+      "lift": 1.0,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang",
+        "formula_mahuang_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_zhigancao"
+      ],
+      "rhs": [
+        "herb_guizhi"
+      ],
+      "n_lhs": 3,
+      "n_rhs": 3,
+      "n_union": 3,
+      "support": 1.0,
+      "confidence": 1.0,
+      "lift": 1.0,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang",
+        "formula_mahuang_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_mahuang"
+      ],
+      "rhs": [
+        "herb_zhigancao"
+      ],
+      "n_lhs": 2,
+      "n_rhs": 3,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 1.0,
+      "lift": 1.0,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_mahuang_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_zhigancao"
+      ],
+      "rhs": [
+        "herb_mahuang"
+      ],
+      "n_lhs": 3,
+      "n_rhs": 2,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 0.666667,
+      "lift": 1.0,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_mahuang_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_shaoyao"
+      ],
+      "rhs": [
+        "herb_shengjiang"
+      ],
+      "n_lhs": 2,
+      "n_rhs": 2,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 1.0,
+      "lift": 1.5,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_shengjiang"
+      ],
+      "rhs": [
+        "herb_shaoyao"
+      ],
+      "n_lhs": 2,
+      "n_rhs": 2,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 1.0,
+      "lift": 1.5,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_shaoyao"
+      ],
+      "rhs": [
+        "herb_zhigancao"
+      ],
+      "n_lhs": 2,
+      "n_rhs": 3,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 1.0,
+      "lift": 1.0,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_zhigancao"
+      ],
+      "rhs": [
+        "herb_shaoyao"
+      ],
+      "n_lhs": 3,
+      "n_rhs": 2,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 0.666667,
+      "lift": 1.0,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_shengjiang"
+      ],
+      "rhs": [
+        "herb_zhigancao"
+      ],
+      "n_lhs": 2,
+      "n_rhs": 3,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 1.0,
+      "lift": 1.0,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_zhigancao"
+      ],
+      "rhs": [
+        "herb_shengjiang"
+      ],
+      "n_lhs": 3,
+      "n_rhs": 2,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 0.666667,
+      "lift": 1.0,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "lhs": [
+        "herb_dazao"
+      ],
+      "rhs": [
+        "herb_shaoyao"
+      ],
+      "n_lhs": 2,
+      "n_rhs": 2,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 1.0,
+      "lift": 1.5,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_dazao"
+      ],
+      "rhs": [
+        "herb_shengjiang"
+      ],
+      "n_lhs": 2,
+      "n_rhs": 2,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 1.0,
+      "lift": 1.5,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_shaoyao"
+      ],
+      "rhs": [
+        "herb_dazao"
+      ],
+      "n_lhs": 2,
+      "n_rhs": 2,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 1.0,
+      "lift": 1.5,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_shaoyao"
+      ],
+      "rhs": [
+        "herb_shengjiang"
+      ],
+      "n_lhs": 2,
+      "n_rhs": 2,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 1.0,
+      "lift": 1.5,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_shengjiang"
+      ],
+      "rhs": [
+        "herb_dazao"
+      ],
+      "n_lhs": 2,
+      "n_rhs": 2,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 1.0,
+      "lift": 1.5,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_shengjiang"
+      ],
+      "rhs": [
+        "herb_shaoyao"
+      ],
+      "n_lhs": 2,
+      "n_rhs": 2,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 1.0,
+      "lift": 1.5,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_guizhi"
+      ],
+      "rhs": [
+        "herb_zhigancao"
+      ],
+      "n_lhs": 3,
+      "n_rhs": 3,
+      "n_union": 3,
+      "support": 1.0,
+      "confidence": 1.0,
+      "lift": 1.0,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang",
+        "formula_mahuang_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_zhigancao"
+      ],
+      "rhs": [
+        "herb_guizhi"
+      ],
+      "n_lhs": 3,
+      "n_rhs": 3,
+      "n_union": 3,
+      "support": 1.0,
+      "confidence": 1.0,
+      "lift": 1.0,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang",
+        "formula_mahuang_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_dazao"
+      ],
+      "rhs": [
+        "herb_guizhi"
+      ],
+      "n_lhs": 2,
+      "n_rhs": 3,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 1.0,
+      "lift": 1.0,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_dazao"
+      ],
+      "rhs": [
+        "herb_zhigancao"
+      ],
+      "n_lhs": 2,
+      "n_rhs": 3,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 1.0,
+      "lift": 1.0,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_mahuang"
+      ],
+      "rhs": [
+        "herb_guizhi"
+      ],
+      "n_lhs": 2,
+      "n_rhs": 3,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 1.0,
+      "lift": 1.0,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_mahuang_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_mahuang"
+      ],
+      "rhs": [
+        "herb_zhigancao"
+      ],
+      "n_lhs": 2,
+      "n_rhs": 3,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 1.0,
+      "lift": 1.0,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_mahuang_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_shaoyao"
+      ],
+      "rhs": [
+        "herb_guizhi"
+      ],
+      "n_lhs": 2,
+      "n_rhs": 3,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 1.0,
+      "lift": 1.0,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_shaoyao"
+      ],
+      "rhs": [
+        "herb_zhigancao"
+      ],
+      "n_lhs": 2,
+      "n_rhs": 3,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 1.0,
+      "lift": 1.0,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_shengjiang"
+      ],
+      "rhs": [
+        "herb_guizhi"
+      ],
+      "n_lhs": 2,
+      "n_rhs": 3,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 1.0,
+      "lift": 1.0,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_shengjiang"
+      ],
+      "rhs": [
+        "herb_zhigancao"
+      ],
+      "n_lhs": 2,
+      "n_rhs": 3,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 1.0,
+      "lift": 1.0,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_guizhi"
+      ],
+      "rhs": [
+        "herb_dazao"
+      ],
+      "n_lhs": 3,
+      "n_rhs": 2,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 0.666667,
+      "lift": 1.0,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_guizhi"
+      ],
+      "rhs": [
+        "herb_mahuang"
+      ],
+      "n_lhs": 3,
+      "n_rhs": 2,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 0.666667,
+      "lift": 1.0,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_mahuang_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_guizhi"
+      ],
+      "rhs": [
+        "herb_shaoyao"
+      ],
+      "n_lhs": 3,
+      "n_rhs": 2,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 0.666667,
+      "lift": 1.0,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_guizhi"
+      ],
+      "rhs": [
+        "herb_shengjiang"
+      ],
+      "n_lhs": 3,
+      "n_rhs": 2,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 0.666667,
+      "lift": 1.0,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_zhigancao"
+      ],
+      "rhs": [
+        "herb_dazao"
+      ],
+      "n_lhs": 3,
+      "n_rhs": 2,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 0.666667,
+      "lift": 1.0,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_zhigancao"
+      ],
+      "rhs": [
+        "herb_mahuang"
+      ],
+      "n_lhs": 3,
+      "n_rhs": 2,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 0.666667,
+      "lift": 1.0,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_mahuang_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_zhigancao"
+      ],
+      "rhs": [
+        "herb_shaoyao"
+      ],
+      "n_lhs": 3,
+      "n_rhs": 2,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 0.666667,
+      "lift": 1.0,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang"
+      ]
+    },
+    {
+      "lhs": [
+        "herb_zhigancao"
+      ],
+      "rhs": [
+        "herb_shengjiang"
+      ],
+      "n_lhs": 3,
+      "n_rhs": 2,
+      "n_union": 2,
+      "support": 0.666667,
+      "confidence": 0.666667,
+      "lift": 1.0,
+      "formula_ids": [
+        "formula_gegen_tang",
+        "formula_guizhi_tang"
+      ]
+    }
+  ]
+}

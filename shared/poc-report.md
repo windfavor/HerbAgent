@@ -1,0 +1,96 @@
+# T04 B 线和 T07 第一阶段开发自测
+
+执行日期为 2026-12-12。基于 `feat/knowledge-card` 的 `358ecd7` 创建 `feat/knowledge-data`。验证环境为 Windows PowerShell、Python 3.10.11、Node 24.21.0 和本机 Edge。
+
+## 启动与重复导入
+
+从仓库根目录运行。若尚未安装依赖，先按知识卡分支使用 Python 虚拟环境安装 `src/requirements.txt`，通过 `npm.cmd --prefix src/frontend ci` 安装前端依赖。
+
+```powershell
+.\.venv\Scripts\python.exe -m src.knowledge.import_data
+.\.venv\Scripts\python.exe -m uvicorn src.main:app --host 127.0.0.1 --port 8000
+```
+
+另一个窗口运行 `npm.cmd --prefix src/frontend run dev`，打开 `http://127.0.0.1:5173/herbs/demo_mint`。默认数据库为 `.herbagent/knowledge.sqlite3`，可以用环境变量 `HERBAGENT_KNOWLEDGE_DB_PATH` 为导入和读取指定同一路径。导入器也接受 `--db`。
+
+## 实测结果
+
+| 检查 | 实际结果 |
+|---|---|
+| 同一空白临时数据库连续导入两次 | 两次均成功。1 条药材、1 条联调路由映射、1 条来源、2 条语料片段、1 条分类、1 条部位、1 条基原关联、1 条事实、1 条事实证据、1 条快照版本。外键检查为空，两个片段的原文哈希复算一致。 |
+| API-04 样例和联调旧 ID | `demo_mint` 与 `demo-mint` 均返回 200，返回同一薄荷卡片、两个 PDF 定位和版本 `graph_t07_poc_v1`。 |
+| 实际读取 SQLite | 修改临时库中薄荷名称后，下一次 HTTP 请求立即返回改过的名称，验证后恢复该临时记录。 |
+| 未知 ID、知识库故障 | 未知 ID 返回 404 `NOT_FOUND`。在测试副本中移除快照表后返回 503 `KNOWLEDGE_UNAVAILABLE`。Edge 分别显示「未找到该药材」和「请求失败」。 |
+| 知识卡和出处 | Edge 显示薄荷、学名、地上部分、干燥品及未录入字段的「暂无资料」。页面输出含实际出处标题和第 571、572 个 PDF 页的链接。出处核验和直连限制见 data-manifest。 |
+| A 线回归 | Edge 打开 `/demo/preview` 并显示文件选择控件。模拟 recognized、unknown 请求分别返回原薄荷候选和空候选，`/demo/uploads` 的合成 PNG multipart 返回 200，文件名和部位匹配。 |
+| 前端生产构建 | `npm.cmd --prefix src/frontend run build` 成功。 |
+
+## 进度与后续集成
+
+- T04 完成现代资料小样和出处记录。3 首方剂导入及 Apriori 小样、5 条古籍检索、完整数据规模及许可复核仍待执行。
+- T07 完成第一张数据驱动知识卡。图谱查询、规则推理、别名查找、配伍 API、独立出处 API 和正式覆盖范围仍待推进。
+- 此次回归针对知识卡分支基线上的 A 线入口。待知识卡 PR 合入后，由双方共同处理远程 A 线的启动模块导入方式、Python 版本、依赖清单和 `.gitignore` 冲突，再回归 API-01/02。正式类别映射与 `herb_id` 仍待确认。
+- 本记录是开发自测。队友审核和正式交叉验收待执行。
+
+## T04 B 线方剂、检索和挖掘小样
+
+知识快照 `graph_t04_poc_v2`。Windows PowerShell 从仓库根目录运行：
+
+```powershell
+.\.venv\Scripts\python.exe -m src.knowledge.import_data
+.\.venv\Scripts\python.exe -m src.knowledge.retrieve '桂枝湯方'
+.\.venv\Scripts\python.exe -m src.knowledge.apriori --output data/graph/t04-apriori.json
+```
+
+`formula_schema.sql` 增加方剂和有序药味组成表，以及从组成派生的 `CONTAINS` 关系和证据视图。Apriori 直接读取 SQLite，与基原和事实出处共用来源表。输出包含原始方剂组成、证据 ID、图谱和事务版本、事务 SHA-256、算法版本、参数、候选计数和支持方剂。该文件是 T04 样本证据。正式 API-09 仍需按 T09 的数据规模、阈值和空结果契约实现。
+
+| 检查 | 实测结果 |
+|---|---|
+| 原型库升级和重复导入 | 先建立 V1 薄荷库，再导入两次。两次 SQL 快照一致，外键检查为空，`integrity_check` 为 `ok`。最终为 3 方、16 条组成、16 条关系及各自证据、2 个来源、7 个片段（5 古籍、2 现代）。 |
+| 实际 Apriori | 3 条事务，`min_count=2`、`min_confidence=0.6`、`min_lift=1.0`、`max_len=2`，共 24 条候选，24 条达到小样阈值。输出精度为 6 位小数。 |
+| 人工复算 | 生姜和大枣均只出现在桂枝汤与葛根汤。对生姜 → 大枣，`N=3, n(X)=2, n(Y)=2, n(X∪Y)=2`。支持度为 2/3（0.666667），置信度为 2/2（1.0），提升度为 1 ÷ (2/3)（1.5）。再运行所得 JSON 与归档结果一致。 |
+| 古籍检索 | 五个独立查询各命中预期片段，逐条核对原文、固定修订、定位文本和哈希。没有命中的查询及空查询返回空。临时库里撤回一个片段后，检索排除该片段，事务导出拒绝使用受影响方剂。 |
+| 知识卡回归 | V1 与 V2 卡片数据除版本号外相同。两个薄荷 ID HTTP 200，未知 ID HTTP 404，识别预览 HTTP 200。Edge 中薄荷、学名、暂无资料和原有出处链接仍正常显示。 |
+| 共享 ID | 清单包含 10 个无重复的候选 ID，覆盖全部已入库方剂药味，待 A/B 共审。 |
+
+实际检索片段 ID 为 `shl_2607901_guizhi`、`shl_2607901_gegen`、`shl_2607901_mahuang`、`shl_2607901_taiyang`、`shl_2607901_buchuan`。检索采用 SQLite 原文或定位标签的字面匹配，基于这次固定的古籍修订核验命中；未执行各浏览器的高亮行为检查。见 [数据来源清单](data-manifest.md) 和 [Apriori 原始输出](../data/graph/t04-apriori.json)。
+
+本轮完成小样目标。正式 T04 的至少 30 首去重有来源方剂、至少 150 条可定位语料（含至少 30 条古籍）、向量模型与发布配置的实际锁定仍缺。此次未连接外部生成服务或运行向量检索。首批药材的类别和图像授权由双方另行复核。A 线业务代码与公共接口未改动，待原知识卡 PR 合入后再处理共用运行环境和联调。
+
+## T04 扩充快照实测与逐项验收
+
+| T04 B 线条目 | 状态与证据 |
+|---|---|
+| 30 首有来源去重方剂 | 通过。30 个不同规范方名、30 个不同规范组成集合，原方及对应原文位置见数据源。SQLite 实际包含 146 条组成和 146 条对应关系/证据。 |
+| 150 条语料，其中至少 30 条古籍 | 通过。150 条新增古籍正文各有唯一内容哈希及原始行定位。另有 27 条方题锚点和 7 条既有片段，总索引 184 条，古籍 182 条、现代 2 条。 |
+| 至少 3 首实际导入与 Apriori | 通过。用最终 SQLite 快照导出全部 30 条有效事务。最小出现次数 2，置信度 0.6，提升度 1.0，最大项集 2，输出 6 位小数。122 条候选、53 条达阈值。全部候选均从原始事务独立重算，结果一致。 |
+| 至少 5 条可检索古籍并可定位 | 通过。前一轮的五个字面查询及固定修订证据仍可复核。增强版另实际运行 5 组向量查询，覆盖 4 个古籍目标和 1 个现代资料目标。 |
+| 本地向量配置与成套版本 | 已实测。Windows、Python 3.10.11、ONNX Runtime 1.23.2 CPUExecutionProvider、tokenizers 0.23.3、NumPy 2.2.6、Chroma 1.5.9。适配器入口 `src.knowledge.vector_probe`，固定 BGE Int8 导出，int64 输入、右侧批内补齐、256 token 截断、CLS 池化、L2 归一化、512 维 float32、余弦距离。 |
+| 数据使用与发布配置 | SQLite 和 Chroma 在本机，图谱、语料、索引和事务哈希均有记录。本机使用 Vite 开发代理，尚待共同确认发布时的同源 HTTPS、目标手机、A 线模型和图片权限。外部生成服务及其模型 ID、适配器、额度、超时和数据留存条件尚未核定，影响 T08 的真实调用验收。 |
+
+Apriori 复算样例为生姜 → 大枣，`N=30, n(X)=14, n(Y)=14, n(X∪Y)=11`。支持度 11/30 = 0.366667，置信度 11/14 = 0.785714，提升度 (11/14)/(14/30) = 1.683673。事务 SHA-256 为 `428084f622a1af864ba0c5d01d34f3454efe5816c60959e7ec794cf8b2bec4a6`。
+
+| 向量查询目标 | 预定片段名次 |
+|---|---:|
+| 白虎加人参汤方条 | 1 |
+| 栀子豉汤方条 | 2（首位为栀子生姜豉汤） |
+| 薄荷性味与归经 | 1 |
+| 太阳病头项强痛、恶寒片段 | 1 |
+| 阳明少阳证不见、不传片段 | 1 |
+
+本轮五题 Top-5 目标命中 5/5，Top-1 4/5。重放时保留了同一证据目标和可回查的出处。小样用来验证真实召回及来源装配，未用于整库召回率或生成准确率判断。索引版本为 `aeba4cb28a5d1c6843f6c367de05644887c579d28ec6592d1bc3c36c4ba0a441`，语料版本为 `graph_t04_poc_v3-9936d88c6cac`。五题完整结果含分数和各条来源链接。
+
+回归通过旧库升级、两次导入 SQL 快照相同、SQLite 完整性和外键检查、所有新增行与固定原文一致、薄荷卡内容除快照版本外一致、旧 ID 兼容、未知 ID HTTP 404、识别两种模拟状态与预览、原有 PNG 上传和前端生产构建。
+
+在项目根目录运行以下命令。向量模型文件 `model_int8.onnx` 和 `tokenizer.json` 默认位于 `.herbagent/t04-input/bge`。从固定 ONNX 修订取得后由程序核对哈希，也可用 `--model-dir` 指定。官方模型下载入口不可达时，本轮通过镜像取得并核验上游权重哈希。
+
+```powershell
+.\.venv\Scripts\python.exe -m src.knowledge.import_data
+.\.venv\Scripts\python.exe -m pip install -r src/knowledge/requirements-vector.txt
+.\.venv\Scripts\python.exe -m src.knowledge.vector_probe "查找薄荷的性味和归经" --top 5
+.\.venv\Scripts\python.exe -m src.knowledge.apriori --output data/graph/t04-apriori-expanded.json
+```
+
+- [扩充方剂事务与 Apriori 结果](../data/graph/t04-apriori-expanded.json)
+- [五组真实向量查询及来源定位](../data/graph/t04-vector-results.json)
+- [来源、固定版次与许可](data-manifest.md)

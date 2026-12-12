@@ -1,0 +1,1895 @@
+{
+  "source_id": "shanghanlun_wikisource_2607901",
+  "transcription_commit": "b905cffa8d1e42acd14a91678d119f95acd2c0eb",
+  "wikitext_sha256": "a40c9ca6669e7eb4729ad17fa35455fcaefe0e49d7281be2d3efeac827f479c3",
+  "aligned_tsv_sha256": "ccf5001129a38ae65ff25909d1a106842f28d3f5bc3c175a53f716913ec937d8",
+  "herbs": [
+    {
+      "herb_id": "herb_baizhu",
+      "name": "白术"
+    },
+    {
+      "herb_id": "herb_banxia",
+      "name": "半夏"
+    },
+    {
+      "herb_id": "herb_chaihu",
+      "name": "柴胡"
+    },
+    {
+      "herb_id": "herb_dahuang",
+      "name": "大黄"
+    },
+    {
+      "herb_id": "herb_dazao",
+      "name": "大枣"
+    },
+    {
+      "herb_id": "herb_fuling",
+      "name": "茯苓"
+    },
+    {
+      "herb_id": "herb_ganjiang",
+      "name": "干姜"
+    },
+    {
+      "herb_id": "herb_gegen",
+      "name": "葛根"
+    },
+    {
+      "herb_id": "herb_guizhi",
+      "name": "桂枝"
+    },
+    {
+      "herb_id": "herb_houpo",
+      "name": "厚朴"
+    },
+    {
+      "herb_id": "herb_huanglian",
+      "name": "黄连"
+    },
+    {
+      "herb_id": "herb_huangqin",
+      "name": "黄芩"
+    },
+    {
+      "herb_id": "herb_jiaoyi",
+      "name": "胶饴"
+    },
+    {
+      "herb_id": "herb_jingmi",
+      "name": "粳米"
+    },
+    {
+      "herb_id": "herb_mahuang",
+      "name": "麻黄"
+    },
+    {
+      "herb_id": "herb_mangxiao",
+      "name": "芒硝"
+    },
+    {
+      "herb_id": "herb_renshen",
+      "name": "人参"
+    },
+    {
+      "herb_id": "herb_shaoyao",
+      "name": "芍药"
+    },
+    {
+      "herb_id": "herb_shengjiang",
+      "name": "生姜"
+    },
+    {
+      "herb_id": "herb_shigao",
+      "name": "石膏"
+    },
+    {
+      "herb_id": "herb_wuweizi",
+      "name": "五味子"
+    },
+    {
+      "herb_id": "herb_xiangchi",
+      "name": "香豉"
+    },
+    {
+      "herb_id": "herb_xingren",
+      "name": "杏仁"
+    },
+    {
+      "herb_id": "herb_xixin",
+      "name": "细辛"
+    },
+    {
+      "herb_id": "herb_zhigancao",
+      "name": "炙甘草"
+    },
+    {
+      "herb_id": "herb_zhimu",
+      "name": "知母"
+    },
+    {
+      "herb_id": "herb_zhishi",
+      "name": "枳实"
+    },
+    {
+      "herb_id": "herb_zhizi",
+      "name": "栀子"
+    }
+  ],
+  "chunks": [
+    {
+      "chunk_id": "shl_2607901_formula_021_1",
+      "excerpt": "桂枝去芍藥湯方",
+      "locator_label": "辨太陽病脈證並治（上）第五 · 桂枝去芍藥湯方 · 转录第 354–355 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L354-L355"
+    },
+    {
+      "chunk_id": "shl_2607901_formula_023_1",
+      "excerpt": "桂枝麻黃各半湯方",
+      "locator_label": "辨太陽病脈證並治（上）第五 · 桂枝麻黃各半湯方 · 转录第 366–367 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L366-L367"
+    },
+    {
+      "chunk_id": "shl_2607901_formula_026_1",
+      "excerpt": "白虎加人參湯方",
+      "locator_label": "辨太陽病脈證並治（上）第五 · 白虎加人參湯方 · 转录第 380–381 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L380-L381"
+    },
+    {
+      "chunk_id": "shl_2607901_formula_027_1",
+      "excerpt": "桂枝二越婢一湯方",
+      "locator_label": "辨太陽病脈證並治（上）第五 · 桂枝二越婢一湯方 · 转录第 386–387 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L386-L387"
+    },
+    {
+      "chunk_id": "shl_2607901_formula_028_1",
+      "excerpt": "桂枝去桂加茯苓白朮湯方",
+      "locator_label": "辨太陽病脈證並治（上）第五 · 桂枝去桂加茯苓白朮湯方 · 转录第 392–393 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L392-L393"
+    },
+    {
+      "chunk_id": "shl_2607901_formula_029_1",
+      "excerpt": "甘草乾薑湯方",
+      "locator_label": "辨太陽病脈證並治（上）第五 · 甘草乾薑湯方 · 转录第 398–399 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L398-L399"
+    },
+    {
+      "chunk_id": "shl_2607901_formula_029_2",
+      "excerpt": "芍藥甘草湯方",
+      "locator_label": "辨太陽病脈證並治（上）第五 · 芍藥甘草湯方 · 转录第 402–403 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L402-L403"
+    },
+    {
+      "chunk_id": "shl_2607901_formula_029_3",
+      "excerpt": "調胃承氣湯方",
+      "locator_label": "辨太陽病脈證並治（上）第五 · 調胃承氣湯方 · 转录第 406–407 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L406-L407"
+    },
+    {
+      "chunk_id": "shl_2607901_formula_033_1",
+      "excerpt": "葛根加半夏湯方",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 葛根加半夏湯方 · 转录第 429–430 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L429-L430"
+    },
+    {
+      "chunk_id": "shl_2607901_formula_034_1",
+      "excerpt": "葛根黃芩黃連湯方",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 葛根黃芩黃連湯方 · 转录第 435–436 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L435-L436"
+    },
+    {
+      "chunk_id": "shl_2607901_formula_038_1",
+      "excerpt": "大青龍湯方",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 大青龍湯方 · 转录第 451–452 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L451-L452"
+    },
+    {
+      "chunk_id": "shl_2607901_formula_040_1",
+      "excerpt": "小青龍湯方",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 小青龍湯方 · 转录第 459–460 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L459-L460"
+    },
+    {
+      "chunk_id": "shl_2607901_formula_043_1",
+      "excerpt": "桂枝加厚朴杏子湯方",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 桂枝加厚朴杏子湯方 · 转录第 469–470 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L469-L470"
+    },
+    {
+      "chunk_id": "shl_2607901_formula_063_1",
+      "excerpt": "麻黃杏仁甘草石膏湯方",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 麻黃杏仁甘草石膏湯方 · 转录第 521–522 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L521-L522"
+    },
+    {
+      "chunk_id": "shl_2607901_formula_065_1",
+      "excerpt": "茯苓桂枝甘草大棗湯方",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 茯苓桂枝甘草大棗湯方 · 转录第 533–534 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L533-L534"
+    },
+    {
+      "chunk_id": "shl_2607901_formula_066_1",
+      "excerpt": "厚朴生薑半夏甘草人參湯方",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 厚朴生薑半夏甘草人參湯方 · 转录第 539–540 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L539-L540"
+    },
+    {
+      "chunk_id": "shl_2607901_formula_067_1",
+      "excerpt": "茯苓桂枝白朮甘草湯方",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 茯苓桂枝白朮甘草湯方 · 转录第 545–546 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L545-L546"
+    },
+    {
+      "chunk_id": "shl_2607901_formula_073_1",
+      "excerpt": "茯苓甘草湯方",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 茯苓甘草湯方 · 转录第 573–574 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L573-L574"
+    },
+    {
+      "chunk_id": "shl_2607901_formula_076_1",
+      "excerpt": "梔子豉湯方",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 梔子豉湯方 · 转录第 583–584 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L583-L584"
+    },
+    {
+      "chunk_id": "shl_2607901_formula_076_2",
+      "excerpt": "梔子甘草豉湯方",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 梔子甘草豉湯方 · 转录第 587–588 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L587-L588"
+    },
+    {
+      "chunk_id": "shl_2607901_formula_076_3",
+      "excerpt": "梔子生薑豉湯方",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 梔子生薑豉湯方 · 转录第 591–592 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L591-L592"
+    },
+    {
+      "chunk_id": "shl_2607901_formula_079_1",
+      "excerpt": "梔子厚朴湯方",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 梔子厚朴湯方 · 转录第 601–602 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L601-L602"
+    },
+    {
+      "chunk_id": "shl_2607901_formula_080_1",
+      "excerpt": "梔子乾薑湯方",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 梔子乾薑湯方 · 转录第 608–610 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L608-L610"
+    },
+    {
+      "chunk_id": "shl_2607901_formula_100_1",
+      "excerpt": "小建中湯方",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 小建中湯方 · 转录第 665–666 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L665-L666"
+    },
+    {
+      "chunk_id": "shl_2607901_formula_146_1",
+      "excerpt": "柴胡桂枝湯方",
+      "locator_label": "辨太陽病脈證並治（下）第七 · 柴胡桂枝湯方 · 转录第 820–821 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L820-L821"
+    },
+    {
+      "chunk_id": "shl_2607901_formula_149_1",
+      "excerpt": "半夏瀉心湯方",
+      "locator_label": "辨太陽病脈證並治（下）第七 · 半夏瀉心湯方 · 转录第 834–835 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L834-L835"
+    },
+    {
+      "chunk_id": "shl_2607901_formula_172_1",
+      "excerpt": "黃芩湯方",
+      "locator_label": "辨太陽病脈證並治（下）第七 · 黃芩湯方 · 转录第 922–923 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L922-L923"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_002",
+      "excerpt": "太陽病，發熱，汗出，惡風，脈緩者，名為中風。",
+      "locator_label": "辨太陽病脈證並治（上）第五 · 条 2 · 转录第 303 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L303"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_003",
+      "excerpt": "太陽病，或已發熱，或未發熱，必惡寒，體痛，嘔逆，脈陰陽俱緊者，名為傷寒。",
+      "locator_label": "辨太陽病脈證並治（上）第五 · 条 3 · 转录第 305 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L305"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_004",
+      "excerpt": "傷寒一日，太陽受之，脈若靜者，為不傳。",
+      "locator_label": "辨太陽病脈證並治（上）第五 · 条 4 · 转录第 307 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L307"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_006",
+      "excerpt": "太陽病，發熱而渴，不惡寒者，為溫病。",
+      "locator_label": "辨太陽病脈證並治（上）第五 · 条 6 · 转录第 311 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L311"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_007",
+      "excerpt": "病有發熱惡寒者，發於陽也；無熱惡寒者，發於陰也。",
+      "locator_label": "辨太陽病脈證並治（上）第五 · 条 7 · 转录第 313 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L313"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_008",
+      "excerpt": "太陽病，頭痛至七日以上自愈者，以行其經盡故也。",
+      "locator_label": "辨太陽病脈證並治（上）第五 · 条 8 · 转录第 315 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L315"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_011",
+      "excerpt": "病人身大熱，反欲得衣者，熱在皮膚，寒在骨髓也；身大寒，反不欲近衣者，寒在皮膚，熱在骨髓也。",
+      "locator_label": "辨太陽病脈證並治（上）第五 · 条 11 · 转录第 321 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L321"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_015",
+      "excerpt": "太陽病，下之後，其氣上衝者，可與桂枝湯，方用前法。",
+      "locator_label": "辨太陽病脈證並治（上）第五 · 条 15 · 转录第 337 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L337"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_017",
+      "excerpt": "若酒客病，不可與桂枝湯，得之則嘔，以酒客不喜甘故也。",
+      "locator_label": "辨太陽病脈證並治（上）第五 · 条 17 · 转录第 341 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L341"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_023",
+      "excerpt": "太陽病，得之八九日，如瘧狀，發熱惡寒，熱多寒少，其人不嘔，清便欲自可，一日二三度發。",
+      "locator_label": "辨太陽病脈證並治（上）第五 · 条 23 · 转录第 364 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L364"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_029",
+      "excerpt": "傷寒脈浮，自汗出，小便數，心煩，微惡寒，腳攣急，反與桂枝欲攻其表，此誤也。",
+      "locator_label": "辨太陽病脈證並治（上）第五 · 条 29 · 转录第 396 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L396"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_030",
+      "excerpt": "問曰：證象陽旦，按法治之而增劇，厥逆，咽中乾，兩脛拘急而譫語。",
+      "locator_label": "辨太陽病脈證並治（上）第五 · 条 30 · 转录第 414 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L414"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_037",
+      "excerpt": "太陽病，十日已去，脈浮細而嗜臥者，外已解也。",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 条 37 · 转录第 447 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L447"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_039",
+      "excerpt": "傷寒脈浮緩，身不疼，但重，乍有輕時，無少陰證者，大青龍湯發之。",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 条 39 · 转录第 455 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L455"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_041",
+      "excerpt": "傷寒心下有水氣，咳而微喘，發熱不渴。",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 条 41 · 转录第 463 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L463"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_045",
+      "excerpt": "太陽病，先發汗不解，而復下之，脈浮者不愈。",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 条 45 · 转录第 475 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L475"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_046",
+      "excerpt": "太陽病，脈浮緊，無汗，發熱，身疼痛，八九日不解，表證仍在，此當發其汗。",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 条 46 · 转录第 477 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L477"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_047",
+      "excerpt": "太陽病，脈浮緊，發熱，身無汗，自衄者愈。",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 条 47 · 转录第 479 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L479"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_048",
+      "excerpt": "二陽併病，太陽初得病時，發其汗，汗先出不徹，因轉屬陽明，續自微汗出，不惡寒。",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 条 48 · 转录第 481 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L481"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_050",
+      "excerpt": "脈浮緊者，法當身疼痛，宜以汗解之，假令尺中遲者，不可發汗，何以知然？以榮氣不足，血少故也。",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 条 50 · 转录第 485 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L485"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_058",
+      "excerpt": "凡病，若發汗，若吐，若下，若亡血，亡津液。",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 条 58 · 转录第 501 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L501"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_059",
+      "excerpt": "大下之後，復發汗，小便不利者，亡津液故也。",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 条 59 · 转录第 503 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L503"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_063",
+      "excerpt": "發汗後，不可更行桂枝湯，汗出而喘，無大熱者，可與麻黃杏仁甘草石膏湯。",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 条 63 · 转录第 519 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L519"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_075",
+      "excerpt": "未持脈時，病人手叉自冒心，師因教試令咳，而不咳者，此必兩耳聾無聞也。",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 条 75 · 转录第 579 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L579"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_076",
+      "excerpt": "發汗後，水藥不得入口，爲逆；若更發汗，必吐下不止。",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 条 76 · 转录第 581 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L581"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_085",
+      "excerpt": "瘡家，雖身疼痛，不可發汗，汗出則痙。",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 条 85 · 转录第 625 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L625"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_086",
+      "excerpt": "衄家，不可發汗，汗出必額上陷，脈急緊，直視不能眴，不得眠。",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 条 86 · 转录第 627 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L627"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_088",
+      "excerpt": "汗家，重發汗，必恍惚心亂，小便已陰疼，與禹餘糧丸。",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 条 88 · 转录第 631 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L631"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_091",
+      "excerpt": "傷寒，醫下之，續得下利清穀不止，身疼痛者，急當救裏。",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 条 91 · 转录第 641 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L641"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_093",
+      "excerpt": "太陽病，先下而不愈，因復發汗，以此表裏俱虛，其人因致冒。",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 条 93 · 转录第 645 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L645"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_094",
+      "excerpt": "太陽病未解，脈陰陽俱停，必先振慄汗出而解。",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 条 94 · 转录第 647 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L647"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_098",
+      "excerpt": "得病六七日，脈遲浮弱，惡風寒，手足溫，醫二三下之，不能食而脅下滿痛，面目及身黃，頸項強，小便難者，與柴胡湯，後必下重。",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 条 98 · 转录第 659 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L659"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_101",
+      "excerpt": "傷寒中風，有柴胡證，但見一證便是，不必悉具。",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 条 101 · 转录第 669 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L669"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_104",
+      "excerpt": "傷寒十三日不解，胸脅滿而嘔，日晡所發潮熱，已而微利。",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 条 104 · 转录第 679 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L679"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_105",
+      "excerpt": "傷寒十三日，過經，譫語者，以有熱也，當以湯下之。",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 条 105 · 转录第 685 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L685"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_106",
+      "excerpt": "太陽病不解，熱結膀胱，其人如狂，血自下，下者愈。",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 条 106 · 转录第 687 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L687"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_110",
+      "excerpt": "太陽病二日，反躁，凡熨其背而大汗出，大熱入胃，胃中水竭，躁煩，必發譫語。",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 条 110 · 转录第 703 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L703"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_111",
+      "excerpt": "太陽病中風，以火劫發汗，邪風被火熱，血氣流溢，失其常度。",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 条 111 · 转录第 705 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L705"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_113",
+      "excerpt": "形作傷寒，其脈不弦緊而弱，弱者必渴，被火必譫語，弱者發熱脈浮，解之當汗出愈。",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 条 113 · 转录第 713 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L713"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_114",
+      "excerpt": "太陽病，以火熏之，不得汗，其人必躁。",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 条 114 · 转录第 715 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L715"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_120",
+      "excerpt": "太陽病，當惡寒發熱，今自汗出，反不惡寒發熱，關上脈細數者，以醫吐之過也。",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 条 120 · 转录第 735 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L735"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_121",
+      "excerpt": "太陽病吐之，但太陽病當惡寒，今反不惡寒，不欲近衣，此為吐之內煩也。",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 条 121 · 转录第 737 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L737"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_122",
+      "excerpt": "病人脈數，數為熱，當消穀引食，而反吐者，此以發汗，令陽氣微，膈氣虛，脈乃數也。",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 条 122 · 转录第 739 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L739"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_123",
+      "excerpt": "太陽病，過經十餘日，心下溫溫欲吐，而胸中痛，大便反溏，腹微滿，鬱鬱微煩，先此時自極吐下者，與調胃承氣湯。",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 条 123 · 转录第 741 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L741"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_124",
+      "excerpt": "太陽病，六七日表證仍在，脈微而沉，反不結胸，其人發狂者，以熱在下焦，少腹當鞕滿，小便自利者，下血乃愈。",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 条 124 · 转录第 743 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L743"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_125",
+      "excerpt": "太陽病，身黃，脈沉結，少腹鞕，小便不利者，為無血也。",
+      "locator_label": "辨太陽病脈證並治（中）第六 · 条 125 · 转录第 749 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L749"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_128",
+      "excerpt": "問曰：病有結胸，有藏結，其狀如何？按之痛，寸脈浮，關脈沉，名曰結胸也。",
+      "locator_label": "辨太陽病脈證並治（下）第七 · 条 128 · 转录第 762 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L762"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_130",
+      "excerpt": "藏結無陽證，不往來寒熱，其人反靜，舌上胎滑者，不可攻也。",
+      "locator_label": "辨太陽病脈證並治（下）第七 · 条 130 · 转录第 766 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L766"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_131",
+      "excerpt": "病發於陽，而反下之，熱入因作結胸；病發於陰，而反下之，因作痞也。",
+      "locator_label": "辨太陽病脈證並治（下）第七 · 条 131 · 转录第 768 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L768"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_132",
+      "excerpt": "結胸證，其脈浮大者，不可下，下之則死。",
+      "locator_label": "辨太陽病脈證並治（下）第七 · 条 132 · 转录第 774 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L774"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_134",
+      "excerpt": "太陽病，脈浮而動數，浮則為風，數則為熱，動則為痛，數則為虛。",
+      "locator_label": "辨太陽病脈證並治（下）第七 · 条 134 · 转录第 778 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L778"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_139",
+      "excerpt": "太陽病，二三日，不能臥，但欲起，心下必結，脈微弱者，此本有寒分也。",
+      "locator_label": "辨太陽病脈證並治（下）第七 · 条 139 · 转录第 796 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L796"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_140",
+      "excerpt": "太陽病，下之，其脈促，不結胸者，此為欲解也；脈浮者，必結胸；脈緊者，必咽痛；脈弦者，必兩脅拘急；脈細數者，頭痛未止；脈沉緊者，必欲嘔；脈沉滑者，協熱利；脈浮滑者，必下血。",
+      "locator_label": "辨太陽病脈證並治（下）第七 · 条 140 · 转录第 798 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L798"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_143",
+      "excerpt": "婦人中風，發熱惡寒，經水適來，得之七八日，熱除而脈遲身涼，胸脅下滿，如結胸狀，譫語者，此為熱入血室也。",
+      "locator_label": "辨太陽病脈證並治（下）第七 · 条 143 · 转录第 812 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L812"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_145",
+      "excerpt": "婦人傷寒，發熱，經水適來，晝日明了，暮則譫語，如見鬼狀，此為熱入血室，無犯胃氣及上二焦，必自愈。",
+      "locator_label": "辨太陽病脈證並治（下）第七 · 条 145 · 转录第 816 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L816"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_148",
+      "excerpt": "傷寒五六日，頭汗出，微惡寒，手足冷，心下滿，口不欲食，大便鞕，脈細者，此為陽微結，必有表，復有裏也。",
+      "locator_label": "辨太陽病脈證並治（下）第七 · 条 148 · 转录第 830 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L830"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_149",
+      "excerpt": "傷寒五六日，嘔而發熱者，柴胡湯證具，而以他藥下之，柴胡證仍在者，復與柴胡湯。",
+      "locator_label": "辨太陽病脈證並治（下）第七 · 条 149 · 转录第 832 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L832"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_150",
+      "excerpt": "太陽少陽并病，而反下之，成結胸，心下鞕，下利不止，水漿不下，其人心煩。",
+      "locator_label": "辨太陽病脈證並治（下）第七 · 条 150 · 转录第 838 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L838"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_151",
+      "excerpt": "脈浮而緊，而復下之，緊反入裏，則作痞，按之自濡，但氣痞耳。",
+      "locator_label": "辨太陽病脈證並治（下）第七 · 条 151 · 转录第 840 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L840"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_152",
+      "excerpt": "太陽中風，下利，嘔逆，表解者，乃可攻之。",
+      "locator_label": "辨太陽病脈證並治（下）第七 · 条 152 · 转录第 842 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L842"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_158",
+      "excerpt": "傷寒中風，醫反下之，其人下利，日數十行，穀不化，腹中雷鳴，心下痞鞕而滿，乾嘔，心煩不得安。",
+      "locator_label": "辨太陽病脈證並治（下）第七 · 条 158 · 转录第 872 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L872"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_160",
+      "excerpt": "傷寒吐下後，發汗，虛煩，脈甚微，八九日心下痞鞕，脅下痛，氣上衝咽喉，眩冒，經脈動惕者，久而成痿。",
+      "locator_label": "辨太陽病脈證並治（下）第七 · 条 160 · 转录第 884 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L884"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_162",
+      "excerpt": "下後，不可更行桂枝湯，若汗出而喘，無大熱者，可與麻黃杏子甘草石膏湯。",
+      "locator_label": "辨太陽病脈證並治（下）第七 · 条 162 · 转录第 892 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L892"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_164",
+      "excerpt": "傷寒大下後，復發汗，心下痞，惡寒者，表未解也。",
+      "locator_label": "辨太陽病脈證並治（下）第七 · 条 164 · 转录第 900 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L900"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_167",
+      "excerpt": "病脅下素有痞，連在臍旁，痛引少腹，入陰筋者，此名藏結，死。",
+      "locator_label": "辨太陽病脈證並治（下）第七 · 条 167 · 转录第 910 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L910"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_179",
+      "excerpt": "問曰：病有太陽陽明，有正陽陽明，有少陽陽明，何謂也？答曰：太陽陽明者，脾約是也；正陽陽明者，胃家實是也；少陽陽明者，發汗利小便已，胃中燥煩實，大便難是也。",
+      "locator_label": "辨陽明病脈證並治第八 · 条 179 · 转录第 969 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L969"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_181",
+      "excerpt": "問曰：何緣得陽明病？答曰：太陽病，若發汗，若下，若利小便，此亡津液，胃中乾燥，因轉屬陽明。",
+      "locator_label": "辨陽明病脈證並治第八 · 条 181 · 转录第 973 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L973"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_182",
+      "excerpt": "問曰：陽明病外證云何？答曰：身熱，汗自出，不惡寒，反惡熱者也。",
+      "locator_label": "辨陽明病脈證並治第八 · 条 182 · 转录第 975 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L975"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_183",
+      "excerpt": "問曰：病有得之一日，不發熱而惡寒者，何也？答曰：雖得之一日，惡寒將自罷，即自汗出而惡熱也。",
+      "locator_label": "辨陽明病脈證並治第八 · 条 183 · 转录第 977 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L977"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_184",
+      "excerpt": "問曰：惡寒何故自罷？答曰：陽明居中，主土也，萬物所歸，無所復傳，始雖惡寒，二日自止，此為陽明病也。",
+      "locator_label": "辨陽明病脈證並治第八 · 条 184 · 转录第 979 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L979"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_185",
+      "excerpt": "本太陽，初得病時，發其汗，汗先出不徹，因轉屬陽明也。",
+      "locator_label": "辨陽明病脈證並治第八 · 条 185 · 转录第 981 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L981"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_187",
+      "excerpt": "傷寒脈浮而緩，手足自溫者，是為繫在太陰。",
+      "locator_label": "辨陽明病脈證並治第八 · 条 187 · 转录第 985 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L985"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_189",
+      "excerpt": "陽明中風，口苦咽乾，腹滿微喘，發熱惡寒，脈浮而緊。",
+      "locator_label": "辨陽明病脈證並治第八 · 条 189 · 转录第 989 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L989"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_190",
+      "excerpt": "陽明病，若能食，名中風；不能食，名中寒。",
+      "locator_label": "辨陽明病脈證並治第八 · 条 190 · 转录第 991 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L991"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_191",
+      "excerpt": "陽明病，若中寒者，不能食，小便不利，手足濈然汗出，此欲作固瘕，必大便初鞕後溏。",
+      "locator_label": "辨陽明病脈證並治第八 · 条 191 · 转录第 993 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L993"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_192",
+      "excerpt": "陽明病，初欲食，小便反不利，大便自調，其人骨節疼，翕翕如有熱狀，奄然發狂，濈然汗出而解者，此水不勝穀氣，與汗共并，脈緊則愈。",
+      "locator_label": "辨陽明病脈證並治第八 · 条 192 · 转录第 995 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L995"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_194",
+      "excerpt": "陽明病，不能食，攻其熱必噦，所以然者，胃中虛冷故也。",
+      "locator_label": "辨陽明病脈證並治第八 · 条 194 · 转录第 999 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L999"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_195",
+      "excerpt": "陽明病，脈遲，食難用飽，飽則微煩頭眩，必小便難，此欲作穀癉，雖下之，腹滿如故，所以然者，脈遲故也。",
+      "locator_label": "辨陽明病脈證並治第八 · 条 195 · 转录第 1001 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1001"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_196",
+      "excerpt": "陽明病，法多汗，反無汗，其身如蟲行皮中狀者，此以久虛故也。",
+      "locator_label": "辨陽明病脈證並治第八 · 条 196 · 转录第 1003 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1003"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_197",
+      "excerpt": "陽明病，反無汗而小便利，二三日嘔而咳，手足厥者，必苦頭痛；若不咳，不嘔，手足不厥者，頭不痛。",
+      "locator_label": "辨陽明病脈證並治第八 · 条 197 · 转录第 1005 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1005"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_198",
+      "excerpt": "陽明病，但頭眩，不惡寒，故能食而咳，其人咽必痛；若不咳者，咽不痛。",
+      "locator_label": "辨陽明病脈證並治第八 · 条 198 · 转录第 1007 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1007"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_199",
+      "excerpt": "陽明病，無汗，小便不利，心中懊憹者，身必發黃。",
+      "locator_label": "辨陽明病脈證並治第八 · 条 199 · 转录第 1009 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1009"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_200",
+      "excerpt": "陽明病，被火，額上微汗出，而小便不利者，必發黃。",
+      "locator_label": "辨陽明病脈證並治第八 · 条 200 · 转录第 1011 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1011"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_201",
+      "excerpt": "陽明病，脈浮而緊者，必潮熱，發作有時，但浮者，必盜汗出。",
+      "locator_label": "辨陽明病脈證並治第八 · 条 201 · 转录第 1013 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1013"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_202",
+      "excerpt": "陽明病，口燥，但欲漱水，不欲嚥者，此必衄。",
+      "locator_label": "辨陽明病脈證並治第八 · 条 202 · 转录第 1015 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1015"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_203",
+      "excerpt": "陽明病，本自汗出，醫更重發汗，病已差，尚微煩不了了者，此必大便鞕故也。",
+      "locator_label": "辨陽明病脈證並治第八 · 条 203 · 转录第 1017 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1017"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_206",
+      "excerpt": "陽明病，面合色赤，不可攻之，必發熱、色黃者，小便不利也。",
+      "locator_label": "辨陽明病脈證並治第八 · 条 206 · 转录第 1023 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1023"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_207",
+      "excerpt": "陽明病，不吐不下，心煩者，可與調胃承氣湯。",
+      "locator_label": "辨陽明病脈證並治第八 · 条 207 · 转录第 1025 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1025"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_208",
+      "excerpt": "陽明病，脈遲，雖汗出不惡寒者，其身必重，短氣，腹滿而喘，有潮熱者，此外欲解，可攻裏也。",
+      "locator_label": "辨陽明病脈證並治第八 · 条 208 · 转录第 1027 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1027"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_209",
+      "excerpt": "陽明病，潮熱，大便微鞕者，可與大承氣湯，不鞕者，不可與之。",
+      "locator_label": "辨陽明病脈證並治第八 · 条 209 · 转录第 1037 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1037"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_210",
+      "excerpt": "夫實則譫語，虛則鄭聲，鄭聲者，重語也。",
+      "locator_label": "辨陽明病脈證並治第八 · 条 210 · 转录第 1039 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1039"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_211",
+      "excerpt": "發汗多，若重發汗者，亡其陽，譫語，脈短者死，脈自和者不死。",
+      "locator_label": "辨陽明病脈證並治第八 · 条 211 · 转录第 1041 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1041"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_212",
+      "excerpt": "傷寒若吐若下後，不解，不大便五六日，上至十餘日。",
+      "locator_label": "辨陽明病脈證並治第八 · 条 212 · 转录第 1043 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1043"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_213",
+      "excerpt": "陽明病，其人多汗，以津液外出，胃中燥，大便必鞕，鞕則譫語。",
+      "locator_label": "辨陽明病脈證並治第八 · 条 213 · 转录第 1045 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1045"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_215",
+      "excerpt": "陽明病，譫語，有潮熱，反不能食者，胃中必有燥屎五六枚也。",
+      "locator_label": "辨陽明病脈證並治第八 · 条 215 · 转录第 1049 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1049"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_216",
+      "excerpt": "陽明病，下血，譫語者，此為熱入血室。",
+      "locator_label": "辨陽明病脈證並治第八 · 条 216 · 转录第 1051 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1051"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_217",
+      "excerpt": "汗出，譫語者，以有燥屎在胃中，此為風也。",
+      "locator_label": "辨陽明病脈證並治第八 · 条 217 · 转录第 1053 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1053"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_218",
+      "excerpt": "傷寒四五日，脈沉而喘滿，沉為在裏，而反發其汗，津液越出，大便為難，表虛裏實，久則譫語。",
+      "locator_label": "辨陽明病脈證並治第八 · 条 218 · 转录第 1055 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1055"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_219",
+      "excerpt": "三陽合病，腹滿，身重，難以轉側，口不仁，面垢，譫語，遺尿。",
+      "locator_label": "辨陽明病脈證並治第八 · 条 219 · 转录第 1057 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1057"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_264",
+      "excerpt": "少陽中風，兩耳無所聞，目赤，胸中滿而煩者，不可吐下，吐下則悸而驚。",
+      "locator_label": "辨少陽病脈證並治第九 · 条 264 · 转录第 1181 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1181"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_266",
+      "excerpt": "本太陽病不解，轉入少陽者，脅下鞕滿，乾嘔不能食，往來寒熱，尚未吐下，脈沉緊者，與小柴胡湯。",
+      "locator_label": "辨少陽病脈證並治第九 · 条 266 · 转录第 1185 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1185"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_268",
+      "excerpt": "三陽合病，脈浮大，上關上，但欲眠睡，目合則汗。",
+      "locator_label": "辨少陽病脈證並治第九 · 条 268 · 转录第 1189 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1189"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_269",
+      "excerpt": "傷寒六七日，無大熱，其人躁煩者，此為陽去入陰故也。",
+      "locator_label": "辨少陽病脈證並治第九 · 条 269 · 转录第 1191 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1191"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_270",
+      "excerpt": "傷寒三日，三陽為盡，三陰當受邪，其人反能食而不嘔，此為三陰不受邪也。",
+      "locator_label": "辨少陽病脈證並治第九 · 条 270 · 转录第 1193 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1193"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_273",
+      "excerpt": "太陰之為病，腹滿而吐，食不下，自利益甚，時腹自痛。",
+      "locator_label": "辨太陰病脈證並治第十 · 条 273 · 转录第 1202 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1202"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_274",
+      "excerpt": "太陰中風，四肢煩疼，脈陽微陰澀而長者，為欲愈。",
+      "locator_label": "辨太陰病脈證並治第十 · 条 274 · 转录第 1204 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1204"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_278",
+      "excerpt": "傷寒脈浮而緩，手足自溫者，繫在太陰。",
+      "locator_label": "辨太陰病脈證並治第十 · 条 278 · 转录第 1212 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1212"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_280",
+      "excerpt": "太陰為病，脈弱，其人續自便利，設當行大黃、芍藥者，宜減之，以其人胃氣弱，易動故也。",
+      "locator_label": "辨太陰病脈證並治第十 · 条 280 · 转录第 1224 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1224"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_282",
+      "excerpt": "少陰病，欲吐不吐，心煩，但欲寐，五六日自利而渴者，屬少陰也。",
+      "locator_label": "辨少陰病脈證並治第十一 · 条 282 · 转录第 1230 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1230"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_283",
+      "excerpt": "病人脈陰陽俱緊，反汗出者，亡陽也，此屬少陰，法當咽痛而復吐利。",
+      "locator_label": "辨少陰病脈證並治第十一 · 条 283 · 转录第 1232 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1232"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_284",
+      "excerpt": "少陰病，咳而下利，譫語者，被火氣劫故也。",
+      "locator_label": "辨少陰病脈證並治第十一 · 条 284 · 转录第 1234 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1234"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_285",
+      "excerpt": "少陰病，脈細沉數，病為在裏，不可發汗。",
+      "locator_label": "辨少陰病脈證並治第十一 · 条 285 · 转录第 1236 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1236"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_287",
+      "excerpt": "少陰病，脈緊，至七八日，自下利，脈暴微，手足反溫，脈緊反去者，為欲解也，雖煩下利，必自愈。",
+      "locator_label": "辨少陰病脈證並治第十一 · 条 287 · 转录第 1240 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1240"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_288",
+      "excerpt": "少陰病，下利，若利自止，惡寒而踡臥，手足溫者，可治。",
+      "locator_label": "辨少陰病脈證並治第十一 · 条 288 · 转录第 1242 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1242"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_289",
+      "excerpt": "少陰病，惡寒而踡，時自煩，欲去衣被者，可治。",
+      "locator_label": "辨少陰病脈證並治第十一 · 条 289 · 转录第 1244 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1244"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_293",
+      "excerpt": "少陰病，八九日，一身手足盡熱者，以熱在膀胱，必便血也。",
+      "locator_label": "辨少陰病脈證並治第十一 · 条 293 · 转录第 1252 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1252"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_294",
+      "excerpt": "少陰病，但厥，無汗，而強發之，必動其血。",
+      "locator_label": "辨少陰病脈證並治第十一 · 条 294 · 转录第 1254 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1254"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_295",
+      "excerpt": "少陰病，惡寒，身踡而利，手足逆冷者，不治。",
+      "locator_label": "辨少陰病脈證並治第十一 · 条 295 · 转录第 1256 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1256"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_297",
+      "excerpt": "少陰病，下利止而頭眩，時時自冒者，死。",
+      "locator_label": "辨少陰病脈證並治第十一 · 条 297 · 转录第 1260 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1260"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_298",
+      "excerpt": "少陰病，四逆，惡寒而身踡，脈不至，不煩而躁者，死。",
+      "locator_label": "辨少陰病脈證並治第十一 · 条 298 · 转录第 1262 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1262"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_300",
+      "excerpt": "少陰病，脈微細沉，但欲臥，汗出不煩，自欲吐。",
+      "locator_label": "辨少陰病脈證並治第十一 · 条 300 · 转录第 1266 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1266"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_302",
+      "excerpt": "少陰病，得之二三日，麻黃附子甘草湯微發汗，以二三日無證，故微發汗也。",
+      "locator_label": "辨少陰病脈證並治第十一 · 条 302 · 转录第 1274 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1274"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_311",
+      "excerpt": "少陰病，二三日，咽痛者，可與甘草湯；不差者，與桔梗湯。",
+      "locator_label": "辨少陰病脈證並治第十一 · 条 311 · 转录第 1312 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1312"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_316",
+      "excerpt": "少陰病，二三日不已，至四五日，腹痛，小便不利，四肢沉重疼痛，自下利者，此為有水氣。",
+      "locator_label": "辨少陰病脈證並治第十一 · 条 316 · 转录第 1346 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1346"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_317",
+      "excerpt": "少陰病，下利清穀，裏寒外熱，手足厥逆，脈微欲絕，身反不惡寒。",
+      "locator_label": "辨少陰病脈證並治第十一 · 条 317 · 转录第 1352 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1352"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_326",
+      "excerpt": "厥陰之為病，消渴，氣上撞心，心中疼熱，飢而不欲食，食則吐蚘。",
+      "locator_label": "辨厥陰病脈證並治第十二 · 条 326 · 转录第 1380 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1380"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_327",
+      "excerpt": "厥陰中風，脈微浮為欲愈，不浮為未愈。",
+      "locator_label": "辨厥陰病脈證並治第十二 · 条 327 · 转录第 1382 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1382"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_333",
+      "excerpt": "傷寒脈遲，六七日，而反與黃芩湯徹其熱，脈遲為寒，今與黃芩湯復除其熱，腹中應冷，當不能食，今反能食，此名除中，必死。",
+      "locator_label": "辨厥陰病脈證並治第十二 · 条 333 · 转录第 1394 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1394"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_335",
+      "excerpt": "傷寒，一二日至四五日厥者，必發熱，前熱者，後必厥。",
+      "locator_label": "辨厥陰病脈證並治第十二 · 条 335 · 转录第 1398 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1398"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_338",
+      "excerpt": "傷寒，脈微而厥，至七八日，膚冷，其人躁無暫安時者，此為藏厥，非蚘厥也。",
+      "locator_label": "辨厥陰病脈證並治第十二 · 条 338 · 转录第 1404 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1404"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_339",
+      "excerpt": "傷寒，熱少微厥，指頭寒，嘿嘿不欲食，煩躁。",
+      "locator_label": "辨厥陰病脈證並治第十二 · 条 339 · 转录第 1410 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1410"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_340",
+      "excerpt": "病者手足厥冷，言我不結胸，小腹滿，按之痛者，此冷結在膀胱關元也。",
+      "locator_label": "辨厥陰病脈證並治第十二 · 条 340 · 转录第 1412 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1412"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_341",
+      "excerpt": "傷寒發熱四日，厥反三日，復熱四日，厥少熱多者，其病當愈。",
+      "locator_label": "辨厥陰病脈證並治第十二 · 条 341 · 转录第 1414 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1414"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_342",
+      "excerpt": "傷寒，厥四日，熱反三日，復厥五日，其病為進。",
+      "locator_label": "辨厥陰病脈證並治第十二 · 条 342 · 转录第 1416 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1416"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_344",
+      "excerpt": "傷寒發熱，下利，厥逆，躁不得臥者，死。",
+      "locator_label": "辨厥陰病脈證並治第十二 · 条 344 · 转录第 1420 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1420"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_346",
+      "excerpt": "傷寒六七日，不利，便發熱而利，其人汗出不止者，死。",
+      "locator_label": "辨厥陰病脈證並治第十二 · 条 346 · 转录第 1424 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1424"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_347",
+      "excerpt": "傷寒五六日，不結胸，腹濡，脈虛復厥者，不可下，此亡血，下之死。",
+      "locator_label": "辨厥陰病脈證並治第十二 · 条 347 · 转录第 1426 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1426"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_358",
+      "excerpt": "傷寒四五日，腹中痛，若轉氣下趣少腹者，此欲自利也。",
+      "locator_label": "辨厥陰病脈證並治第十二 · 条 358 · 转录第 1460 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1460"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_363",
+      "excerpt": "下利，寸脈反浮數，尺中自澀者，必清膿血。",
+      "locator_label": "辨厥陰病脈證並治第十二 · 条 363 · 转录第 1474 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1474"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_365",
+      "excerpt": "下利，脈沉弦者，下重也；脈大者，為未止；脈微弱數者，為欲自止，雖發熱，不死。",
+      "locator_label": "辨厥陰病脈證並治第十二 · 条 365 · 转录第 1478 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1478"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_366",
+      "excerpt": "下利，脈沉而遲，其人面少赤，身有微熱，下利清穀者，必鬱冒汗出而解。",
+      "locator_label": "辨厥陰病脈證並治第十二 · 条 366 · 转录第 1480 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1480"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_368",
+      "excerpt": "下利後脈絕，手足厥冷，晬時脈還，手足溫者生，脈不還者死。",
+      "locator_label": "辨厥陰病脈證並治第十二 · 条 368 · 转录第 1484 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1484"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_372",
+      "excerpt": "下利腹脹滿，身體疼痛者，先溫其裏，乃攻其表。",
+      "locator_label": "辨厥陰病脈證並治第十二 · 条 372 · 转录第 1496 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1496"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_380",
+      "excerpt": "傷寒，大吐、大下之，極虛，復極汗者，其人外氣怫鬱，復與之水，以發其汗，因得噦。",
+      "locator_label": "辨厥陰病脈證並治第十二 · 条 380 · 转录第 1512 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1512"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_381",
+      "excerpt": "傷寒，噦而腹滿，視其前後，知何部不利，利之即愈。",
+      "locator_label": "辨厥陰病脈證並治第十二 · 条 381 · 转录第 1514 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1514"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_382",
+      "excerpt": "問曰：病有霍亂者何？答曰：嘔吐而利，此名霍亂。",
+      "locator_label": "辨霍亂病脈證並治第十三 · 条 382 · 转录第 1519 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1519"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_383",
+      "excerpt": "問曰：病發熱、頭痛、身疼、惡寒、吐利者，此屬何病？答曰：此名霍亂。",
+      "locator_label": "辨霍亂病脈證並治第十三 · 条 383 · 转录第 1521 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1521"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_384",
+      "excerpt": "傷寒，其脈微澀者，本是霍亂，今是傷寒，卻四五日，至陰經上，轉入陰必利；本嘔，下利者，不可治也。",
+      "locator_label": "辨霍亂病脈證並治第十三 · 条 384 · 转录第 1523 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1523"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_391",
+      "excerpt": "吐利，發汗，脈平，小煩者，以新虛不勝穀氣故也。",
+      "locator_label": "辨霍亂病脈證並治第十三 · 条 391 · 转录第 1549 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1549"
+    },
+    {
+      "chunk_id": "shl_2607901_clause_398",
+      "excerpt": "病人脈已解，而日暮微煩，以病新差，人強與穀，脾胃氣尚弱，不能消穀，故令微煩，損穀則愈。",
+      "locator_label": "辨陰陽易差後勞復病脈證並治第十四 · 条 398 · 转录第 1581 行",
+      "locator_anchor": "https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki#L1581"
+    }
+  ],
+  "formulas": [
+    {
+      "formula_id": "formula_shl_021_1",
+      "name": "桂枝去芍药汤",
+      "chunk_id": "shl_2607901_formula_021_1",
+      "items": [
+        {
+          "herb_id": "herb_guizhi",
+          "raw_name": "桂枝"
+        },
+        {
+          "herb_id": "herb_zhigancao",
+          "raw_name": "甘草（炙）"
+        },
+        {
+          "herb_id": "herb_shengjiang",
+          "raw_name": "生薑"
+        },
+        {
+          "herb_id": "herb_dazao",
+          "raw_name": "大棗"
+        }
+      ]
+    },
+    {
+      "formula_id": "formula_shl_023_1",
+      "name": "桂枝麻黄各半汤",
+      "chunk_id": "shl_2607901_formula_023_1",
+      "items": [
+        {
+          "herb_id": "herb_guizhi",
+          "raw_name": "桂枝"
+        },
+        {
+          "herb_id": "herb_shaoyao",
+          "raw_name": "芍藥"
+        },
+        {
+          "herb_id": "herb_shengjiang",
+          "raw_name": "生薑"
+        },
+        {
+          "herb_id": "herb_zhigancao",
+          "raw_name": "甘草（炙）"
+        },
+        {
+          "herb_id": "herb_mahuang",
+          "raw_name": "麻黃"
+        },
+        {
+          "herb_id": "herb_dazao",
+          "raw_name": "大棗"
+        },
+        {
+          "herb_id": "herb_xingren",
+          "raw_name": "杏仁"
+        }
+      ]
+    },
+    {
+      "formula_id": "formula_shl_026_1",
+      "name": "白虎加人参汤",
+      "chunk_id": "shl_2607901_formula_026_1",
+      "items": [
+        {
+          "herb_id": "herb_zhimu",
+          "raw_name": "知母"
+        },
+        {
+          "herb_id": "herb_shigao",
+          "raw_name": "石膏"
+        },
+        {
+          "herb_id": "herb_zhigancao",
+          "raw_name": "甘草（炙）"
+        },
+        {
+          "herb_id": "herb_jingmi",
+          "raw_name": "粳米"
+        },
+        {
+          "herb_id": "herb_renshen",
+          "raw_name": "人參"
+        }
+      ]
+    },
+    {
+      "formula_id": "formula_shl_027_1",
+      "name": "桂枝二越婢一汤",
+      "chunk_id": "shl_2607901_formula_027_1",
+      "items": [
+        {
+          "herb_id": "herb_guizhi",
+          "raw_name": "桂枝"
+        },
+        {
+          "herb_id": "herb_shaoyao",
+          "raw_name": "芍藥"
+        },
+        {
+          "herb_id": "herb_mahuang",
+          "raw_name": "麻黃"
+        },
+        {
+          "herb_id": "herb_zhigancao",
+          "raw_name": "甘草（炙）"
+        },
+        {
+          "herb_id": "herb_dazao",
+          "raw_name": "大棗"
+        },
+        {
+          "herb_id": "herb_shengjiang",
+          "raw_name": "生薑"
+        },
+        {
+          "herb_id": "herb_shigao",
+          "raw_name": "石膏"
+        }
+      ]
+    },
+    {
+      "formula_id": "formula_shl_028_1",
+      "name": "桂枝去桂加茯苓白术汤",
+      "chunk_id": "shl_2607901_formula_028_1",
+      "items": [
+        {
+          "herb_id": "herb_shaoyao",
+          "raw_name": "芍藥"
+        },
+        {
+          "herb_id": "herb_zhigancao",
+          "raw_name": "甘草（炙）"
+        },
+        {
+          "herb_id": "herb_shengjiang",
+          "raw_name": "生薑"
+        },
+        {
+          "herb_id": "herb_baizhu",
+          "raw_name": "白朮"
+        },
+        {
+          "herb_id": "herb_fuling",
+          "raw_name": "茯苓"
+        },
+        {
+          "herb_id": "herb_dazao",
+          "raw_name": "大棗"
+        }
+      ]
+    },
+    {
+      "formula_id": "formula_shl_029_1",
+      "name": "甘草干姜汤",
+      "chunk_id": "shl_2607901_formula_029_1",
+      "items": [
+        {
+          "herb_id": "herb_zhigancao",
+          "raw_name": "甘草（炙）"
+        },
+        {
+          "herb_id": "herb_ganjiang",
+          "raw_name": "乾薑"
+        }
+      ]
+    },
+    {
+      "formula_id": "formula_shl_029_2",
+      "name": "芍药甘草汤",
+      "chunk_id": "shl_2607901_formula_029_2",
+      "items": [
+        {
+          "herb_id": "herb_shaoyao",
+          "raw_name": "芍藥"
+        },
+        {
+          "herb_id": "herb_zhigancao",
+          "raw_name": "甘草（炙）"
+        }
+      ]
+    },
+    {
+      "formula_id": "formula_shl_029_3",
+      "name": "调胃承气汤",
+      "chunk_id": "shl_2607901_formula_029_3",
+      "items": [
+        {
+          "herb_id": "herb_dahuang",
+          "raw_name": "大黃"
+        },
+        {
+          "herb_id": "herb_zhigancao",
+          "raw_name": "甘草（炙）"
+        },
+        {
+          "herb_id": "herb_mangxiao",
+          "raw_name": "芒硝"
+        }
+      ]
+    },
+    {
+      "formula_id": "formula_shl_033_1",
+      "name": "葛根加半夏汤",
+      "chunk_id": "shl_2607901_formula_033_1",
+      "items": [
+        {
+          "herb_id": "herb_gegen",
+          "raw_name": "葛根"
+        },
+        {
+          "herb_id": "herb_mahuang",
+          "raw_name": "麻黃"
+        },
+        {
+          "herb_id": "herb_zhigancao",
+          "raw_name": "甘草（炙）"
+        },
+        {
+          "herb_id": "herb_shaoyao",
+          "raw_name": "芍藥"
+        },
+        {
+          "herb_id": "herb_guizhi",
+          "raw_name": "桂枝"
+        },
+        {
+          "herb_id": "herb_shengjiang",
+          "raw_name": "生薑"
+        },
+        {
+          "herb_id": "herb_banxia",
+          "raw_name": "半夏"
+        },
+        {
+          "herb_id": "herb_dazao",
+          "raw_name": "大棗"
+        }
+      ]
+    },
+    {
+      "formula_id": "formula_shl_034_1",
+      "name": "葛根黄芩黄连汤",
+      "chunk_id": "shl_2607901_formula_034_1",
+      "items": [
+        {
+          "herb_id": "herb_gegen",
+          "raw_name": "葛根"
+        },
+        {
+          "herb_id": "herb_zhigancao",
+          "raw_name": "甘草（炙）"
+        },
+        {
+          "herb_id": "herb_huangqin",
+          "raw_name": "黃芩"
+        },
+        {
+          "herb_id": "herb_huanglian",
+          "raw_name": "黃連"
+        }
+      ]
+    },
+    {
+      "formula_id": "formula_shl_038_1",
+      "name": "大青龙汤",
+      "chunk_id": "shl_2607901_formula_038_1",
+      "items": [
+        {
+          "herb_id": "herb_mahuang",
+          "raw_name": "麻黃"
+        },
+        {
+          "herb_id": "herb_guizhi",
+          "raw_name": "桂枝"
+        },
+        {
+          "herb_id": "herb_zhigancao",
+          "raw_name": "甘草（炙）"
+        },
+        {
+          "herb_id": "herb_xingren",
+          "raw_name": "杏仁"
+        },
+        {
+          "herb_id": "herb_shengjiang",
+          "raw_name": "生薑"
+        },
+        {
+          "herb_id": "herb_dazao",
+          "raw_name": "大棗"
+        },
+        {
+          "herb_id": "herb_shigao",
+          "raw_name": "石膏"
+        }
+      ]
+    },
+    {
+      "formula_id": "formula_shl_040_1",
+      "name": "小青龙汤",
+      "chunk_id": "shl_2607901_formula_040_1",
+      "items": [
+        {
+          "herb_id": "herb_mahuang",
+          "raw_name": "麻黃"
+        },
+        {
+          "herb_id": "herb_shaoyao",
+          "raw_name": "芍藥"
+        },
+        {
+          "herb_id": "herb_xixin",
+          "raw_name": "細辛"
+        },
+        {
+          "herb_id": "herb_ganjiang",
+          "raw_name": "乾薑"
+        },
+        {
+          "herb_id": "herb_zhigancao",
+          "raw_name": "甘草（炙）"
+        },
+        {
+          "herb_id": "herb_guizhi",
+          "raw_name": "桂枝"
+        },
+        {
+          "herb_id": "herb_wuweizi",
+          "raw_name": "五味子"
+        },
+        {
+          "herb_id": "herb_banxia",
+          "raw_name": "半夏"
+        }
+      ]
+    },
+    {
+      "formula_id": "formula_shl_043_1",
+      "name": "桂枝加厚朴杏子汤",
+      "chunk_id": "shl_2607901_formula_043_1",
+      "items": [
+        {
+          "herb_id": "herb_guizhi",
+          "raw_name": "桂枝"
+        },
+        {
+          "herb_id": "herb_zhigancao",
+          "raw_name": "甘草（炙）"
+        },
+        {
+          "herb_id": "herb_shengjiang",
+          "raw_name": "生薑"
+        },
+        {
+          "herb_id": "herb_shaoyao",
+          "raw_name": "芍藥"
+        },
+        {
+          "herb_id": "herb_dazao",
+          "raw_name": "大棗"
+        },
+        {
+          "herb_id": "herb_houpo",
+          "raw_name": "厚朴"
+        },
+        {
+          "herb_id": "herb_xingren",
+          "raw_name": "杏仁"
+        }
+      ]
+    },
+    {
+      "formula_id": "formula_shl_063_1",
+      "name": "麻黄杏仁甘草石膏汤",
+      "chunk_id": "shl_2607901_formula_063_1",
+      "items": [
+        {
+          "herb_id": "herb_mahuang",
+          "raw_name": "麻黃"
+        },
+        {
+          "herb_id": "herb_xingren",
+          "raw_name": "杏仁"
+        },
+        {
+          "herb_id": "herb_zhigancao",
+          "raw_name": "甘草（炙）"
+        },
+        {
+          "herb_id": "herb_shigao",
+          "raw_name": "石膏"
+        }
+      ]
+    },
+    {
+      "formula_id": "formula_shl_065_1",
+      "name": "茯苓桂枝甘草大枣汤",
+      "chunk_id": "shl_2607901_formula_065_1",
+      "items": [
+        {
+          "herb_id": "herb_fuling",
+          "raw_name": "茯苓"
+        },
+        {
+          "herb_id": "herb_guizhi",
+          "raw_name": "桂枝"
+        },
+        {
+          "herb_id": "herb_zhigancao",
+          "raw_name": "甘草（炙）"
+        },
+        {
+          "herb_id": "herb_dazao",
+          "raw_name": "大棗"
+        }
+      ]
+    },
+    {
+      "formula_id": "formula_shl_066_1",
+      "name": "厚朴生姜半夏甘草人参汤",
+      "chunk_id": "shl_2607901_formula_066_1",
+      "items": [
+        {
+          "herb_id": "herb_houpo",
+          "raw_name": "厚朴"
+        },
+        {
+          "herb_id": "herb_shengjiang",
+          "raw_name": "生薑"
+        },
+        {
+          "herb_id": "herb_banxia",
+          "raw_name": "半夏"
+        },
+        {
+          "herb_id": "herb_zhigancao",
+          "raw_name": "甘草（炙）"
+        },
+        {
+          "herb_id": "herb_renshen",
+          "raw_name": "人參"
+        }
+      ]
+    },
+    {
+      "formula_id": "formula_shl_067_1",
+      "name": "茯苓桂枝白术甘草汤",
+      "chunk_id": "shl_2607901_formula_067_1",
+      "items": [
+        {
+          "herb_id": "herb_fuling",
+          "raw_name": "茯苓"
+        },
+        {
+          "herb_id": "herb_guizhi",
+          "raw_name": "桂枝"
+        },
+        {
+          "herb_id": "herb_baizhu",
+          "raw_name": "白朮"
+        },
+        {
+          "herb_id": "herb_zhigancao",
+          "raw_name": "甘草（炙）"
+        }
+      ]
+    },
+    {
+      "formula_id": "formula_shl_073_1",
+      "name": "茯苓甘草汤",
+      "chunk_id": "shl_2607901_formula_073_1",
+      "items": [
+        {
+          "herb_id": "herb_fuling",
+          "raw_name": "茯苓"
+        },
+        {
+          "herb_id": "herb_guizhi",
+          "raw_name": "桂枝"
+        },
+        {
+          "herb_id": "herb_zhigancao",
+          "raw_name": "甘草（炙）"
+        },
+        {
+          "herb_id": "herb_shengjiang",
+          "raw_name": "生薑"
+        }
+      ]
+    },
+    {
+      "formula_id": "formula_shl_076_1",
+      "name": "栀子豉汤",
+      "chunk_id": "shl_2607901_formula_076_1",
+      "items": [
+        {
+          "herb_id": "herb_zhizi",
+          "raw_name": "梔子"
+        },
+        {
+          "herb_id": "herb_xiangchi",
+          "raw_name": "香豉"
+        }
+      ]
+    },
+    {
+      "formula_id": "formula_shl_076_2",
+      "name": "栀子甘草豉汤",
+      "chunk_id": "shl_2607901_formula_076_2",
+      "items": [
+        {
+          "herb_id": "herb_zhizi",
+          "raw_name": "梔子"
+        },
+        {
+          "herb_id": "herb_zhigancao",
+          "raw_name": "甘草（炙）"
+        },
+        {
+          "herb_id": "herb_xiangchi",
+          "raw_name": "香豉"
+        }
+      ]
+    },
+    {
+      "formula_id": "formula_shl_076_3",
+      "name": "栀子生姜豉汤",
+      "chunk_id": "shl_2607901_formula_076_3",
+      "items": [
+        {
+          "herb_id": "herb_zhizi",
+          "raw_name": "梔子"
+        },
+        {
+          "herb_id": "herb_shengjiang",
+          "raw_name": "生薑"
+        },
+        {
+          "herb_id": "herb_xiangchi",
+          "raw_name": "香豉"
+        }
+      ]
+    },
+    {
+      "formula_id": "formula_shl_079_1",
+      "name": "栀子厚朴汤",
+      "chunk_id": "shl_2607901_formula_079_1",
+      "items": [
+        {
+          "herb_id": "herb_zhizi",
+          "raw_name": "梔子"
+        },
+        {
+          "herb_id": "herb_houpo",
+          "raw_name": "厚朴"
+        },
+        {
+          "herb_id": "herb_zhishi",
+          "raw_name": "枳實"
+        }
+      ]
+    },
+    {
+      "formula_id": "formula_shl_080_1",
+      "name": "栀子干姜汤",
+      "chunk_id": "shl_2607901_formula_080_1",
+      "items": [
+        {
+          "herb_id": "herb_zhizi",
+          "raw_name": "梔子"
+        },
+        {
+          "herb_id": "herb_ganjiang",
+          "raw_name": "乾薑"
+        }
+      ]
+    },
+    {
+      "formula_id": "formula_shl_100_1",
+      "name": "小建中汤",
+      "chunk_id": "shl_2607901_formula_100_1",
+      "items": [
+        {
+          "herb_id": "herb_guizhi",
+          "raw_name": "桂枝"
+        },
+        {
+          "herb_id": "herb_zhigancao",
+          "raw_name": "甘草（炙）"
+        },
+        {
+          "herb_id": "herb_dazao",
+          "raw_name": "大棗"
+        },
+        {
+          "herb_id": "herb_shaoyao",
+          "raw_name": "芍藥"
+        },
+        {
+          "herb_id": "herb_shengjiang",
+          "raw_name": "生薑"
+        },
+        {
+          "herb_id": "herb_jiaoyi",
+          "raw_name": "膠飴"
+        }
+      ]
+    },
+    {
+      "formula_id": "formula_shl_146_1",
+      "name": "柴胡桂枝汤",
+      "chunk_id": "shl_2607901_formula_146_1",
+      "items": [
+        {
+          "herb_id": "herb_guizhi",
+          "raw_name": "桂枝"
+        },
+        {
+          "herb_id": "herb_shaoyao",
+          "raw_name": "芍藥"
+        },
+        {
+          "herb_id": "herb_huangqin",
+          "raw_name": "黃芩"
+        },
+        {
+          "herb_id": "herb_renshen",
+          "raw_name": "人參"
+        },
+        {
+          "herb_id": "herb_zhigancao",
+          "raw_name": "甘草（炙）"
+        },
+        {
+          "herb_id": "herb_banxia",
+          "raw_name": "半夏"
+        },
+        {
+          "herb_id": "herb_dazao",
+          "raw_name": "大棗"
+        },
+        {
+          "herb_id": "herb_shengjiang",
+          "raw_name": "生薑"
+        },
+        {
+          "herb_id": "herb_chaihu",
+          "raw_name": "柴胡"
+        }
+      ]
+    },
+    {
+      "formula_id": "formula_shl_149_1",
+      "name": "半夏泻心汤",
+      "chunk_id": "shl_2607901_formula_149_1",
+      "items": [
+        {
+          "herb_id": "herb_banxia",
+          "raw_name": "半夏"
+        },
+        {
+          "herb_id": "herb_huangqin",
+          "raw_name": "黃芩"
+        },
+        {
+          "herb_id": "herb_ganjiang",
+          "raw_name": "乾薑"
+        },
+        {
+          "herb_id": "herb_renshen",
+          "raw_name": "人參"
+        },
+        {
+          "herb_id": "herb_zhigancao",
+          "raw_name": "甘草（炙）"
+        },
+        {
+          "herb_id": "herb_huanglian",
+          "raw_name": "黃連"
+        },
+        {
+          "herb_id": "herb_dazao",
+          "raw_name": "大棗"
+        }
+      ]
+    },
+    {
+      "formula_id": "formula_shl_172_1",
+      "name": "黄芩汤",
+      "chunk_id": "shl_2607901_formula_172_1",
+      "items": [
+        {
+          "herb_id": "herb_huangqin",
+          "raw_name": "黃芩"
+        },
+        {
+          "herb_id": "herb_shaoyao",
+          "raw_name": "芍藥"
+        },
+        {
+          "herb_id": "herb_zhigancao",
+          "raw_name": "甘草（炙）"
+        },
+        {
+          "herb_id": "herb_dazao",
+          "raw_name": "大棗"
+        }
+      ]
+    }
+  ]
+}

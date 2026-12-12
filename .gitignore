@@ -8,3 +8,6 @@ node_modules/
 !.env.example
 ~$*.docx
 /src/frontend/dist/
+/.herbagent/knowledge.sqlite3*
+/.herbagent/t04-input/
+/.herbagent/t04-index/
