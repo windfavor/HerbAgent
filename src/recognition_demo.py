@@ -6,9 +6,11 @@ from fastapi.responses import FileResponse
 
 from .recognition_api import lifespan, router
 from .recognition_images import read_image_bytes, validate_image
+from .recognition_onnx_web import router as onnx_router
 
 app = FastAPI(lifespan=lifespan)
 app.include_router(router)
+app.include_router(onnx_router)
 
 
 @app.get("/demo/recognition")

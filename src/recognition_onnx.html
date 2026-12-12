@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HerbAgent 手机端 ONNX 小样</title>
+  <style>
+    body { margin: 0; background: #f3f5ef; color: #23322a; font: 16px/1.6 system-ui, sans-serif; }
+    main { max-width: 38rem; margin: auto; padding: 2rem 1rem; }
+    section { background: white; border: 1px solid #d5dfd3; border-radius: 12px; padding: 1.2rem; }
+    h1 { line-height: 1.2; margin-top: 0; } label, input, button { display: block; margin-top: 0.6rem; }
+    input { max-width: 100%; } button { background: #254735; color: white; padding: 0.55rem 0.9rem; border: 0; border-radius: 6px; font: inherit; }
+    button:disabled { opacity: 0.6; } output { display: block; margin-top: 0.8rem; }
+    a { color: #254735; } #details { color: #44594c; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>手机端 ONNX 小样</h1>
+    <section>
+      <p>选择一张薄荷或金银花照片。模型在当前浏览器里运行。</p>
+      <p id="load-status" role="status">正在加载模型…</p>
+      <label for="photo">选择图片</label>
+      <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" disabled>
+      <button id="recognize" type="button" disabled>运行本地识别</button>
+      <output id="result" aria-live="polite"></output>
+      <p id="details"></p>
+    </section>
+    <p><a href="/demo/preview">返回云端复核页面</a></p>
+  </main>
+  <script type="module" src="./pilot.js"></script>
+</body>
+</html>
