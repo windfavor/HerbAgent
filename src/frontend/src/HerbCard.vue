@@ -62,6 +62,7 @@ watch(() => props.herbId, async (id, _previousId, onCleanup) => {
     <HerbLookup />
     <template v-if="status === 'ready'">
       <h1>{{ herb.name }}</h1>
+      <RouterLink :to="{ name: 'herb-chat', query: { herb: herb.herb_id } }">古籍问答</RouterLink>
       <p class="notice">传统资料仅供科普学习。</p>
       <p v-if="herb.graph_version === 'demo'" class="demo">联调样例</p>
       <h2>药材别名</h2>

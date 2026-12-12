@@ -1,6 +1,7 @@
 import argparse
 import hashlib
 import json
+from contextlib import closing
 from pathlib import Path
 
 import chromadb
@@ -94,10 +95,7 @@ def load_corpus() -> tuple[str, dict]:
     return version, documents
 
 
-def search(query: str, limit: int, folder: Path, index_dir: Path) -> dict:
-    version, documents = load_corpus()
-    if not documents or not query.strip() or limit < 1:
-        raise ValueError("A nonempty corpus, query and positive result limit are required")
+def index_metadata(version: str, documents: dict) -> dict:
     signature = sha256(json.dumps(documents, ensure_ascii=False, sort_keys=True).encode("utf-8"))
     corpus_version = f"{version}-{signature[:12]}"
     metadata = {
@@ -110,39 +108,49 @@ def search(query: str, limit: int, folder: Path, index_dir: Path) -> dict:
     }
     index_version = sha256(json.dumps(metadata, sort_keys=True).encode("utf-8"))
     metadata["index_version"] = index_version
+    return metadata
+
+
+def search(query: str, limit: int, folder: Path, index_dir: Path, *, snapshot=None) -> dict:
+    version, documents = snapshot if snapshot is not None else load_corpus()
+    if not documents or not query.strip() or limit < 1:
+        raise ValueError("A nonempty corpus, query and positive result limit are required")
+    metadata = index_metadata(version, documents)
+    index_version = metadata["index_version"]
+    corpus_version = metadata["corpus_version"]
     encoder = BgeEncoder(folder)
-    client = chromadb.PersistentClient(path=str(index_dir))
-    collection = client.get_or_create_collection(
-        name=f"herbagent-{index_version[:24]}", embedding_function=None,
-        metadata=metadata, configuration={"hnsw": {"space": "cosine"}},
-    )
-    if collection.metadata != metadata:
-        raise ValueError("Chroma model/corpus metadata mismatch")
-    if collection.count() != len(documents):
-        records = list(documents.values())
-        for offset in range(0, len(records), 32):
-            batch = records[offset:offset + 32]
-            texts = [f"{c['locator']['label']}\n{c['excerpt']}" for c in batch]
-            collection.upsert(
-                ids=[c["chunk_id"] for c in batch], embeddings=encoder.encode(texts).tolist(),
-                documents=texts,
-                metadatas=[
-                    {"source_id": c["source_id"], "content_sha256": c["content_sha256"],
-                     "corpus_version": corpus_version, "entity_ids": json.dumps(c["entity_ids"])}
-                    for c in batch
-                ],
-            )
-    hits = collection.query(
-        query_embeddings=encoder.encode([query], query=True).tolist(),
-        n_results=min(limit, len(documents)), include=["distances", "metadatas"],
-    )
-    results = []
-    for chunk_id, distance, stored in zip(hits["ids"][0], hits["distances"][0], hits["metadatas"][0]):
-        chunk = documents[chunk_id]
-        if stored["content_sha256"] != chunk["content_sha256"]:
-            raise ValueError(f"Index hash mismatch for {chunk_id}")
-        results.append({**chunk, "cosine_distance": round(distance, 6)})
-    return {"query": query, "indexed_chunks": collection.count(), "index": metadata, "hits": results}
+    with closing(chromadb.PersistentClient(path=str(index_dir))) as client:
+        collection = client.get_or_create_collection(
+            name=f"herbagent-{index_version[:24]}", embedding_function=None,
+            metadata=metadata, configuration={"hnsw": {"space": "cosine"}},
+        )
+        if collection.metadata != metadata:
+            raise ValueError("Chroma model/corpus metadata mismatch")
+        if collection.count() != len(documents):
+            records = list(documents.values())
+            for offset in range(0, len(records), 32):
+                batch = records[offset:offset + 32]
+                texts = [f"{c['locator']['label']}\n{c['excerpt']}" for c in batch]
+                collection.upsert(
+                    ids=[c["chunk_id"] for c in batch], embeddings=encoder.encode(texts).tolist(),
+                    documents=texts,
+                    metadatas=[
+                        {"source_id": c["source_id"], "content_sha256": c["content_sha256"],
+                         "corpus_version": corpus_version, "entity_ids": json.dumps(c["entity_ids"])}
+                        for c in batch
+                    ],
+                )
+        hits = collection.query(
+            query_embeddings=encoder.encode([query], query=True).tolist(),
+            n_results=min(limit, len(documents)), include=["distances", "metadatas"],
+        )
+        results = []
+        for chunk_id, distance, stored in zip(hits["ids"][0], hits["distances"][0], hits["metadatas"][0]):
+            chunk = documents[chunk_id]
+            if stored["content_sha256"] != chunk["content_sha256"]:
+                raise ValueError(f"Index hash mismatch for {chunk_id}")
+            results.append({**chunk, "cosine_distance": round(distance, 6)})
+        return {"query": query, "indexed_chunks": collection.count(), "index": metadata, "hits": results}
 
 
 def main() -> None:
