@@ -4,11 +4,12 @@ from pathlib import Path
 
 from .catalog import normalize_name
 from .database import graph_version, load_herb_card, read_knowledge
+from .formulas import find_formulas, load_formula
 from .graph import walk_graph
 from .herbs import KnowledgeError
 
 MEDICAL = re.compile(
-    r"(剂量|劑量|开方|開方|开药|開藥|处方推荐|處方推薦|给我.*(?:配方|方子|配药)|"
+    r"(适合我|適合我|根据我的|根據我的|新方|加减方|加減方|自拟方|自擬方|剂量|劑量|开方|開方|开药|開藥|处方推荐|處方推薦|给我.*(?:配方|方子|配药)|"
     r"(?:我|家人|孩子|孕妇|孕婦|宝宝|寶寶).{0,18}(?:吃|用(?!途|于|於|法|来|來|以)|服|治|调理|調理)|"
     r"(?:吃|喝|服|用|煎|泡).{0,6}(?:多少|几克|幾克|几次|幾次|几片|幾片)|"
     r"(?:能|可以|能不能|可不可以|适合|適合|是否).{0,5}(?:吃|喝|服用|食用|用藥|用药)|"
@@ -28,11 +29,17 @@ TOPICS = {
 }
 OVERVIEW = re.compile(r"介绍|介紹|资料|資料|记载|記載|知识卡|知識卡|是什么|是什麼")
 FOLLOW_UP = re.compile(r"^(那|那么|那麼|它|此药|此藥|还有|還有|接着|接著|再说|再說|刚才|剛才|上一|出处|出處|为什么|為什麼)")
-SIMPLIFIED = str.maketrans("傷論湯黃藥臟陽陰經參薑歸術瀉梔棗錄稱", "伤论汤黄药脏阳阴经参姜归术泻栀枣录称")
+HERB_REFERENCE = re.compile(r"(?:^|[，,。])(?:那(?:么|麼)?[，, ]*)?(?:它|此药|此藥|该药材|該藥材|这味药|這味藥)")
+FORMULA_LIST = re.compile(r"方[剂劑]|哪些方|有什[么麼]方|哪[几幾]首方|方子")
+SOURCE_REQUEST = re.compile(r"(?:那[么麼]?[，, ]*)?(?:(?:它|此药|此藥)的)?(?:原文|出处|出處)(?:呢|在哪里|在哪裡)?[？?]?")
+FORMULA_REFERENCE = re.compile(r"前者|后者|後者|这[首个]方|這[首個]方|这[几两]首方|這[幾兩]首方|这几方|這幾方")
+FORMULA_LIMIT = 4
+FORMULA_COMPARISON = re.compile(r"比较|比較|对比|對比|区别|區別|差异|差異|异同|異同|一样|一樣")
+SIMPLIFIED = str.maketrans("傷論湯黃藥臟陽陰經參薑歸術瀉梔棗錄稱調氣龍溫風熱脈", "伤论汤黄药脏阳阴经参姜归术泻栀枣录称调气龙温风热脉")
 
 
 def topic_for(question: str, history: list) -> str | None:
-    if history and re.fullmatch(r"(?:那|那么|那麼)?(?:原文|出处|出處)(?:呢|在哪里|在哪裡)?[？?]?", question):
+    if history and SOURCE_REQUEST.fullmatch(question):
         return history[-1]["topic"]
     for name, pattern in TOPICS.items():
         if re.search(pattern, question):
@@ -66,6 +73,80 @@ def resolve_herb(question: str, active_id: str | None) -> dict:
     if len(chosen) > 1 or (active_id and chosen and active_id not in chosen):
         return {"ambiguous": True}
     return {"ambiguous": False, "herb_id": active_id or next(iter(chosen), None)}
+
+
+def formula_targets(question: str):
+    query = normalize_name(question).translate(SIMPLIFIED)
+    with read_knowledge() as db:
+        rows = db.execute("SELECT formula_id, name FROM formulas ORDER BY formula_id")
+        matches = sorted(
+            (match.start(), match.end(), row["formula_id"])
+            for row in rows
+            for match in re.finditer(re.escape(normalize_name(row["name"]).translate(SIMPLIFIED)), query)
+        )
+        topics = [
+            row["label"] for row in db.execute("SELECT label FROM graph_entities WHERE type = 'Topic' ORDER BY id")
+            if normalize_name(row["label"]).translate(SIMPLIFIED) in query
+        ] if FORMULA_LIST.search(question) else []
+    longest = [(left, right, key) for left, right, key in matches if not any(
+        a <= left and right <= b and (a, b) != (left, right) for a, b, _ in matches
+    )]
+    ids = list(dict.fromkeys(key for _, _, key in longest))
+    spans = [(left, right) for left, right, _ in longest]
+    remainder = "".join(char if not any(a <= i < b for a, b in spans) else " " for i, char in enumerate(query))
+    unknown_formula = bool(re.search(r"[\u3400-\u9fff]{1,24}[汤丸散丹膏](?=方|的|[\s、和与及或，。？！?！]|$)", remainder))
+    ambiguous = len(set(spans)) < len(longest)
+    return ids, topics, ambiguous, unknown_formula
+
+
+def named_formula_evidence(db, ids, documents, compare):
+    lines, names, groups, sources = [], [], [], []
+    for key in ids:
+        formula = load_formula(db, key)
+        if formula is None:
+            return []
+        refs = [formula["source"], *(item["source"] for item in formula["items"])]
+        if any(ref["chunk_id"] not in documents for ref in refs):
+            return []
+        name = formula["name"]
+        names.append(name)
+        groups.append({item["herb_id"]: item["name"] for item in formula["items"]})
+        composition = "、".join(item["raw_name"] for item in formula["items"])
+        lines.append(f"《{name}》的原方组成：{composition}。")
+        sources.extend(refs)
+    if compare:
+        all_shared = set.intersection(*(set(group) for group in groups))
+        shared = "、".join(name for key, name in groups[0].items() if key in all_shared) or "无"
+        collective = "两方" if len(groups) == 2 else "各方"
+        lines.append(f"按规范药材名比较，{collective}共有：{shared}。")
+        for index, (name, group) in enumerate(zip(names, groups)):
+            others = set.union(*(set(item) for i, item in enumerate(groups) if i != index))
+            unique = "、".join(label for key, label in group.items() if key not in others) or "无"
+            lines.append(f"《{name}》独有：{unique}。")
+    claims = []
+    add_claim(claims, "\n".join(lines), sources)
+    return claims
+
+
+def formula_query_evidence(version, documents, ids, herb_id, topic, compare):
+    with read_knowledge() as db:
+        if graph_version(db) != version["graph_version"]:
+            raise KnowledgeError(503, "KNOWLEDGE_UNAVAILABLE", "知识版本已变化，请重试")
+        if ids:
+            return named_formula_evidence(db, ids, documents, compare), ids
+        claims, related = [], []
+        for formula in find_formulas(db, herb_id, normalize_name(topic or ""), FORMULA_LIMIT):
+            refs = [formula["source"]]
+            for path in formula["paths"]:
+                for edge in path["edges"]:
+                    refs.extend(edge["sources"])
+            if any(ref["chunk_id"] not in documents for ref in refs):
+                continue
+            name = formula["name"]
+            paths = dict.fromkeys(" → ".join(node["label"] for node in path["nodes"]) for path in formula["paths"])
+            add_claim(claims, f"《{name}》：{formula['reason']}（{'；'.join(paths)}）。", refs)
+            related.append(formula["formula_id"])
+        return claims, related
 
 
 def terms(text: str) -> set[str]:
@@ -116,16 +197,13 @@ def retrieve_evidence(question: str, herb_id: str | None, topic: str | None, ver
         for key, doc in documents.items()
     }
     ranks = {doc["chunk_id"]: rank for rank, doc in enumerate(vector["hits"], 1)}
-    claims, formula_ids = [], []
+    claims = []
     graph = {"nodes": [], "edges": []}
     with read_knowledge() as db:
         if graph_version(db) != version["graph_version"]:
             raise KnowledgeError(503, "KNOWLEDGE_UNAVAILABLE", "知识版本已变化，请重试")
         if herb_id:
             graph = walk_graph(db, herb_id, 1)
-        formulas = db.execute(
-            "SELECT formula_id, name, chunk_id FROM formulas ORDER BY formula_id"
-        ).fetchall()
 
     if card:
         if topic in ("origin", "overview"):
@@ -146,24 +224,6 @@ def retrieve_evidence(question: str, herb_id: str | None, topic: str | None, ver
                 text = value["text"] + (f"（资料范围：{value['scope']}）" if value.get("scope") else "")
                 add_claim(claims, text, fact["sources"])
 
-    graph_formulas = {
-        e["from_id"]: e for e in graph["edges"]
-        if e["type"] == "CONTAINS" and e["to_id"] == herb_id
-    }
-    if topic in ("graph", "classic"):
-        for row in formulas:
-            named = normalize_name(row["name"]).translate(SIMPLIFIED) in normalize_name(question).translate(SIMPLIFIED)
-            related = topic == "graph" and row["formula_id"] in graph_formulas
-            if not (named or related) or row["chunk_id"] not in documents:
-                continue
-            edge = graph_formulas.get(row["formula_id"]) if related else None
-            evidence = edge["sources"] if edge else [documents[row["chunk_id"]]]
-            text = (f"既有方剂《{row['name']}》的原方组成中列有{card['name']}。" if edge
-                    else f"原资料收录了《{row['name']}》的方条。")
-            add_claim(claims, text, evidence)
-            formula_ids.append(row["formula_id"])
-            if len(formula_ids) >= 4:
-                break
     if topic == "classic" and not claims:
         for key in sorted(keyword, key=lambda k: (-keyword[k], ranks.get(k, 99), k)):
             doc = documents[key]
@@ -176,7 +236,7 @@ def retrieve_evidence(question: str, herb_id: str | None, topic: str | None, ver
         -max(keyword[key] for key in claim["chunk_ids"]),
         min(ranks.get(key, 99) for key in claim["chunk_ids"]),
     ))
-    return claims[:8], formula_ids, {"keyword_hits": sum(score > 0 for score in keyword.values()),
+    return claims[:8], [], {"keyword_hits": sum(score > 0 for score in keyword.values()),
                                      "vector_hits": len(ranks), "graph_edges": len(graph["edges"])}
 
 

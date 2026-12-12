@@ -1,15 +1,39 @@
 <script setup>
-import { onBeforeUnmount, ref } from 'vue'
+import { computed, onBeforeUnmount, ref } from 'vue'
 
 const props = defineProps({
   source: { type: Object, required: true },
 })
+const anchor = computed(() => {
+  try {
+    const url = new URL(props.source.locator.anchor)
+    return ['http:', 'https:'].includes(url.protocol) ? url : null
+  } catch { return null }
+})
+const pdf = computed(() => anchor.value && (
+  /\.pdf$/i.test(anchor.value.pathname) ||
+  (anchor.value.hostname === 'www.mohw.gov.tw' && /^\/dl-/.test(anchor.value.pathname))
+))
 const message = ref('')
 const excerpt = ref(null)
+const withdrawn = ref(false)
+const unavailable = ref(false)
 let pending
 
 async function load(event) {
-  if (!event.currentTarget.open || pending || excerpt.value) return
+  if (event.currentTarget.open) {
+    loadExcerpt()
+  } else {
+    pending?.abort()
+    pending = null
+    excerpt.value = null
+    unavailable.value = false
+  }
+}
+
+async function loadExcerpt() {
+  if (pending || withdrawn.value) return
+  unavailable.value = false
   const { source_id, chunk_id } = props.source
   const controller = new AbortController()
   pending = controller
@@ -18,22 +42,27 @@ async function load(event) {
     const sourceId = encodeURIComponent(source_id)
     const chunkId = encodeURIComponent(chunk_id)
     const response = await fetch('/api/v1/sources/' + sourceId + '/chunks/' + chunkId, {
-      signal: controller.signal,
+      signal: controller.signal, cache: 'no-store',
     })
     if (controller.signal.aborted) return
     if (response.status === 410) {
+      withdrawn.value = true
       message.value = '该资料片段已撤回。'
       return
     }
     if (!response.ok) throw new Error('Source lookup failed')
     const { data } = await response.json()
     if (controller.signal.aborted) return
+    if (data.license_status !== 'verified_for_display' || !data.excerpt) throw new Error('Source unavailable')
     excerpt.value = data.excerpt
     message.value = ''
   } catch {
-    if (!controller.signal.aborted) message.value = '暂时无法读取片段。'
+    if (!controller.signal.aborted) {
+      message.value = '暂时无法读取片段。'
+      unavailable.value = true
+    }
   } finally {
-    pending = null
+    if (pending === controller) pending = null
   }
 }
 
@@ -42,13 +71,25 @@ onBeforeUnmount(() => pending?.abort())
 
 <template>
   <details @toggle="load">
-    <summary>查看片段</summary>
+    <summary>
+      <span>《{{ source.title }}》{{ source.edition }} · {{ source.locator.label }}</span>
+      <small>{{ source.kind === 'classic_original' ? '古籍原文' : source.kind === 'modern_commentary' ? '现代注解' : '现代资料' }}</small>
+    </summary>
     <p v-if="message" role="status">{{ message }}</p>
+    <button v-if="unavailable" type="button" @click="loadExcerpt">重试读取片段</button>
     <blockquote v-if="excerpt">{{ excerpt }}</blockquote>
+    <a v-if="anchor && excerpt && !withdrawn" :href="anchor.href" target="_blank" rel="noopener noreferrer">
+      {{ pdf ? '打开或下载原文 PDF（整本）' : '在新窗口查看原文' }}
+    </a>
+    <p v-if="pdf && excerpt" class="b-muted pdf-note">外部站点可能下载整本文件，站内片段可直接阅读。</p>
   </details>
 </template>
 
 <style scoped>
-summary { cursor: pointer; }
-blockquote { margin: 0.25rem 0; padding-left: 0.75rem; border-left: 2px solid #a4b9a9; }
+details { padding: .2rem .6rem; border: 1px solid var(--b-line, #d9ccb8); border-radius: .5rem; background: var(--b-surface, #fffcf5); }
+summary { cursor: pointer; padding-block: .5rem; }
+summary small { margin-inline-start: .35rem; }
+.pdf-note { margin: 0 0 .45rem; }
+blockquote { margin: .25rem 0; padding-left: .75rem; border-left: 2px solid var(--b-green, #58684c); }
+a { display: inline-flex; align-items: center; min-height: 44px; }
 </style>

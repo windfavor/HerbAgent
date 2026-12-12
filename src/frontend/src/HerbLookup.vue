@@ -54,21 +54,20 @@ onBeforeUnmount(clear)
     <p v-else-if="state === 'ambiguous'" role="status">这个名称有多个匹配项，请选择一味药材。</p>
     <ul v-if="matches.length">
       <li v-for="item in matches" :key="item.herb_id">
-        <RouterLink :to="{ name: 'herb-card', params: { herbId: item.herb_id } }" @click="clear">
-          {{ item.name }}
-          <small v-if="item.match_type === 'alias'">（匹配 {{ item.matched_name }}）</small>
-        </RouterLink>
+        <slot name="result" :item="item" :clear="clear">
+          <RouterLink :to="{ name: 'herb-card', params: { herbId: item.herb_id } }" @click="clear">
+            {{ item.name }}
+            <small v-if="item.match_type === 'alias'">（匹配 {{ item.matched_name }}）</small>
+          </RouterLink>
+        </slot>
       </li>
     </ul>
   </div>
 </template>
 
 <style scoped>
-.lookup { padding-bottom: 1rem; border-bottom: 1px solid #d6e1d6; }
-label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
-.controls { display: flex; gap: 0.5rem; }
-input, button { font: inherit; padding: 0.5rem 0.65rem; border: 1px solid #a4b9a9; border-radius: 0.4rem; }
-input { min-width: 0; flex: 1; }
-button { color: white; background: #285a43; }
-button:disabled { opacity: 0.65; }
+.lookup { padding-block: .4rem .8rem; }
+label { display: block; font-weight: 600; margin-bottom: .35rem; }
+.controls { display: flex; flex-wrap: wrap; gap: .5rem; }
+input { flex: 1; min-width: 0; }
 </style>
