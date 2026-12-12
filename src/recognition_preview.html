@@ -7,11 +7,21 @@
 </head>
 <body>
   <h1>药材图片预览</h1>
-  <label for="photo">选择同一株植物或同一样本的 1–3 张图片</label>
-  <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" multiple>
-  <p id="message" role="status">支持 JPG、PNG 和 WebP。</p>
-  <ol id="photos"></ol>
-  <button id="upload" type="button">发送到本地 FastAPI</button>
+  <fieldset id="upload-fields">
+    <legend>图片和拍摄部位</legend>
+    <label for="photo">选择同一株植物或同一样本的 1–3 张图片</label>
+    <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+    <p id="message" role="status">支持 JPG、PNG 和 WebP。</p>
+    <ol id="photos"></ol>
+    <p>
+      <label>
+        <input id="cloud-consent" type="checkbox">
+        我同意后续云端复核将所选图片发送给第三方图文模型服务。
+      </label>
+    </p>
+    <p>图片先传给本机服务，由服务净化后保存。云端复核接入后会在发送前再次确认授权。</p>
+  </fieldset>
+  <button id="upload" type="button">提交图片</button>
   <pre id="upload-result" aria-live="polite"></pre>
 
   <template id="photo-card">
@@ -85,34 +95,84 @@
     
     const uploadButton = document.querySelector("#upload");
     const uploadResult = document.querySelector("#upload-result");
+    const uploadFields = document.querySelector("#upload-fields");
+    const cloudConsent = document.querySelector("#cloud-consent");
+    let session = null;
+    let pending = null;
+
+    picker.addEventListener("change", () => {
+      pending = null;
+      uploadResult.textContent = "";
+    });
+
+    cloudConsent.addEventListener("change", () => {
+      pending = null;
+    });
 
     uploadButton.addEventListener("click", async () => {
-        const files = Array.from(picker.files);
-        const partFields = Array.from(photos.querySelectorAll("select"));
+      const files = Array.from(picker.files);
+      const partFields = Array.from(photos.querySelectorAll("select"));
+      if (files.length === 0 || files.length !== partFields.length ||
+          partFields.some(field => field.disabled)) {
+        uploadResult.textContent = "请先选择能正常预览的图片。";
+        return;
+      }
+      if (!cloudConsent.checked) {
+        uploadResult.textContent = "请确认是否同意后续云端复核。";
+        return;
+      }
 
-        if (files.length === 0 || files.length !== partFields.length ||
-        partFields.some(field => field.disabled)) {
-            uploadResult.textContent = "请先选择能正常预览的图片。";
+      const parts = partFields.map(field => field.value);
+      uploadButton.disabled = true;
+      uploadFields.disabled = true;
+      uploadResult.textContent = "正在提交…";
+      try {
+        if (!session || Date.parse(session.expires_at) <= Date.now()) {
+          const opened = await fetch("/api/v1/sessions", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: "{}",
+          });
+          const created = await opened.json();
+          if (!opened.ok) {
+            uploadResult.textContent = created.message || "暂时无法创建会话。";
             return;
+          }
+          session = created.data;
+          pending = null;
         }
 
+        const partSignature = JSON.stringify(parts);
+        if (!pending || pending.partSignature !== partSignature) {
+          pending = {key: crypto.randomUUID(), partSignature};
+        }
         const form = new FormData();
+        form.append("session_id", session.session_id);
+        form.append("consent_cloud", "true");
         for (const [index, file] of files.entries()) {
-        form.append("files", file);
-        form.append("parts", partFields[index].value);
+          form.append("files", file);
+          form.append("parts", parts[index]);
         }
-
-        uploadButton.disabled = true;
-        uploadResult.textContent = "正在发送…";
-        try {
-            const response = await fetch("/demo/uploads", { method: "POST", body: form });
-            const result = await response.json();
-            uploadResult.textContent = JSON.stringify(result, null, 2);
-        } catch {
-            uploadResult.textContent = "发送失败，请检查 FastAPI 是否仍在运行。";
-        } finally {
-            uploadButton.disabled = false;
-        }
+        const response = await fetch("/api/v1/images", {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${session.access_token}`,
+            "Idempotency-Key": pending.key,
+          },
+          body: form,
+        });
+        const result = await response.json();
+        if (result.code !== "REQUEST_IN_PROGRESS") pending = null;
+        if (response.status === 401) session = null;
+        uploadResult.textContent = response.ok
+          ? JSON.stringify(result.data, null, 2)
+          : result.message || "上传失败，请重试。";
+      } catch {
+        uploadResult.textContent = "连接中断。保持当前选图和部位，再点一次即可重试。";
+      } finally {
+        uploadButton.disabled = false;
+        uploadFields.disabled = false;
+      }
     });
 
   </script>
