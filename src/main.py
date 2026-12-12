@@ -5,6 +5,7 @@ from fastapi.concurrency import run_in_threadpool
 
 from .knowledge.chat import router as chat_router
 from .knowledge.chat_store import ChatStore
+from .knowledge.formulas import router as formulas_router
 from .knowledge.herbs import router as herbs_router
 from .recognition_demo import app
 
@@ -24,3 +25,4 @@ async def lifespan(app):
 app.router.lifespan_context = lifespan
 app.include_router(herbs_router)
 app.include_router(chat_router)
+app.include_router(formulas_router)

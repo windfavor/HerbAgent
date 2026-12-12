@@ -170,6 +170,14 @@ onBeforeUnmount(() => searchController?.abort())
         <small v-if="turn.subject">{{ turn.subject }}</small>
         <h2>{{ turn.question }}</h2>
         <p class="answer">{{ turn.result.answer }}</p>
+        <div v-if="turn.result.related_formula_ids?.length">
+          <h3>关联方剂</h3>
+          <ul>
+            <li v-for="id in turn.result.related_formula_ids" :key="id">
+              <RouterLink :to="{ name: 'formula-detail', params: { formulaId: id } }">{{ id }}</RouterLink>
+            </li>
+          </ul>
+        </div>
         <div v-if="turn.result.citations.length">
           <h3>引用</h3>
           <p v-for="citation in turn.result.citations" :key="citation.chunk_id">

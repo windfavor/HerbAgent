@@ -4,12 +4,12 @@ from typing import Any, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
+from .catalog import USAGE_NOTICE
 from .generation import configured_generator
 from .herbs import KnowledgeError
 from .rag_retrieval import MEDICAL, resolve_herb, retrieve_evidence, topic_for, versions
 
 logger = logging.getLogger("uvicorn.error")
-DISCLAIMER = "以上仅供资料学习，不作为个人诊疗、用药或食用安全依据。"
 MESSAGES = {
     "refused": "这里只提供资料和科普，个人诊疗、开方、剂量或食用安全问题请咨询合格的专业人员。",
     "clarify": "请明确要查询的药材，或先在页面选择药材后再提问。",
@@ -120,7 +120,7 @@ async def generate(state: RagState):
         formula_id for formula_id in state["related"]
         if any(formula_id in state["documents"][key]["entity_ids"] for key in keys)
     ]
-    answer = "\n".join([*(claim["text"] for claim in claims), DISCLAIMER])
+    answer = "\n".join([*(claim["text"] for claim in claims), USAGE_NOTICE])
     return {"result": result(state, "answered", answer, claims, citations, related)}
 
 
