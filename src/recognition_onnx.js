@@ -1,14 +1,19 @@
 const status = document.querySelector("#load-status");
 const picker = document.querySelector("#photo");
+const addButton = document.querySelector("#add-photo");
+const photoCount = document.querySelector("#photo-count");
 const button = document.querySelector("#recognize");
 const result = document.querySelector("#result");
 const details = document.querySelector("#details");
 const parts = document.querySelector("#parts");
-const partOptions = document.querySelector("#part-options");
+const photoList = document.querySelector("#photo-list");
+const photoRow = document.querySelector("#photo-row");
 const views = document.querySelector("#views");
+const maxPhotos = 3;
+const selectedPhotos = [];
 
 const manifestUrl = new URL("./models/manifest.json", location.href);
-const cacheName = "herbagent-onnx-pilot-v3";
+const cacheName = "herbagent-onnx-pilot-v4";
 const modelNames = ["encoder.onnx", "head.onnx"];
 const runtimeNames = ["ort.wasm.min.mjs", "ort-wasm-simd-threaded.mjs", "ort-wasm-simd-threaded.wasm"];
 const assetNames = [...modelNames, ...runtimeNames];
@@ -49,7 +54,7 @@ async function verifiedAsset(name, info, base) {
 }
 
 async function cacheOffline(assets, manifestResponse) {
-  const workerUrl = new URL("./worker.js?v=3", location.href);
+  const workerUrl = new URL("./worker.js?v=4", location.href);
   const workers = navigator.serviceWorker;
   const usesThisWorker = () => workers.controller?.scriptURL === workerUrl.href;
   if (!usesThisWorker()) {
@@ -120,7 +125,7 @@ async function loadPilot() {
     status.dataset.state = "ready";
     status.textContent = `模型已就绪。离线缓存未完成：${error.message}`;
   }
-  picker.disabled = false;
+  updatePhotoControls();
 }
 
 function laplacianVariance(pixels) {
@@ -208,31 +213,58 @@ function clearReport() {
   views.hidden = true;
 }
 
+function updatePhotoControls() {
+  const count = selectedPhotos.length;
+  addButton.disabled = count >= maxPhotos;
+  button.disabled = count === 0;
+  parts.hidden = count === 0;
+  photoCount.textContent = `已添加 ${count}/${maxPhotos} 张`;
+}
+
+function appendPhoto(file) {
+  const row = photoRow.content.firstElementChild.cloneNode(true);
+  row.querySelector(".photo-name").textContent = file.name;
+  const part = row.querySelector("select");
+  part.setAttribute("aria-label", `${file.name} 的拍摄部位`);
+  const photo = {file, part};
+  selectedPhotos.push(photo);
+
+  const remove = row.querySelector(".remove-photo");
+  remove.setAttribute("aria-label", `移除照片 ${file.name}`);
+  remove.addEventListener("click", () => {
+    selectedPhotos.splice(selectedPhotos.indexOf(photo), 1);
+    row.remove();
+    clearReport();
+    updatePhotoControls();
+    addButton.focus();
+  });
+  photoList.append(row);
+}
+
+addButton.addEventListener("click", () => picker.click());
+
 picker.addEventListener("change", () => {
-  clearReport();
-  parts.querySelectorAll("label").forEach(label => label.remove());
   const files = Array.from(picker.files);
-  button.disabled = files.length === 0 || files.length > 3;
-  parts.hidden = button.disabled;
-  if (files.length > 3) {
+  picker.value = "";
+  if (files.length === 0) return;
+
+  clearReport();
+  const remaining = maxPhotos - selectedPhotos.length;
+  if (files.length > remaining) {
     result.dataset.state = "error";
-    result.textContent = "最多选择 3 张照片，请重新选择。";
+    result.textContent = `最多添加 ${maxPhotos} 张照片，请选择不超过 ${remaining} 张。`;
     return;
   }
-  files.forEach((file, index) => {
-    const label = document.createElement("label");
-    label.append(`第 ${index + 1} 张 · ${file.name}`, partOptions.content.cloneNode(true));
-    parts.append(label);
-  });
+  files.forEach(appendPhoto);
+  updatePhotoControls();
 });
 
 parts.addEventListener("change", clearReport);
 
 button.addEventListener("click", async () => {
-  const files = Array.from(picker.files);
-  if (!files.length || files.length > 3) return;
-  const labels = Array.from(parts.querySelectorAll("select"), select => select.selectedOptions[0].textContent);
-  picker.disabled = true;
+  if (selectedPhotos.length === 0) return;
+  const photos = selectedPhotos.map(({file, part}) => ({file, label: part.options[part.selectedIndex].textContent}));
+  addButton.disabled = true;
   parts.disabled = true;
   button.disabled = true;
   clearReport();
@@ -242,7 +274,7 @@ button.addEventListener("click", async () => {
 
   try {
     const encodedViews = [];
-    for (const [index, file] of files.entries()) {
+    for (const [index, {file}] of photos.entries()) {
       try {
         const {images, quality} = await preprocess(file);
         const features = (await encoder.run({images})).features.data;
@@ -263,17 +295,17 @@ button.addEventListener("click", async () => {
     const candidate = await predict(normalize(combined, "融合特征无效。"));
 
     for (const [index, view] of encodedViews.entries()) {
-      const single = files.length === 1 ? candidate : await predict(view.features);
+      const single = photos.length === 1 ? candidate : await predict(view.features);
       const item = document.createElement("li");
       item.dataset.weight = weights[index];
       item.dataset.herbId = single.herb_id;
-      item.textContent = `第 ${index + 1} 张（${labels[index]}），权重 ${(weights[index] * 100).toFixed(1)}%，单图首选 ${single.label}`;
+      item.textContent = `第 ${index + 1} 张（${photos[index].label}），权重 ${(weights[index] * 100).toFixed(1)}%，单图首选 ${single.label}`;
       views.append(item);
     }
     views.hidden = false;
     result.dataset.state = "complete";
     result.dataset.herbId = candidate.herb_id;
-    const prefix = files.length === 1 ? "本地候选" : "融合候选";
+    const prefix = photos.length === 1 ? "本地候选" : "融合候选";
     result.textContent = `${prefix}：${candidate.label}（${candidate.herb_id}），模型分数 ${candidate.score.toFixed(3)}`;
     const elapsed = Math.round(performance.now() - start);
     details.textContent = `编码 ${encodedViews.length} 次，模型版本 ${manifest.model_version}，用时 ${elapsed} 毫秒。`;
@@ -282,9 +314,8 @@ button.addEventListener("click", async () => {
     result.dataset.state = "error";
     result.textContent = `无法运行识别：${error.message}`;
   } finally {
-    picker.disabled = false;
     parts.disabled = false;
-    button.disabled = false;
+    updatePhotoControls();
   }
 });
 

@@ -1,9 +1,9 @@
-const cacheName = "herbagent-onnx-pilot-v3";
+const cacheName = "herbagent-onnx-pilot-v4";
 const root = "/demo/onnx/";
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(cacheName)
-    .then(cache => cache.addAll([root, root + "pilot.js"]))
+    .then(cache => cache.addAll([root, root + "pilot.js?v=4"]))
     .then(() => self.skipWaiting()));
 });
 
