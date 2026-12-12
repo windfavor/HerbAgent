@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HerbAgent 手机端 ONNX 小样</title>
+  <title>HerbAgent 药材识别</title>
   <style>
     body { margin: 0; background: #f3f5ef; color: #23322a; font: 16px/1.6 system-ui, sans-serif; }
-    main { max-width: 38rem; margin: auto; padding: 2rem 1rem; }
+    main { max-width: 52rem; margin: auto; padding: 2rem 1rem; }
     section { background: white; border: 1px solid #d5dfd3; border-radius: 12px; padding: 1.2rem; }
     h1 { line-height: 1.2; margin-top: 0; } label, input, button { display: block; margin-top: 0.6rem; }
     [hidden] { display: none; }
@@ -24,18 +24,26 @@
     .remove-photo { color: #23322a; background: #e8eee8; }
     #photo-count { margin: 0.4rem 0 0; }
     a { color: #254735; } #details, #parts { overflow-wrap: anywhere; }
-    #views, #details { color: #44594c; }
+    #views, #details, #cloud-candidates { color: #44594c; }
+    .results { display: grid; gap: 1rem; margin-top: 1rem; }
+    .results section { min-width: 0; overflow-wrap: anywhere; }
+    h2 { margin-top: 0; font-size: 1.25rem; }
+    .cloud-form { padding: 0; border: 0; margin-inline: 0; min-width: 0; }
+    .cloud-form textarea { width: 100%; box-sizing: border-box; font: inherit; }
+    .cloud-form input { display: inline; margin-right: 0.35rem; }
+    #comparison { font-weight: 600; }
+    @media (min-width: 48rem) { .results { grid-template-columns: 1fr 1fr; align-items: start; } }
   </style>
 </head>
 <body>
   <main>
-    <h1>手机端 ONNX 小样</h1>
+    <h1>药材识别</h1>
     <section>
       <p id="photo-help">选择同一株薄荷或金银花的 1–3 张照片。模型在当前浏览器里运行。</p>
-      <p id="load-status" role="status">正在加载模型…</p>
       <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
-      <button id="add-photo" type="button" aria-describedby="photo-help photo-count" disabled>添加照片</button>
+      <button id="add-photo" type="button" aria-describedby="photo-help photo-count">添加照片</button>
       <p id="photo-count" role="status">已添加 0/3 张</p>
+      <p id="photo-error" role="status"></p>
       <fieldset id="parts" hidden>
         <legend>已选照片</legend>
         <ol id="photo-list"></ol>
@@ -65,13 +73,33 @@
           </div>
         </li>
       </template>
-      <button id="recognize" type="button" disabled>运行本地识别</button>
-      <output id="result" aria-live="polite"></output>
-      <p id="details"></p>
-      <ul id="views" hidden></ul>
     </section>
-    <p><a href="/demo/preview">返回云端复核页面</a></p>
+    <div class="results">
+      <section aria-labelledby="local-title">
+        <h2 id="local-title">本地识别</h2>
+        <p id="load-status" role="status">正在加载模型…</p>
+        <button id="recognize" type="button" disabled>运行本地识别</button>
+        <output id="result" aria-live="polite"></output>
+        <p id="details"></p>
+        <ul id="views" hidden></ul>
+      </section>
+      <section aria-labelledby="cloud-title">
+        <h2 id="cloud-title">云端复核</h2>
+        <fieldset id="cloud-form" class="cloud-form">
+          <label for="cloud-notes">补充观察（可选）</label>
+          <textarea id="cloud-notes" maxlength="300" rows="2"></textarea>
+          <label>
+            <input id="cloud-consent" type="checkbox">
+            我同意将本批照片经服务器净化后，与部位、补充观察及可用的本地结果一起发送给第三方图文模型。
+          </label>
+          <button id="cloud-review" type="button" disabled>确认外发并复核</button>
+        </fieldset>
+        <p id="cloud-status" role="status"></p>
+        <p id="comparison" aria-live="polite"></p>
+        <ol id="cloud-candidates" hidden></ol>
+      </section>
+    </div>
   </main>
-  <script type="module" src="./pilot.js?v=6"></script>
+  <script type="module" src="./pilot.js?v=7"></script>
 </body>
 </html>

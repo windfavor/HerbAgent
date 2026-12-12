@@ -2,6 +2,7 @@ const status = document.querySelector("#load-status");
 const picker = document.querySelector("#photo");
 const addButton = document.querySelector("#add-photo");
 const photoCount = document.querySelector("#photo-count");
+const photoError = document.querySelector("#photo-error");
 const button = document.querySelector("#recognize");
 const result = document.querySelector("#result");
 const details = document.querySelector("#details");
@@ -9,11 +10,20 @@ const parts = document.querySelector("#parts");
 const photoList = document.querySelector("#photo-list");
 const photoRow = document.querySelector("#photo-row");
 const views = document.querySelector("#views");
+const cloudForm = document.querySelector("#cloud-form");
+const cloudNotes = document.querySelector("#cloud-notes");
+const consent = document.querySelector("#cloud-consent");
+const cloudButton = document.querySelector("#cloud-review");
+const cloudStatus = document.querySelector("#cloud-status");
+const comparison = document.querySelector("#comparison");
+const cloudCandidates = document.querySelector("#cloud-candidates");
 const maxPhotos = 3;
 const selectedPhotos = [];
+const partNames = Object.fromEntries(Array.from(photoRow.content.querySelectorAll("option"),
+  option => [option.value, option.textContent]));
 
 const manifestUrl = new URL("./models/manifest.json", location.href);
-const cacheName = "herbagent-onnx-pilot-v6";
+const cacheName = "herbagent-onnx-pilot-v7";
 const modelNames = ["encoder.onnx", "head.onnx"];
 const runtimeNames = ["ort.wasm.min.mjs", "ort-wasm-simd-threaded.mjs", "ort-wasm-simd-threaded.wasm"];
 const assetNames = [...modelNames, ...runtimeNames];
@@ -33,6 +43,11 @@ let runtime;
 let manifest;
 let encoder;
 let head;
+let busy = false;
+let localResult;
+let session;
+let upload;
+let review;
 
 async function get(url) {
   const response = await fetch(url, {cache: "no-store"});
@@ -54,7 +69,7 @@ async function verifiedAsset(name, info, base) {
 }
 
 async function cacheOffline(assets, manifestResponse) {
-  const workerUrl = new URL("./worker.js?v=6", location.href);
+  const workerUrl = new URL("./worker.js?v=7", location.href);
   const workers = navigator.serviceWorker;
   const usesThisWorker = () => workers.controller?.scriptURL === workerUrl.href;
   if (!usesThisWorker()) {
@@ -205,6 +220,7 @@ async function predict(features) {
 }
 
 function clearReport() {
+  localResult = null;
   result.textContent = "";
   delete result.dataset.state;
   delete result.dataset.herbId;
@@ -215,8 +231,11 @@ function clearReport() {
 
 function updatePhotoControls() {
   const count = selectedPhotos.length;
-  addButton.disabled = count >= maxPhotos;
-  button.disabled = count === 0;
+  addButton.disabled = busy || count >= maxPhotos;
+  button.disabled = busy || !encoder || count === 0;
+  cloudButton.disabled = busy || !consent.checked || count === 0;
+  parts.disabled = busy;
+  cloudForm.disabled = busy;
   parts.hidden = count === 0;
   photoCount.textContent = `已添加 ${count}/${maxPhotos} 张`;
 }
@@ -243,7 +262,7 @@ function appendPhoto(file) {
     selectedPhotos.splice(selectedPhotos.indexOf(photo), 1);
     URL.revokeObjectURL(previewUrl);
     row.remove();
-    clearReport();
+    resetBatch();
     updatePhotoControls();
     addButton.focus();
   });
@@ -257,26 +276,30 @@ picker.addEventListener("change", () => {
   picker.value = "";
   if (files.length === 0) return;
 
-  clearReport();
   const remaining = maxPhotos - selectedPhotos.length;
   if (files.length > remaining) {
-    result.dataset.state = "error";
-    result.textContent = `最多添加 ${maxPhotos} 张照片，请选择不超过 ${remaining} 张。`;
+    photoError.textContent = `最多添加 ${maxPhotos} 张照片，请选择不超过 ${remaining} 张。`;
     return;
   }
+  resetBatch();
   files.forEach(appendPhoto);
   updatePhotoControls();
 });
 
-parts.addEventListener("change", clearReport);
+parts.addEventListener("change", () => {
+  resetBatch();
+  updatePhotoControls();
+});
+
+consent.addEventListener("change", updatePhotoControls);
 
 button.addEventListener("click", async () => {
-  if (selectedPhotos.length === 0) return;
-  const photos = selectedPhotos.map(({file, part}) => ({file, label: part.options[part.selectedIndex].textContent}));
-  addButton.disabled = true;
-  parts.disabled = true;
-  button.disabled = true;
+  if (button.disabled) return;
+  const photos = selectedPhotos.slice();
+  busy = true;
+  updatePhotoControls();
   clearReport();
+  clearCloudReport();
   result.dataset.state = "running";
   result.textContent = "正在本地推理…";
   const start = performance.now();
@@ -308,8 +331,17 @@ button.addEventListener("click", async () => {
       const item = document.createElement("li");
       item.dataset.weight = weights[index];
       item.dataset.herbId = single.herb_id;
-      item.textContent = `第 ${index + 1} 张（${photos[index].label}），权重 ${(weights[index] * 100).toFixed(1)}%，单图首选 ${single.label}（${single.herb_id}），模型分数 ${single.score.toFixed(3)}`;
+      item.textContent = `第 ${index + 1} 张（${partNames[photos[index].part.value]}），权重 ${(weights[index] * 100).toFixed(1)}%，单图首选 ${single.label}（${single.herb_id}），模型分数 ${single.score.toFixed(3)}`;
       views.append(item);
+    }
+    if (manifest.class_map_version && candidate.class_id) {
+      localResult = {
+        model_version: manifest.model_version,
+        class_map_version: manifest.class_map_version,
+        status: "recognized",
+        candidates: [{class_id: candidate.class_id, herb_id: candidate.herb_id, score: candidate.score}],
+        fusion_weights: weights,
+      };
     }
     views.hidden = false;
     result.dataset.state = "complete";
@@ -323,12 +355,139 @@ button.addEventListener("click", async () => {
     result.dataset.state = "error";
     result.textContent = `无法运行识别：${error.message}`;
   } finally {
-    parts.disabled = false;
+    busy = false;
+    updatePhotoControls();
+  }
+});
+
+function clearCloudReport() {
+  cloudStatus.textContent = "";
+  comparison.textContent = "";
+  delete comparison.dataset.state;
+  cloudCandidates.replaceChildren();
+  cloudCandidates.hidden = true;
+}
+
+function resetBatch() {
+  photoError.textContent = "";
+  upload = null;
+  review = null;
+  consent.checked = false;
+  clearReport();
+  clearCloudReport();
+}
+
+async function postCloud(path, body, key) {
+  let response;
+  try {
+    const headers = {};
+    if (typeof body === "string") headers["Content-Type"] = "application/json";
+    if (key) {
+      headers.Authorization = `Bearer ${session.access_token}`;
+      headers["Idempotency-Key"] = key;
+    }
+    response = await fetch(`/api/v1/${path}`, {method: "POST", headers, body});
+  } catch {
+    throw new Error("连接中断，可以保留当前选图重试。");
+  }
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw Object.assign(new Error(payload.message || "云端复核失败，请重试。"), {
+      status: response.status,
+      code: payload.code,
+    });
+  }
+  return payload.data;
+}
+
+const hasExpired = expiresAt => Date.parse(expiresAt) <= Date.now();
+
+async function uploadPhotos() {
+  if (!session || hasExpired(session.expires_at)) {
+    session = await postCloud("sessions", "{}");
+    upload = null;
+    review = null;
+  }
+  if (upload?.images && upload.images.some(image => hasExpired(image.expires_at))) upload = null;
+  upload ??= {key: crypto.randomUUID()};
+  if (!upload.images) {
+    const form = new FormData();
+    form.append("session_id", session.session_id);
+    form.append("consent_cloud", "true");
+    for (const {file, part} of selectedPhotos) {
+      form.append("files", file);
+      form.append("parts", part.value);
+    }
+    const {images} = await postCloud("images", form, upload.key);
+    upload.images = images;
+  }
+  return upload.images;
+}
+
+function showCloudReport(data, images) {
+  const messages = {
+    recognized: "复核完成。",
+    unknown: "云端暂时无法确认库内候选。",
+    need_more_views: `建议补拍 ${data.missing_views.map(part => partNames[part]).join("、")}，当前候选仅供参考。`,
+  };
+  cloudStatus.textContent = messages[data.status];
+  const labels = {
+    agreement: "端云首选一致",
+    conflict: "端云首选不同，请核对照片或补拍其他部位",
+    not_comparable: "暂时无法比较端云首选",
+  };
+  comparison.dataset.state = data.comparison;
+  comparison.textContent = labels[data.comparison];
+  if (data.local_input_status === "version_mismatch") {
+    comparison.textContent += "，端侧版本与服务配置未对齐";
+  }
+  for (const candidate of data.candidates) {
+    const item = document.createElement("li");
+    item.textContent = candidate.herb_id ? `${candidate.name}（${candidate.herb_id}）` : candidate.name;
+    for (const evidence of candidate.evidence) {
+      const note = document.createElement("p");
+      const index = images.findIndex(image => image.image_id === evidence.image_id);
+      note.textContent = `第 ${index + 1} 张（${partNames[evidence.part]}）${evidence.observation}`;
+      item.append(note);
+    }
+    cloudCandidates.append(item);
+  }
+  cloudCandidates.hidden = data.candidates.length === 0;
+}
+
+cloudButton.addEventListener("click", async () => {
+  if (cloudButton.disabled || !consent.checked) return;
+  busy = true;
+  updatePhotoControls();
+  clearCloudReport();
+  cloudStatus.textContent = "正在提交照片并复核…";
+  try {
+    const images = await uploadPhotos();
+    const body = JSON.stringify({
+      session_id: session.session_id,
+      image_ids: images.map(image => image.image_id),
+      notes: cloudNotes.value,
+      consent_cloud: true,
+      local_result: localResult ?? null,
+    });
+    if (review?.body !== body) review = {body, key: crypto.randomUUID()};
+    const data = await postCloud("recognitions", body, review.key);
+    review = null;
+    showCloudReport(data, images);
+  } catch (error) {
+    if (error.status && error.code !== "REQUEST_IN_PROGRESS") {
+      if (error.status === 401) session = null;
+      if (error.status === 404 || !upload?.images) upload = null;
+      review = null;
+    }
+    cloudStatus.textContent = error.message;
+  } finally {
+    busy = false;
     updatePhotoControls();
   }
 });
 
 loadPilot().catch(error => {
   status.dataset.state = "error";
-  status.textContent = `模型加载失败：${error.message}。请接通电脑服务并刷新。`;
+  status.textContent = `模型加载失败：${error.message}。可以刷新重试，或使用云端复核。`;
 });

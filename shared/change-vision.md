@@ -31,3 +31,24 @@
 - 本地 FastAPI multipart 上传与复核回归通过。缺令牌、越权图片、未同意外发、图片已过期、重复提交和两类缺配置响应均已覆盖。
 - 用固定图谱和受控模型响应覆盖候选名称及别名映射、范围外候选、unknown、need_more_views、端云冲突、端侧版本不匹配、上游结构错误和超时。另拦截 HTTP 传输，核对图文请求中各图片的 Data URL 和对应部位。
 - 模拟页面事件核对取消外发时不请求、模型没配置时保留上传结果，以及断线后同一请求重试沿用原提交编号。
+
+
+## T06 同页端云复核小样
+
+在 [药材识别页面](http://127.0.0.1:8000/demo/onnx/) 添加同一株照片并标注部位。先运行本地识别，再勾选外发同意并点「确认外发并复核」。本地结果与云端候选保留在同一页，手机依次显示，宽屏并排显示。云端区域提供对照状态、逐图观察依据和补拍提示。若本地模型加载失败，同意外发后仍可单独使用云端复核。
+
+### 配置配套清单
+
+在项目根目录、配置过云端复核的 PowerShell 会话中运行。现有本机小样的图谱快照是 `.herbagent/t04-input/vision-pilot-graph.json`。使用其他快照时，发布参数与 `HERBAGENT_VISION_GRAPH` 指向同一文件。
+
+```powershell
+.\.venv\Scripts\python.exe -m src.recognition_onnx_web --artifacts 'D:\HerbAgent\t04-onnx\artifacts\pilot-01' --graph $env:HERBAGENT_VISION_GRAPH
+$env:HERBAGENT_VISION_MANIFEST = (Resolve-Path '.herbagent/onnx-web/manifest.json').Path
+.\.venv\Scripts\python.exe -m uvicorn src.main:app --host 127.0.0.1 --port 8000
+```
+
+已运行服务时，先在原终端按 Ctrl+C 停止进程，再用同一个终端设置清单路径并重新启动。USB 转发连接时刷新手机页面，更新到 v7 离线缓存。
+
+### 同页验证
+
+电脑 Chrome 手机视口使用薄荷两图执行实际浏览器 ONNX 推理，通过真实 FastAPI 会话、图片上传和 API-03 校验了完整请求。图文适配器返回受控结果，覆盖首选一致、冲突、需补图而无法比较、未授权不发送及超时后重试。重试复用已上传图片，云端失败时本地结果保留。模拟断网刷新后，本地仍能推理。本地模型清单无法加载时，开启授权仍可发起云端复核，返回无法比较。真实第三方模型的同页联测待执行。

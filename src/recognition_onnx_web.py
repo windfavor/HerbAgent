@@ -8,6 +8,8 @@ from tempfile import TemporaryDirectory
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import FileResponse
 
+from .recognition_vision import GraphSnapshot
+
 PROJECT = Path(__file__).resolve().parents[1]
 ASSET_ROOT = PROJECT / ".herbagent" / "onnx-web"
 RUNTIME_VERSION = "1.23.2"
@@ -56,7 +58,7 @@ def onnx_asset(release: str, filename: str):
     return file_response(ASSET_ROOT / release / filename, media_type=mime[Path(filename).suffix], immutable=True)
 
 
-def publish(artifacts, package):
+def publish(artifacts, package, graph_path=None):
     training = json.loads((artifacts / "training-result.json").read_text(encoding="utf-8"))
     package_info = json.loads((package / "package.json").read_text(encoding="utf-8"))
     if package_info["name"] != "onnxruntime-web" or package_info["version"] != RUNTIME_VERSION:
@@ -74,6 +76,11 @@ def publish(artifacts, package):
     content = models | {name: (package / "dist" / name).read_bytes() for name in RUNTIME_FILES}
     hashes = {name: sha256(value).hexdigest() for name, value in content.items()}
     release = sha256(json.dumps([hashes, classes], sort_keys=True).encode()).hexdigest()[:16]
+    classes = [dict(item, class_id=item["herb_id"]) for item in classes]
+    graph = GraphSnapshot.model_validate_json(graph_path.read_bytes()) if graph_path else None
+    if graph is not None and not set(expected_classes).issubset({herb.herb_id for herb in graph.herbs}):
+        raise ValueError("图谱快照需包含薄荷和金银花的小样 ID。")
+
     base = f"{PREFIX}/assets/{release}/"
     manifest = {
         "schema_version": "herbagent-onnx-pilot-v1",
@@ -81,6 +88,7 @@ def publish(artifacts, package):
         "runtime_version": RUNTIME_VERSION,
         "opset": training["model_opset"],
         "classes": classes,
+        "class_map_version": sha256(json.dumps(classes, sort_keys=True).encode()).hexdigest()[:16],
         "fusion": {
             "version": "t05-laplacian-v1",
             "method": "l2_quality_weighted_l2",
@@ -89,6 +97,9 @@ def publish(artifacts, package):
         },
         "assets": {name: {"url": base + name, "sha256": digest} for name, digest in hashes.items()},
     }
+
+    if graph is not None:
+        manifest["graph_version"] = graph.graph_version
 
     ASSET_ROOT.mkdir(parents=True, exist_ok=True)
     target = ASSET_ROOT / release
@@ -116,8 +127,9 @@ def main():
     parser = argparse.ArgumentParser(description="准备 HerbAgent 本机两类 ONNX 网页资源。")
     parser.add_argument("--artifacts", type=Path, required=True)
     parser.add_argument("--runtime", type=Path, default=PROJECT / ".herbagent/onnx-web-deps/node_modules/onnxruntime-web")
+    parser.add_argument("--graph", type=Path, help="当前云端复核使用的药材图谱快照，供端云对照。")
     args = parser.parse_args()
-    publish(args.artifacts, args.runtime)
+    publish(args.artifacts, args.runtime, args.graph)
 
 
 if __name__ == "__main__":
