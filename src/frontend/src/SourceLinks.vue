@@ -1,4 +1,6 @@
 <script setup>
+import SourceExcerpt from './SourceExcerpt.vue'
+
 defineProps({
   sources: { type: Array, required: true },
 })
@@ -10,6 +12,7 @@ defineProps({
       <a :href="source.locator.anchor" target="_blank" rel="noopener noreferrer">
         《{{ source.title }}》{{ source.edition }}，{{ source.locator.label }}
       </a>
+      <SourceExcerpt :source="source" />
     </li>
   </ul>
 </template>
@@ -23,5 +26,6 @@ defineProps({
 
 a {
   color: #285a43;
+  overflow-wrap: anywhere;
 }
 </style>

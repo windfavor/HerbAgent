@@ -52,3 +52,18 @@ Wikisource 固定修订网页在本机直连超时。通过可访问的 GitHub �
 
 - [中文维基文库固定修订](https://zh.wikisource.org/w/index.php?oldid=2607901&title=%E5%82%B7%E5%AF%92%E8%AB%96) · [镜像来源及许可说明](https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/README.md) · [固定原始转录](https://github.com/adichoUNI/classic-reading/blob/b905cffa8d1e42acd14a91678d119f95acd2c0eb/raw/wikisource/shanghan_songben.wiki)
 - [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [BAAI 模型卡](https://huggingface.co/BAAI/bge-small-zh-v1.5) · [ONNX 固定导出](https://huggingface.co/Xenova/bge-small-zh-v1.5/commit/75c43b069aac4d136ba6bc1122f995fedcfd2781)
+
+## T07 来源增补
+
+`graph_t07_v1` 沿用 `tw_thp4_2021` 的发布版本和卫生福利部政府网站资料开放声明。新增 6 个短片段，共 190 个可展示片段。下列页码为纸本印刷页，括号内为 PDF 浏览器页号。公开展示限条目名、短引文和结构化科普字段。
+
+| 增补资料 | 出处 | 导入内容及范围 |
+|---|---|---|
+| 桂枝 | 《臺灣中藥典》第四版，第 241–242 页（PDF 401–402） | 拉丁药材名、肉桂基原、干燥嫩枝、一般性状、性味归经及传统功能。性状仅适用于干燥原药材。 |
+| 薄荷 | 同版第 411–412 页（PDF 571–572） | 拉丁药材名及传统功能，保留已有薄荷基原和适用范围。 |
+| 细辛 | 同版第 304 页（PDF 464） | 单味注意资料，条件为单独使用。该事实只用于单味资料。 |
+
+另外从 T04 已许可的原方组成中显式挑选了有出处的繁体药名和「甘草（炙）」写法作名称匹配。正式识别类别清单和跨线命名未变更。采集季节及组合配伍关系待有适用范围清楚的可引用资料后再入库。
+
+- [官方药典公告及附件](https://dep.mohw.gov.tw/DOCMAP/fp-759-63293-108.html) · [政府网站资料开放声明](https://www.mohw.gov.tw/www/cp-81-155-1.html)
+- [同版镜像·桂枝个论](https://chinese-medicine.com.tw/wp-content/uploads/2022/01/%E8%87%BA%E7%81%A3%E4%B8%AD%E8%97%A5%E5%85%B8%E7%AC%AC%E5%9B%9B%E7%89%88-%E9%9B%BB%E5%AD%90%E6%9B%B80929.pdf#page=401) · [同版镜像·细辛注意事项](https://chinese-medicine.com.tw/wp-content/uploads/2022/01/%E8%87%BA%E7%81%A3%E4%B8%AD%E8%97%A5%E5%85%B8%E7%AC%AC%E5%9B%9B%E7%89%88-%E9%9B%BB%E5%AD%90%E6%9B%B80929.pdf#page=464)

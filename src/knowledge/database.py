@@ -36,22 +36,56 @@ def read_knowledge():
         yield db
 
 
+def graph_version(db) -> str:
+    snapshot = db.execute("SELECT graph_version FROM knowledge_snapshot").fetchone()
+    if snapshot is None:
+        raise sqlite3.DatabaseError("Knowledge snapshot has not been imported")
+    return snapshot["graph_version"]
+
+
+def find_herb(db, herb_id: str):
+    return db.execute(
+        """
+        SELECT herb_id, name FROM herbs
+        WHERE herb_id = COALESCE(
+            (SELECT herb_id FROM herb_route_ids WHERE route_id = ?), ?
+        )
+        """, (herb_id, herb_id),
+    ).fetchone()
+
+
+def fact_records(db, *, herb_id: str | None = None, field: str | None = None):
+    evidence = db.execute(
+        f"""
+        SELECT f.fact_id, f.herb_id, f.field, f.value_json, {SOURCE_COLUMNS}
+        FROM facts AS f
+        JOIN fact_evidence AS e ON e.fact_id = f.fact_id
+        JOIN chunks AS c ON c.chunk_id = e.chunk_id
+        JOIN sources AS s ON s.source_id = c.source_id
+        WHERE c.license_status = 'verified_for_display'
+          AND (? IS NULL OR f.herb_id = ?) AND (? IS NULL OR f.field = ?)
+        ORDER BY f.fact_id, c.chunk_id
+        """, (herb_id, herb_id, field, field),
+    )
+    facts = {}
+    for row in evidence:
+        fact_id = row["fact_id"]
+        if fact_id not in facts:
+            facts[fact_id] = (row["herb_id"], {
+                "fact_id": fact_id, "field": row["field"],
+                "value": json.loads(row["value_json"]), "sources": [],
+            })
+        facts[fact_id][1]["sources"].append(source_ref(row))
+    return facts.values()
+
+
 def load_herb_card(herb_id: str) -> dict | None:
     with read_knowledge() as db:
-        snapshot = db.execute("SELECT graph_version FROM knowledge_snapshot").fetchone()
-        if snapshot is None:
-            raise sqlite3.DatabaseError("Knowledge snapshot has not been imported")
-
-        herb = db.execute(
-            """
-            SELECT herb_id, name FROM herbs
-            WHERE herb_id = COALESCE(
-                (SELECT herb_id FROM herb_route_ids WHERE route_id = ?), ?
-            )
-            """, (herb_id, herb_id),
-        ).fetchone()
+        version = graph_version(db)
+        herb = find_herb(db, herb_id)
         if herb is None:
             return None
+
 
         origins = db.execute(
             f"""
@@ -76,31 +110,17 @@ def load_herb_card(herb_id: str) -> dict | None:
             for row in origins
         ]
 
-        evidence = db.execute(
-            f"""
-            SELECT f.fact_id, f.field, f.value_json, {SOURCE_COLUMNS}
-            FROM facts AS f
-            JOIN fact_evidence AS e ON e.fact_id = f.fact_id
-            JOIN chunks AS c ON c.chunk_id = e.chunk_id
-            JOIN sources AS s ON s.source_id = c.source_id
-            WHERE f.herb_id = ? AND c.license_status = 'verified_for_display'
-            ORDER BY f.fact_id, c.chunk_id
+        aliases = db.execute(
+            """
+            SELECT DISTINCT a.alias FROM herb_aliases a JOIN chunks c USING (chunk_id)
+            WHERE a.herb_id = ? AND c.license_status = 'verified_for_display'
+            ORDER BY a.alias
             """, (herb["herb_id"],),
         )
-        facts = {}
-        for row in evidence:
-            fact_id = row["fact_id"]
-            if fact_id not in facts:
-                facts[fact_id] = {
-                    "fact_id": fact_id, "field": row["field"],
-                    "value": json.loads(row["value_json"]), "sources": [],
-                }
-            facts[fact_id]["sources"].append(source_ref(row))
-
         return {
             **dict(herb),
-            "aliases": [],
+            "aliases": [row["alias"] for row in aliases],
             "origins": origin_cards,
-            "facts": list(facts.values()),
-            "graph_version": snapshot["graph_version"],
+            "facts": [record for _, record in fact_records(db, herb_id=herb["herb_id"])],
+            "graph_version": version,
         }
