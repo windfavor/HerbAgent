@@ -13,7 +13,7 @@ const maxPhotos = 3;
 const selectedPhotos = [];
 
 const manifestUrl = new URL("./models/manifest.json", location.href);
-const cacheName = "herbagent-onnx-pilot-v4";
+const cacheName = "herbagent-onnx-pilot-v5";
 const modelNames = ["encoder.onnx", "head.onnx"];
 const runtimeNames = ["ort.wasm.min.mjs", "ort-wasm-simd-threaded.mjs", "ort-wasm-simd-threaded.wasm"];
 const assetNames = [...modelNames, ...runtimeNames];
@@ -54,7 +54,7 @@ async function verifiedAsset(name, info, base) {
 }
 
 async function cacheOffline(assets, manifestResponse) {
-  const workerUrl = new URL("./worker.js?v=4", location.href);
+  const workerUrl = new URL("./worker.js?v=5", location.href);
   const workers = navigator.serviceWorker;
   const usesThisWorker = () => workers.controller?.scriptURL === workerUrl.href;
   if (!usesThisWorker()) {
@@ -224,6 +224,14 @@ function updatePhotoControls() {
 function appendPhoto(file) {
   const row = photoRow.content.firstElementChild.cloneNode(true);
   row.querySelector(".photo-name").textContent = file.name;
+  const preview = row.querySelector(".photo-preview");
+  const previewUrl = URL.createObjectURL(file);
+  preview.alt = file.name;
+  preview.addEventListener("error", () => {
+    preview.hidden = true;
+    row.querySelector(".preview-error").hidden = false;
+  }, {once: true});
+  preview.src = previewUrl;
   const part = row.querySelector("select");
   part.setAttribute("aria-label", `${file.name} 的拍摄部位`);
   const photo = {file, part};
@@ -233,6 +241,7 @@ function appendPhoto(file) {
   remove.setAttribute("aria-label", `移除照片 ${file.name}`);
   remove.addEventListener("click", () => {
     selectedPhotos.splice(selectedPhotos.indexOf(photo), 1);
+    URL.revokeObjectURL(previewUrl);
     row.remove();
     clearReport();
     updatePhotoControls();
