@@ -120,3 +120,11 @@ Apriori 复算样例为生姜 → 大枣，`N=30, n(X)=14, n(Y)=14, n(X∪Y)=11`
 | 手机 | `need_more_views` | 薄荷（唇形科薄荷属） | 暂定名称未精确匹配，建议补拍花、茎和整株 |
 
 这两次请求验证了电脑和手机通过同一后端进行真实图文复核。本轮未采集请求时延及 Android 机型与浏览器版本。金银花的真实复核、跨线知识卡衔接和端侧 ONNX 推理待实测。
+
+### T04 金银花名称映射复查
+
+电脑端真实复核使用模型 `qwen3.8-flash` 和小样快照 `t04-a-vision-pilot-test-v1`。两张提交图来自不同来源页。本次首选输出「忍冬」，证据分别指向提交时标注为花、叶的两张图；返回 `unknown`、`herb_id: null`、`missing_views: []`。这是小样快照只有「金银花」名称时的映射结果，未返回补拍建议。这一组用来排查名称与 ID 映射。
+
+新版小样快照 `t04-a-vision-pilot-test-v2` 为 `herb_jinyinhua` 增加精确识别映射词「忍冬」「Lonicera japonica」「Lonicera japonica Thunb.」。这里映射植物识别候选到科普条目，保留模型给出的原始候选名称。来源说明忍冬与金银花的植物基原关系。[香港植物标本室](https://herbarium.gov.hk/en/hk-plant-database/plant-detail/index.html?oID=5198&pType=species) · [神农 Alpha 的药材出处](https://shennongalpha.westlake.edu.cn/zh/knowledge/nmm-01ae)
+
+本地根据已记录候选与视图复现模型输出时，「忍冬」可映射到 `herb_jinyinhua`。山银花、忍冬属和忍冬藤不会命中该映射。新版快照的真实复测和 B 线金银花知识卡仍待执行。
