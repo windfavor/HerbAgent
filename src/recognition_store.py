@@ -195,6 +195,20 @@ class UploadStore:
             raise api_error(404, "NOT_FOUND", "图片不可用，请重新选图。")
         return [by_id[image_id] for image_id in image_ids]
 
+    def has_recognized_candidate(self, session_id, recognition_id, herb_id):
+        with self.connect() as db:
+            row = db.execute(
+                "SELECT response_json FROM recognitions "
+                "WHERE session_id = ? AND recognition_id = ? AND expires_at > ?",
+                (session_id, recognition_id, int(time())),
+            ).fetchone()
+        if row is None:
+            return False
+        recognition = json.loads(row["response_json"])
+        return recognition["status"] == "recognized" and any(
+            candidate["herb_id"] == herb_id for candidate in recognition["candidates"]
+        )
+
     def finish_recognition(self, session, key, attempt, status, response, expires_at):
         with self.finish(session, RECOGNITION_ROUTE, key, attempt, status, response) as db:
             if status == 200:

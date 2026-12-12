@@ -1,5 +1,7 @@
 const status = document.querySelector("#load-status");
 const picker = document.querySelector("#photo");
+const camera = document.querySelector("#camera");
+const takePhoto = document.querySelector("#take-photo");
 const addButton = document.querySelector("#add-photo");
 const photoCount = document.querySelector("#photo-count");
 const photoError = document.querySelector("#photo-error");
@@ -17,13 +19,18 @@ const cloudButton = document.querySelector("#cloud-review");
 const cloudStatus = document.querySelector("#cloud-status");
 const comparison = document.querySelector("#comparison");
 const cloudCandidates = document.querySelector("#cloud-candidates");
+const localActions = document.querySelector("#local-actions");
+const knowledgeSelection = document.querySelector("#knowledge-selection");
+const knowledgeLinks = document.querySelector("#knowledge-links");
+const knowledgeFeedback = document.querySelector("#knowledge-feedback");
+const clearKnowledge = document.querySelector("#clear-knowledge");
 const maxPhotos = 3;
 const selectedPhotos = [];
 const partNames = Object.fromEntries(Array.from(photoRow.content.querySelectorAll("option"),
   option => [option.value, option.textContent]));
 
 const manifestUrl = new URL("./models/manifest.json", location.href);
-const cacheName = "herbagent-onnx-pilot-v7";
+const cacheName = "herbagent-onnx-pilot-v8";
 const modelNames = ["encoder.onnx", "head.onnx"];
 const runtimeNames = ["ort.wasm.min.mjs", "ort-wasm-simd-threaded.mjs", "ort-wasm-simd-threaded.wasm"];
 const assetNames = [...modelNames, ...runtimeNames];
@@ -69,7 +76,7 @@ async function verifiedAsset(name, info, base) {
 }
 
 async function cacheOffline(assets, manifestResponse) {
-  const workerUrl = new URL("./worker.js?v=7", location.href);
+  const workerUrl = new URL("./worker.js?v=8", location.href);
   const workers = navigator.serviceWorker;
   const usesThisWorker = () => workers.controller?.scriptURL === workerUrl.href;
   if (!usesThisWorker()) {
@@ -221,6 +228,7 @@ async function predict(features) {
 
 function clearReport() {
   localResult = null;
+  localActions.replaceChildren();
   result.textContent = "";
   delete result.dataset.state;
   delete result.dataset.herbId;
@@ -232,6 +240,7 @@ function clearReport() {
 function updatePhotoControls() {
   const count = selectedPhotos.length;
   addButton.disabled = busy || count >= maxPhotos;
+  takePhoto.disabled = addButton.disabled;
   button.disabled = busy || !encoder || count === 0;
   cloudButton.disabled = busy || !consent.checked || count === 0;
   parts.disabled = busy;
@@ -270,10 +279,12 @@ function appendPhoto(file) {
 }
 
 addButton.addEventListener("click", () => picker.click());
+takePhoto.addEventListener("click", () => camera.click());
 
-picker.addEventListener("change", () => {
-  const files = Array.from(picker.files);
-  picker.value = "";
+function addPickedPhotos(event) {
+  const input = event.currentTarget;
+  const files = Array.from(input.files);
+  input.value = "";
   if (files.length === 0) return;
 
   const remaining = maxPhotos - selectedPhotos.length;
@@ -284,7 +295,9 @@ picker.addEventListener("change", () => {
   resetBatch();
   files.forEach(appendPhoto);
   updatePhotoControls();
-});
+}
+picker.addEventListener("change", addPickedPhotos);
+camera.addEventListener("change", addPickedPhotos);
 
 parts.addEventListener("change", () => {
   resetBatch();
@@ -348,6 +361,7 @@ button.addEventListener("click", async () => {
     result.dataset.herbId = candidate.herb_id;
     const prefix = photos.length === 1 ? "本地候选" : "融合候选";
     result.textContent = `${prefix}：${candidate.label}（${candidate.herb_id}），模型分数 ${candidate.score.toFixed(3)}`;
+    offerKnowledge(localActions, candidate.herb_id, "local_candidate");
     const elapsed = Math.round(performance.now() - start);
     details.textContent = `编码 ${encodedViews.length} 次，模型版本 ${manifest.model_version}，用时 ${elapsed} 毫秒。`;
   } catch (error) {
@@ -377,16 +391,14 @@ function resetBatch() {
   clearCloudReport();
 }
 
-async function postCloud(path, body, key) {
+async function sendApi(path, body, {method = "POST", key, auth = Boolean(key)} = {}) {
   let response;
   try {
     const headers = {};
     if (typeof body === "string") headers["Content-Type"] = "application/json";
-    if (key) {
-      headers.Authorization = `Bearer ${session.access_token}`;
-      headers["Idempotency-Key"] = key;
-    }
-    response = await fetch(`/api/v1/${path}`, {method: "POST", headers, body});
+    if (auth) headers.Authorization = `Bearer ${session.access_token}`;
+    if (key) headers["Idempotency-Key"] = key;
+    response = await fetch(`/api/v1/${path}`, {method, headers, body});
   } catch {
     throw new Error("连接中断，可以保留当前选图重试。");
   }
@@ -402,12 +414,16 @@ async function postCloud(path, body, key) {
 
 const hasExpired = expiresAt => Date.parse(expiresAt) <= Date.now();
 
+async function ensureSession() {
+  if (session && !hasExpired(session.expires_at)) return;
+  session = await sendApi("sessions", "{}");
+  upload = null;
+  review = null;
+  showKnowledgeSelection(null);
+}
+
 async function uploadPhotos() {
-  if (!session || hasExpired(session.expires_at)) {
-    session = await postCloud("sessions", "{}");
-    upload = null;
-    review = null;
-  }
+  await ensureSession();
   if (upload?.images && upload.images.some(image => hasExpired(image.expires_at))) upload = null;
   upload ??= {key: crypto.randomUUID()};
   if (!upload.images) {
@@ -418,7 +434,7 @@ async function uploadPhotos() {
       form.append("files", file);
       form.append("parts", part.value);
     }
-    const {images} = await postCloud("images", form, upload.key);
+    const {images} = await sendApi("images", form, {key: upload.key});
     upload.images = images;
   }
   return upload.images;
@@ -450,6 +466,9 @@ function showCloudReport(data, images) {
       note.textContent = `第 ${index + 1} 张（${partNames[evidence.part]}）${evidence.observation}`;
       item.append(note);
     }
+    if (data.status === "recognized" && candidate.herb_id) {
+      offerKnowledge(item, candidate.herb_id, "cloud_candidate", data.recognition_id);
+    }
     cloudCandidates.append(item);
   }
   cloudCandidates.hidden = data.candidates.length === 0;
@@ -471,7 +490,7 @@ cloudButton.addEventListener("click", async () => {
       local_result: localResult ?? null,
     });
     if (review?.body !== body) review = {body, key: crypto.randomUUID()};
-    const data = await postCloud("recognitions", body, review.key);
+    const data = await sendApi("recognitions", body, {key: review.key});
     review = null;
     showCloudReport(data, images);
   } catch (error) {
@@ -486,6 +505,84 @@ cloudButton.addEventListener("click", async () => {
     updatePhotoControls();
   }
 });
+
+function showKnowledgeSelection(herb) {
+  knowledgeLinks.replaceChildren();
+  knowledgeLinks.hidden = !herb;
+  clearKnowledge.hidden = !herb;
+  knowledgeSelection.textContent = herb
+    ? `当前查询对象：${herb.name}`
+    : "请从识别候选中选择，或按名称查找。";
+  if (!herb) return;
+
+  const id = encodeURIComponent(herb.herb_id);
+  const card = `/herbs/${id}`;
+  for (const [label, href] of [
+    ["知识卡", card],
+    ["知识图谱", `${card}#knowledge-graph`],
+    ["配伍注意", `${card}#cautions`],
+    ["鉴别资料", `${card}#authenticity_guide`],
+    ["采集季节", `${card}#harvest_season`],
+    ["既有方剂", `/formulas?herb_id=${id}`],
+    ["关联规则", `/association-rules?herb_id=${id}`],
+    ["古籍问答", `/chat?herb=${id}`],
+  ]) {
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.textContent = label;
+    link.href = href;
+    item.append(link);
+    knowledgeLinks.append(item);
+  }
+}
+
+function offerKnowledge(container, herbId, origin, recognitionId) {
+  const slot = document.createElement("div");
+  container.append(slot);
+  void addKnowledgeAction(slot, herbId, origin, recognitionId);
+}
+
+async function addKnowledgeAction(slot, herbId, origin, recognitionId) {
+  try {
+    const response = await fetch(`/api/v1/herbs/${encodeURIComponent(herbId)}`);
+    if (!response.ok || !slot.isConnected) return;
+    const {data: herb} = await response.json();
+    const select = document.createElement("button");
+    select.type = "button";
+    select.textContent = `选择${herb.name}查看知识`;
+    select.addEventListener("click", () => changeKnowledge(herb, origin, recognitionId));
+    slot.append(select);
+  } catch {
+    // Local inference stays usable while the knowledge service is offline.
+  }
+}
+
+async function changeKnowledge(herb, origin, recognitionId) {
+  if (busy) return;
+  busy = true;
+  updatePhotoControls();
+  knowledgeFeedback.textContent = "";
+  try {
+    await ensureSession();
+    const state = await sendApi(`sessions/${encodeURIComponent(session.session_id)}/context`, JSON.stringify({
+      herb_id: herb?.herb_id ?? null,
+      origin,
+      recognition_id: recognitionId,
+      expected_revision: session.context_revision,
+    }), {method: "PATCH", auth: true});
+    session = {...session, ...state};
+    showKnowledgeSelection(herb);
+    document.querySelector("#knowledge").scrollIntoView({block: "nearest"});
+  } catch (error) {
+    if (error.status === 401) session = null;
+    knowledgeFeedback.textContent = error.message;
+  } finally {
+    busy = false;
+    updatePhotoControls();
+  }
+}
+
+clearKnowledge.addEventListener("click", () => changeKnowledge(null, "clear"));
 
 loadPilot().catch(error => {
   status.dataset.state = "error";
