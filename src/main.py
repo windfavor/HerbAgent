@@ -14,7 +14,9 @@ recognition_lifespan = app.router.lifespan_context
 @asynccontextmanager
 async def lifespan(app):
     async with recognition_lifespan(app):
-        app.state.chat_store = await run_in_threadpool(ChatStore, app.state.upload_store)
+        app.state.chat_store = await run_in_threadpool(
+            ChatStore, app.state.upload_store
+        )
         app.state.chat_capacity = asyncio.Semaphore(4)
         yield
 
