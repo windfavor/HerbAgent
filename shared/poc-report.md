@@ -1,4 +1,4 @@
-# T04 B 线和 T07 第一阶段开发自测
+# T04 与 T07 开发自测
 
 执行日期为 2026-12-12。基于 `feat/knowledge-card` 的 `358ecd7` 创建 `feat/knowledge-data`。验证环境为 Windows PowerShell、Python 3.10.11、Node 24.21.0 和本机 Edge。
 
@@ -94,3 +94,18 @@ Apriori 复算样例为生姜 → 大枣，`N=30, n(X)=14, n(Y)=14, n(X∪Y)=11`
 - [扩充方剂事务与 Apriori 结果](../data/graph/t04-apriori-expanded.json)
 - [五组真实向量查询及来源定位](../data/graph/t04-vector-results.json)
 - [来源、固定版次与许可](data-manifest.md)
+
+## T04 A 线双类小样测试准备
+
+使用现有 A/B 合并分支、临时 SQLite 数据库和本机 FastAPI 测试客户端。使用 [A 线样本清单](data-manifest.md#t04-a-线识别小样) 的 6 个本地文件。测试使用受控模型输出。
+
+| 用例 | 实际结果 |
+|---|---|
+| 逐个上传两张薄荷、三张金银花和一张 PNG 流程图 | 6/6 返回 201，图片引用和部位字段可读取 |
+| 云端未配置及在复核时拒绝外发 | 6/6 返回 503 `MODEL_UNAVAILABLE`，6/6 返回 403 `CLOUD_CONSENT_REQUIRED`，后者未进入模型适配器 |
+| 用固定模型输出验证类别和范围外场景 | 5 张植物照片的预定候选映射到 `demo_mint` 或 `herb_jinyinhua`，流程图的预定输出为 `unknown` |
+| 直接查询当前 B 线知识库 | 薄荷返回 200，金银花返回 404 |
+
+真实图文复核可用本机测试快照 `.herbagent/t04-input/vision-pilot-graph.json`，其 `graph_version` 为 `t04-a-vision-pilot-test-v1`。快照仅用于这两个 ID 的测试映射。要复跑，请在启动后端的 PowerShell 会话按 [API-03 配置](change-vision.md#api-03-云端复核接线) 设置服务地址、模型 ID、密钥和快照路径。先用一张来源和外发条件已核对的照片，记录请求追踪号、时延、候选及观察依据。
+
+端侧还需补足可分组的标注素材，安装训练与 ONNX 导出环境，再用 Android Chrome 记录真机推理。这轮结果可用于接口回归，模型识别效果和 Android 推理尚待实际测试。
