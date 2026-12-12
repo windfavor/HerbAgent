@@ -81,6 +81,12 @@ def publish(artifacts, package):
         "runtime_version": RUNTIME_VERSION,
         "opset": training["model_opset"],
         "classes": classes,
+        "fusion": {
+            "version": "t05-laplacian-v1",
+            "method": "l2_quality_weighted_l2",
+            "quality": "laplacian_variance",
+            "quality_cap": 500,
+        },
         "assets": {name: {"url": base + name, "sha256": digest} for name, digest in hashes.items()},
     }
 

@@ -3,14 +3,26 @@ const picker = document.querySelector("#photo");
 const button = document.querySelector("#recognize");
 const result = document.querySelector("#result");
 const details = document.querySelector("#details");
+const parts = document.querySelector("#parts");
+const partOptions = document.querySelector("#part-options");
+const views = document.querySelector("#views");
 
 const manifestUrl = new URL("./models/manifest.json", location.href);
-const cacheName = "herbagent-onnx-pilot-v2";
+const cacheName = "herbagent-onnx-pilot-v3";
 const modelNames = ["encoder.onnx", "head.onnx"];
 const runtimeNames = ["ort.wasm.min.mjs", "ort-wasm-simd-threaded.mjs", "ort-wasm-simd-threaded.wasm"];
 const assetNames = [...modelNames, ...runtimeNames];
 const mean = [0.485, 0.456, 0.406];
 const std = [0.229, 0.224, 0.225];
+const cropSize = 224;
+const pixelCount = cropSize * cropSize;
+const featureSize = 576;
+const defaultFusion = {
+  version: "t05-laplacian-v1",
+  method: "l2_quality_weighted_l2",
+  quality: "laplacian_variance",
+  quality_cap: 500,
+};
 
 let runtime;
 let manifest;
@@ -37,7 +49,7 @@ async function verifiedAsset(name, info, base) {
 }
 
 async function cacheOffline(assets, manifestResponse) {
-  const workerUrl = new URL("./worker.js?v=2", location.href);
+  const workerUrl = new URL("./worker.js?v=3", location.href);
   const workers = navigator.serviceWorker;
   const usesThisWorker = () => workers.controller?.scriptURL === workerUrl.href;
   if (!usesThisWorker()) {
@@ -68,6 +80,12 @@ async function cacheOffline(assets, manifestResponse) {
 async function loadPilot() {
   const response = await get(manifestUrl);
   const config = await response.clone().json();
+  const fusion = config.fusion ?? defaultFusion;
+  if (fusion.version !== defaultFusion.version ||
+      fusion.method !== defaultFusion.method || fusion.quality !== defaultFusion.quality ||
+      !Number.isFinite(fusion.quality_cap) || fusion.quality_cap <= 0) {
+    throw new Error("小样融合配置无效。");
+  }
   if (config.schema_version !== "herbagent-onnx-pilot-v1" ||
       !/^[a-f0-9]{16}$/.test(config.model_version) ||
       config.classes.length !== 2 ||
@@ -90,7 +108,7 @@ async function loadPilot() {
   const imageEncoder = await ort.InferenceSession.create(assets["encoder.onnx"].bytes, options);
   const classifier = await ort.InferenceSession.create(assets["head.onnx"].bytes, options);
   runtime = ort;
-  manifest = config;
+  manifest = {...config, fusion};
   encoder = imageEncoder;
   head = classifier;
 
@@ -105,6 +123,28 @@ async function loadPilot() {
   picker.disabled = false;
 }
 
+function laplacianVariance(pixels) {
+  const gray = new Float32Array(pixelCount);
+  for (let index = 0; index < pixelCount; index += 1) {
+    const offset = index * 4;
+    gray[index] = pixels[offset] * 0.299 + pixels[offset + 1] * 0.587 + pixels[offset + 2] * 0.114;
+  }
+
+  let sum = 0;
+  let sumSquares = 0;
+  for (let row = 1; row < cropSize - 1; row += 1) {
+    for (let column = 1; column < cropSize - 1; column += 1) {
+      const index = row * cropSize + column;
+      const laplacian = gray[index - cropSize] + gray[index + cropSize] +
+        gray[index - 1] + gray[index + 1] - 4 * gray[index];
+      sum += laplacian;
+      sumSquares += laplacian * laplacian;
+    }
+  }
+  const count = (cropSize - 2) ** 2;
+  return Math.max(0, sumSquares / count - (sum / count) ** 2);
+}
+
 async function preprocess(file) {
   // The default applies EXIF orientation even on Chrome versions that reject "from-image".
   const bitmap = await createImageBitmap(file);
@@ -112,65 +152,138 @@ async function preprocess(file) {
     const ratio = 256 / Math.min(bitmap.width, bitmap.height);
     const width = Math.round(bitmap.width * ratio);
     const height = Math.round(bitmap.height * ratio);
-    const left = Math.floor((width - 224) / 2);
-    const top = Math.floor((height - 224) / 2);
+    const left = Math.floor((width - cropSize) / 2);
+    const top = Math.floor((height - cropSize) / 2);
     const canvas = document.createElement("canvas");
-    canvas.width = canvas.height = 224;
+    canvas.width = canvas.height = cropSize;
     const context = canvas.getContext("2d", {willReadFrequently: true});
     context.fillStyle = "#fff";
-    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.fillRect(0, 0, cropSize, cropSize);
     context.imageSmoothingQuality = "low";
     context.drawImage(bitmap, -left, -top, width, height);
-    const pixels = context.getImageData(0, 0, 224, 224).data;
-    const length = 224 * 224;
-    const values = new Float32Array(length * 3);
+    const pixels = context.getImageData(0, 0, cropSize, cropSize).data;
+    const values = new Float32Array(pixelCount * 3);
     for (let channel = 0; channel < 3; channel += 1) {
-      for (let index = 0; index < length; index += 1) {
-        values[channel * length + index] = (pixels[index * 4 + channel] / 255 - mean[channel]) / std[channel];
+      for (let index = 0; index < pixelCount; index += 1) {
+        values[channel * pixelCount + index] = (pixels[index * 4 + channel] / 255 - mean[channel]) / std[channel];
       }
     }
-    return new runtime.Tensor("float32", values, [1, 3, 224, 224]);
+    return {
+      images: new runtime.Tensor("float32", values, [1, 3, cropSize, cropSize]),
+      quality: Math.min(manifest.fusion.quality_cap, laplacianVariance(pixels)),
+    };
   } finally {
     bitmap.close();
   }
 }
 
-picker.addEventListener("change", () => {
-  button.disabled = picker.files.length !== 1;
+function normalize(features, message) {
+  const norm = Math.sqrt(features.reduce((sum, value) => sum + value * value, 0));
+  if (features.length !== featureSize || !Number.isFinite(norm) || norm <= 0) {
+    throw new Error(message);
+  }
+  return Float32Array.from(features, value => value / norm);
+}
+
+async function predict(features) {
+  const embedding = new runtime.Tensor("float32", features, [1, featureSize]);
+  const logits = (await head.run({embedding})).logits.data;
+  if (logits.length !== manifest.classes.length || !logits.every(Number.isFinite)) {
+    throw new Error("模型输出无效。");
+  }
+  let best = 0;
+  for (let index = 1; index < logits.length; index += 1) {
+    if (logits[index] > logits[best]) best = index;
+  }
+  const total = logits.reduce((sum, logit) => sum + Math.exp(logit - logits[best]), 0);
+  return {...manifest.classes[best], score: 1 / total};
+}
+
+function clearReport() {
   result.textContent = "";
+  delete result.dataset.state;
+  delete result.dataset.herbId;
   details.textContent = "";
+  views.replaceChildren();
+  views.hidden = true;
+}
+
+picker.addEventListener("change", () => {
+  clearReport();
+  parts.querySelectorAll("label").forEach(label => label.remove());
+  const files = Array.from(picker.files);
+  button.disabled = files.length === 0 || files.length > 3;
+  parts.hidden = button.disabled;
+  if (files.length > 3) {
+    result.dataset.state = "error";
+    result.textContent = "最多选择 3 张照片，请重新选择。";
+    return;
+  }
+  files.forEach((file, index) => {
+    const label = document.createElement("label");
+    label.append(`第 ${index + 1} 张 · ${file.name}`, partOptions.content.cloneNode(true));
+    parts.append(label);
+  });
 });
 
+parts.addEventListener("change", clearReport);
+
 button.addEventListener("click", async () => {
-  const file = picker.files[0];
-  if (!file) return;
+  const files = Array.from(picker.files);
+  if (!files.length || files.length > 3) return;
+  const labels = Array.from(parts.querySelectorAll("select"), select => select.selectedOptions[0].textContent);
   picker.disabled = true;
+  parts.disabled = true;
   button.disabled = true;
+  clearReport();
   result.dataset.state = "running";
   result.textContent = "正在本地推理…";
   const start = performance.now();
+
   try {
-    const images = await preprocess(file);
-    const encoded = (await encoder.run({images})).features.data;
-    const norm = Math.sqrt(encoded.reduce((sum, value) => sum + value * value, 0));
-    if (encoded.length !== 576 || !Number.isFinite(norm) || norm <= 0) throw new Error("图像特征无效。");
-    const embedding = new runtime.Tensor("float32", Float32Array.from(encoded, value => value / norm), [1, 576]);
-    const scores = (await head.run({embedding})).logits.data;
-    if (scores.length !== manifest.classes.length || !scores.every(Number.isFinite)) {
-      throw new Error("模型输出无效。");
+    const encodedViews = [];
+    for (const [index, file] of files.entries()) {
+      try {
+        const {images, quality} = await preprocess(file);
+        const features = (await encoder.run({images})).features.data;
+        encodedViews.push({features: normalize(features, "图像特征无效。"), quality});
+      } catch (error) {
+        throw new Error(`第 ${index + 1} 张图读取或编码失败：${error.message}`);
+      }
     }
-    const index = scores[1] > scores[0] ? 1 : 0;
-    const candidate = manifest.classes[index];
+
+    const total = encodedViews.reduce((sum, view) => sum + view.quality, 0);
+    const weights = encodedViews.map(view => total > 0 ? view.quality / total : 1 / encodedViews.length);
+    const combined = new Float64Array(featureSize);
+    for (const [viewIndex, view] of encodedViews.entries()) {
+      for (let index = 0; index < combined.length; index += 1) {
+        combined[index] += weights[viewIndex] * view.features[index];
+      }
+    }
+    const candidate = await predict(normalize(combined, "融合特征无效。"));
+
+    for (const [index, view] of encodedViews.entries()) {
+      const single = files.length === 1 ? candidate : await predict(view.features);
+      const item = document.createElement("li");
+      item.dataset.weight = weights[index];
+      item.dataset.herbId = single.herb_id;
+      item.textContent = `第 ${index + 1} 张（${labels[index]}），权重 ${(weights[index] * 100).toFixed(1)}%，单图首选 ${single.label}`;
+      views.append(item);
+    }
+    views.hidden = false;
     result.dataset.state = "complete";
     result.dataset.herbId = candidate.herb_id;
-    result.textContent = `本地候选：${candidate.label}（${candidate.herb_id}）`;
-    details.textContent = `模型版本 ${manifest.model_version}，用时 ${Math.round(performance.now() - start)} 毫秒。`;
+    const prefix = files.length === 1 ? "本地候选" : "融合候选";
+    result.textContent = `${prefix}：${candidate.label}（${candidate.herb_id}），模型分数 ${candidate.score.toFixed(3)}`;
+    const elapsed = Math.round(performance.now() - start);
+    details.textContent = `编码 ${encodedViews.length} 次，模型版本 ${manifest.model_version}，用时 ${elapsed} 毫秒。`;
   } catch (error) {
+    clearReport();
     result.dataset.state = "error";
     result.textContent = `无法运行识别：${error.message}`;
-    details.textContent = "";
   } finally {
     picker.disabled = false;
+    parts.disabled = false;
     button.disabled = false;
   }
 });
