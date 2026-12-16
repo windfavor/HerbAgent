@@ -3,6 +3,7 @@ import json
 import os
 import re
 from hashlib import sha256
+from math import isfinite
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -72,6 +73,19 @@ def onnx_asset(release: str, filename: str):
     return file_response(ASSET_ROOT / release / filename, media_type=mime[Path(filename).suffix], immutable=True)
 
 
+def validate_rejection(rule, class_count):
+    if (
+        rule.get("version") != "softmax-cosine-v1"
+        or not all(0 <= rule[key] <= 1 for key in ("min_score", "min_cosine"))
+        or not rule.get("calibration_data_version")
+        or len(rule["prototypes"]) != class_count
+        or any(not references or any(
+            len(vector) != 576 or not all(isfinite(value) for value in vector) for vector in references
+        ) for references in rule["prototypes"])
+    ):
+        raise ValueError("拒识规则与模型的类别或特征维数不匹配。")
+
+
 def publish(artifacts, package, graph_path=None):
     training = json.loads((artifacts / "training-result.json").read_text(encoding="utf-8"))
     package_info = json.loads((package / "package.json").read_text(encoding="utf-8"))
@@ -91,7 +105,12 @@ def publish(artifacts, package, graph_path=None):
 
     content = models | {name: (package / "dist" / name).read_bytes() for name in RUNTIME_FILES}
     hashes = {name: sha256(value).hexdigest() for name, value in content.items()}
-    release = sha256(json.dumps([hashes, classes], sort_keys=True).encode()).hexdigest()[:16]
+    release_data = [hashes, classes]
+    rejection = training.get("rejection")
+    if rejection is not None:
+        validate_rejection(rejection, len(classes))
+        release_data.append(rejection)
+    release = sha256(json.dumps(release_data, sort_keys=True).encode()).hexdigest()[:16]
     classes = [dict(item, class_id=item["herb_id"]) for item in classes]
     graph = GraphSnapshot.model_validate_json(graph_path.read_bytes()) if graph_path else None
     if graph is not None and not set(herb_ids).issubset({herb.herb_id for herb in graph.herbs}):
@@ -116,6 +135,8 @@ def publish(artifacts, package, graph_path=None):
 
     if graph is not None:
         manifest["graph_version"] = graph.graph_version
+    if rejection is not None:
+        manifest["rejection"] = rejection
 
     ASSET_ROOT.mkdir(parents=True, exist_ok=True)
     target = ASSET_ROOT / release

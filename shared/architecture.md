@@ -25,7 +25,7 @@ V1.1 待两人复核，2026-12-11。本文交付 T03 设计。[任务表](tasks.
 
 预处理顺序为纠正 EXIF 朝向、RGB 转换（透明通道在白底合成）、双线性缩放短边至 256、中心裁剪 224×224、按 RGB 顺序除以 255，再用均值 [0.485,0.456,0.406] 和标准差 [0.229,0.224,0.225] 做通道标准化并转为 NCHW。训练验证、导出对照及浏览器采用同一配置和取整约定（输出长边四舍五入，裁剪起点向下取整）。
 
-逐图校验张量及非零有限特征，计算 fᵢ = L2(featuresᵢ)。在裁剪后、标准化前的 RGB 转灰度图上计算非负拉普拉斯方差并按清单截断为 qᵢ，wᵢ = qᵢ / Σqⱼ，所有 q 为零时等权。以 z = L2(Σwᵢfᵢ) 送入 head；聚合为零向量或出现非有限值时返回端侧计算错误。单图权重为 1。保留逐图编码次数、部位、权重、模型哈希和单图及融合输出作为 T05/T12 证据。分类头 logits 经 softmax 得模型分数；按冻结类别索引映射，使用开发集与独立开发负样本定拒识阈值。拒识显示证据不足，推理失败显示技术故障。分数仅称模型分数。
+逐图校验张量及非零有限特征，计算 fᵢ = L2(featuresᵢ)。在裁剪后、标准化前的 RGB 转灰度图上计算非负拉普拉斯方差并按清单截断为 qᵢ，wᵢ = qᵢ / Σqⱼ，所有 q 为零时等权。以 z = L2(Σwᵢfᵢ) 送入 head；聚合为零向量或出现非有限值时返回端侧计算错误。单图权重为 1。保留逐图编码次数、部位、权重、模型哈希和单图及融合输出作为 T05/T12 证据。分类头 logits 经 softmax 得模型分数；按冻结类别索引映射，使用开发集及开发负样本校准拒识。首选的 softmax 分数和其与该类参考样本的最高特征余弦相似度同时过阈值才给出候选。拒识显示证据不足，候选为空。推理失败显示技术故障。分数仅称模型分数。
 
 **模型清单。** /models/manifest.json 为同源的静态 JSON。下列属性全必填且非空。模型、WASM、工作线程脚本和页面壳按版本缓存。先核验同批资源哈希并完成可运行初始化，再标记资源就绪。切换发布版本时整套切换。已就绪后，在该浏览器存储未被清除的前提下，页面暖启动和选图推理可离线进行，真机记录需说明断网前的资源就绪条件。
 
@@ -37,7 +37,7 @@ V1.1 待两人复核，2026-12-11。本文交付 T03 设计。[任务表](tasks.
 | classes | ClassEntry[]，按 logit 从 0 连续排列，每个类唯一映射至当前图谱规范药材。ClassEntry={index:int,class_id:string,herb_id:string,label:string,supported_views:ViewSupport[]}。ViewSupport={image_part:Part,material_state:MaterialState} |
 | preprocessing | {version:string,orientation:"exif",color:"rgb_white_alpha",interpolation:"bilinear",resize_short:int,crop_size:int,pixel_divisor:number,mean:number[],std:number[],layout:"NCHW"} |
 | fusion | {version:string,method:"l2_quality_weighted_l2",quality:"laplacian_variance",quality_cap:number}。灰度按 RGB 系数 0.299/0.587/0.114，四邻域离散拉普拉斯，方差取内部像素总体方差 |
-| rejection | {metric:"max_softmax",threshold:number,calibration_data_version:string}，分数低于阈值时为 unknown |
+| rejection | {version:"softmax-cosine-v1",min_score:number,min_cosine:number,calibration_data_version:string,prototypes:number[][][]}。原型按类别索引排列，每个向量为 576 维单位特征。任一阈值未达到时返回 unknown |
 
 ## 3. 识别、冲突与查询对象
 

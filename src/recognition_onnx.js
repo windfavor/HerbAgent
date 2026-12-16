@@ -34,7 +34,7 @@ const partNames = Object.fromEntries(Array.from(photoRow.content.querySelectorAl
   option => [option.value, option.textContent]));
 
 const manifestUrl = new URL("./models/manifest.json", location.href);
-const cacheName = "herbagent-onnx-pilot-v9";
+const cacheName = "herbagent-onnx-pilot-v10";
 const modelNames = ["encoder.onnx", "head.onnx"];
 const runtimeNames = ["ort.wasm.min.mjs", "ort-wasm-simd-threaded.mjs", "ort-wasm-simd-threaded.wasm"];
 const assetNames = [...modelNames, ...runtimeNames];
@@ -81,7 +81,7 @@ async function verifiedAsset(name, info, base) {
 }
 
 async function cacheOffline(assets, manifestResponse) {
-  const workerUrl = new URL("./worker.js?v=9", location.href);
+  const workerUrl = new URL("./worker.js?v=10", location.href);
   const workers = navigator.serviceWorker;
   const usesThisWorker = () => workers.controller?.scriptURL === workerUrl.href;
   if (!usesThisWorker()) {
@@ -124,6 +124,17 @@ async function loadPilot() {
       new Set(config.classes.map(entry => entry.herb_id)).size !== config.classes.length ||
       !config.classes.every((entry, index) => entry.index === index && entry.herb_id && entry.label)) {
     throw new Error("小样模型清单格式不匹配。");
+  }
+  const rejection = config.rejection;
+  if (rejection && (
+    rejection.version !== "softmax-cosine-v1" ||
+    ![rejection.min_score, rejection.min_cosine].every(value => Number.isFinite(value) && value >= 0 && value <= 1) ||
+    !Array.isArray(rejection.prototypes) || rejection.prototypes.length !== config.classes.length ||
+    !rejection.prototypes.every(groups => Array.isArray(groups) && groups.length > 0 && groups.every(
+      vector => Array.isArray(vector) && vector.length === featureSize && vector.every(Number.isFinite),
+    ))
+  )) {
+    throw new Error("模型拒识配置无效。");
   }
   const base = new URL(`./assets/${config.model_version}/`, location.href);
   const assets = Object.fromEntries(await Promise.all(
@@ -227,10 +238,18 @@ async function predict(features) {
   const peak = logits.reduce((highest, logit) => Math.max(highest, logit), -Infinity);
   const powers = Array.from(logits, logit => Math.exp(logit - peak));
   const total = powers.reduce((sum, value) => sum + value, 0);
-  return manifest.classes
+  const candidates = manifest.classes
     .map((candidate, index) => ({...candidate, score: powers[index] / total}))
     .sort((a, b) => b.score - a.score)
     .slice(0, 3);
+  const [first] = candidates;
+  const rule = manifest.rejection;
+  if (!rule || first.score < rule.min_score) return [];
+  const hasSupport = rule.prototypes[first.index].some(reference => {
+    const cosine = features.reduce((sum, value, index) => sum + value * reference[index], 0);
+    return cosine >= rule.min_cosine;
+  });
+  return hasSupport ? candidates : [];
 }
 
 function clearReport() {
@@ -414,20 +433,34 @@ button.addEventListener("click", async () => {
       const [single] = photos.length === 1 ? candidates : await predict(view.features);
       const item = document.createElement("li");
       item.dataset.weight = weights[index];
-      item.dataset.herbId = single.herb_id;
-      item.textContent = `第 ${index + 1} 张（${partNames[photos[index].part.value]}），权重 ${(weights[index] * 100).toFixed(1)}%，单图首选 ${single.label}（${single.herb_id}），模型分数 ${single.score.toFixed(3)}`;
+      const viewLabel = `第 ${index + 1} 张（${partNames[photos[index].part.value]}），权重 ${(weights[index] * 100).toFixed(1)}%`;
+      if (single && candidate) {
+        item.dataset.herbId = single.herb_id;
+        item.textContent = `${viewLabel}，单图首选 ${single.label}（${single.herb_id}），模型分数 ${single.score.toFixed(3)}`;
+      } else {
+        item.textContent = `${viewLabel}，单图未确认`;
+      }
       views.append(item);
     }
     if (cloudForm && manifest.graph_version && manifest.class_map_version && candidates.every(item => item.class_id)) {
       localResult = {
         model_version: manifest.model_version,
         class_map_version: manifest.class_map_version,
-        status: "recognized",
+        status: candidate ? "recognized" : "unknown",
         candidates: candidates.map(({class_id, herb_id, score}) => ({class_id, herb_id, score})),
         fusion_weights: weights,
       };
     }
     views.hidden = false;
+    const elapsed = Math.round(performance.now() - start);
+    details.textContent = `编码 ${encodedViews.length} 次，模型版本 ${manifest.model_version}，用时 ${elapsed} 毫秒。`;
+    if (!candidate) {
+      result.dataset.state = "unknown";
+      result.textContent = manifest.rejection
+        ? "无法确认属于当前识别范围。可以补拍同一株的整株、叶或花，或按名称查找。"
+        : "当前模型缺少拒识配置，请切换到已校准的模型版本。";
+      return;
+    }
     result.dataset.state = "complete";
     result.dataset.herbId = candidate.herb_id;
     result.textContent = photos.length === 1 ? "本地识别候选" : "多图融合候选";
@@ -445,8 +478,6 @@ button.addEventListener("click", async () => {
       offerKnowledge(row, item.herb_id, "local_candidate");
     }
     localActions.hidden = false;
-    const elapsed = Math.round(performance.now() - start);
-    details.textContent = `编码 ${encodedViews.length} 次，模型版本 ${manifest.model_version}，用时 ${elapsed} 毫秒。`;
   } catch (error) {
     clearReport();
     result.dataset.state = "error";
