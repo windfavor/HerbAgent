@@ -2,6 +2,10 @@ const status = document.querySelector("#load-status");
 const picker = document.querySelector("#photo");
 const camera = document.querySelector("#camera");
 const takePhoto = document.querySelector("#take-photo");
+const cameraPanel = document.querySelector("#camera-panel");
+const cameraVideo = document.querySelector("#camera-video");
+const cameraCapture = document.querySelector("#camera-capture");
+const cameraClose = document.querySelector("#camera-close");
 const addButton = document.querySelector("#add-photo");
 const photoCount = document.querySelector("#photo-count");
 const photoError = document.querySelector("#photo-error");
@@ -30,7 +34,7 @@ const partNames = Object.fromEntries(Array.from(photoRow.content.querySelectorAl
   option => [option.value, option.textContent]));
 
 const manifestUrl = new URL("./models/manifest.json", location.href);
-const cacheName = "herbagent-onnx-pilot-v8";
+const cacheName = "herbagent-onnx-pilot-v9";
 const modelNames = ["encoder.onnx", "head.onnx"];
 const runtimeNames = ["ort.wasm.min.mjs", "ort-wasm-simd-threaded.mjs", "ort-wasm-simd-threaded.wasm"];
 const assetNames = [...modelNames, ...runtimeNames];
@@ -51,6 +55,7 @@ let manifest;
 let encoder;
 let head;
 let busy = false;
+let cameraRequest = 0;
 let localResult;
 let session;
 let upload;
@@ -76,7 +81,7 @@ async function verifiedAsset(name, info, base) {
 }
 
 async function cacheOffline(assets, manifestResponse) {
-  const workerUrl = new URL("./worker.js?v=8", location.href);
+  const workerUrl = new URL("./worker.js?v=9", location.href);
   const workers = navigator.serviceWorker;
   const usesThisWorker = () => workers.controller?.scriptURL === workerUrl.href;
   if (!usesThisWorker()) {
@@ -115,8 +120,9 @@ async function loadPilot() {
   }
   if (config.schema_version !== "herbagent-onnx-pilot-v1" ||
       !/^[a-f0-9]{16}$/.test(config.model_version) ||
-      config.classes.length !== 2 ||
-      !config.classes.every((entry, index) => entry.index === index)) {
+      !Array.isArray(config.classes) || config.classes.length < 2 ||
+      new Set(config.classes.map(entry => entry.herb_id)).size !== config.classes.length ||
+      !config.classes.every((entry, index) => entry.index === index && entry.herb_id && entry.label)) {
     throw new Error("小样模型清单格式不匹配。");
   }
   const base = new URL(`./assets/${config.model_version}/`, location.href);
@@ -218,17 +224,19 @@ async function predict(features) {
   if (logits.length !== manifest.classes.length || !logits.every(Number.isFinite)) {
     throw new Error("模型输出无效。");
   }
-  let best = 0;
-  for (let index = 1; index < logits.length; index += 1) {
-    if (logits[index] > logits[best]) best = index;
-  }
-  const total = logits.reduce((sum, logit) => sum + Math.exp(logit - logits[best]), 0);
-  return {...manifest.classes[best], score: 1 / total};
+  const peak = logits.reduce((highest, logit) => Math.max(highest, logit), -Infinity);
+  const powers = Array.from(logits, logit => Math.exp(logit - peak));
+  const total = powers.reduce((sum, value) => sum + value, 0);
+  return manifest.classes
+    .map((candidate, index) => ({...candidate, score: powers[index] / total}))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3);
 }
 
 function clearReport() {
   localResult = null;
   localActions.replaceChildren();
+  localActions.hidden = true;
   result.textContent = "";
   delete result.dataset.state;
   delete result.dataset.herbId;
@@ -240,11 +248,11 @@ function clearReport() {
 function updatePhotoControls() {
   const count = selectedPhotos.length;
   addButton.disabled = busy || count >= maxPhotos;
-  takePhoto.disabled = addButton.disabled;
+  takePhoto.disabled = addButton.disabled || !cameraPanel.hidden;
   button.disabled = busy || !encoder || count === 0;
-  cloudButton.disabled = busy || !consent.checked || count === 0;
+  if (cloudButton) cloudButton.disabled = busy || !consent.checked || count === 0;
   parts.disabled = busy;
-  cloudForm.disabled = busy;
+  if (cloudForm) cloudForm.disabled = busy;
   parts.hidden = count === 0;
   photoCount.textContent = `已添加 ${count}/${maxPhotos} 张`;
 }
@@ -278,13 +286,68 @@ function appendPhoto(file) {
   photoList.append(row);
 }
 
-addButton.addEventListener("click", () => picker.click());
-takePhoto.addEventListener("click", () => camera.click());
+function stopCamera() {
+  cameraRequest += 1;
+  const stream = cameraVideo.srcObject;
+  if (stream) stream.getTracks().forEach(track => track.stop());
+  cameraVideo.srcObject = null;
+  cameraCapture.disabled = true;
+  cameraPanel.hidden = true;
+  updatePhotoControls();
+}
 
-function addPickedPhotos(event) {
-  const input = event.currentTarget;
-  const files = Array.from(input.files);
-  input.value = "";
+addButton.addEventListener("click", () => {
+  stopCamera();
+  picker.click();
+});
+
+takePhoto.addEventListener("click", async () => {
+  if (!navigator.mediaDevices?.getUserMedia) {
+    camera.click();
+    return;
+  }
+  photoError.textContent = "";
+  const request = ++cameraRequest;
+  cameraPanel.hidden = false;
+  updatePhotoControls();
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      audio: false, video: {facingMode: {ideal: "environment"}, width: {ideal: 1280}, height: {ideal: 720}},
+    });
+    if (request !== cameraRequest) {
+      stream.getTracks().forEach(track => track.stop());
+      return;
+    }
+    cameraVideo.srcObject = stream;
+    await cameraVideo.play();
+    if (request === cameraRequest) cameraCapture.disabled = false;
+  } catch {
+    if (request !== cameraRequest) return;
+    stopCamera();
+    photoError.textContent = "摄像头暂不可用。请检查浏览器权限，或点「添加照片」选择文件。";
+  }
+});
+
+cameraCapture.addEventListener("click", () => {
+  if (cameraCapture.disabled || !cameraVideo.videoWidth) return;
+  cameraCapture.disabled = true;
+  const request = cameraRequest;
+  const canvas = document.createElement("canvas");
+  canvas.width = cameraVideo.videoWidth;
+  canvas.height = cameraVideo.videoHeight;
+  canvas.getContext("2d").drawImage(cameraVideo, 0, 0);
+  canvas.toBlob(blob => {
+    if (request !== cameraRequest) return;
+    stopCamera();
+    if (blob) addPhotos([new File([blob], `摄像头-${Date.now()}.jpg`, {type: "image/jpeg"})]);
+    else photoError.textContent = "拍摄失败，请重试。";
+  }, "image/jpeg", 0.9);
+});
+
+cameraClose.addEventListener("click", stopCamera);
+window.addEventListener("pagehide", stopCamera);
+
+function addPhotos(files) {
   if (files.length === 0) return;
 
   const remaining = maxPhotos - selectedPhotos.length;
@@ -296,6 +359,12 @@ function addPickedPhotos(event) {
   files.forEach(appendPhoto);
   updatePhotoControls();
 }
+function addPickedPhotos(event) {
+  const input = event.currentTarget;
+  const files = Array.from(input.files);
+  input.value = "";
+  addPhotos(files);
+}
 picker.addEventListener("change", addPickedPhotos);
 camera.addEventListener("change", addPickedPhotos);
 
@@ -304,10 +373,11 @@ parts.addEventListener("change", () => {
   updatePhotoControls();
 });
 
-consent.addEventListener("change", updatePhotoControls);
+consent?.addEventListener("change", updatePhotoControls);
 
 button.addEventListener("click", async () => {
   if (button.disabled) return;
+  stopCamera();
   const photos = selectedPhotos.slice();
   busy = true;
   updatePhotoControls();
@@ -337,31 +407,44 @@ button.addEventListener("click", async () => {
         combined[index] += weights[viewIndex] * view.features[index];
       }
     }
-    const candidate = await predict(normalize(combined, "融合特征无效。"));
+    const candidates = await predict(normalize(combined, "融合特征无效。"));
+    const [candidate] = candidates;
 
     for (const [index, view] of encodedViews.entries()) {
-      const single = photos.length === 1 ? candidate : await predict(view.features);
+      const [single] = photos.length === 1 ? candidates : await predict(view.features);
       const item = document.createElement("li");
       item.dataset.weight = weights[index];
       item.dataset.herbId = single.herb_id;
       item.textContent = `第 ${index + 1} 张（${partNames[photos[index].part.value]}），权重 ${(weights[index] * 100).toFixed(1)}%，单图首选 ${single.label}（${single.herb_id}），模型分数 ${single.score.toFixed(3)}`;
       views.append(item);
     }
-    if (manifest.class_map_version && candidate.class_id) {
+    if (cloudForm && manifest.graph_version && manifest.class_map_version && candidates.every(item => item.class_id)) {
       localResult = {
         model_version: manifest.model_version,
         class_map_version: manifest.class_map_version,
         status: "recognized",
-        candidates: [{class_id: candidate.class_id, herb_id: candidate.herb_id, score: candidate.score}],
+        candidates: candidates.map(({class_id, herb_id, score}) => ({class_id, herb_id, score})),
         fusion_weights: weights,
       };
     }
     views.hidden = false;
     result.dataset.state = "complete";
     result.dataset.herbId = candidate.herb_id;
-    const prefix = photos.length === 1 ? "本地候选" : "融合候选";
-    result.textContent = `${prefix}：${candidate.label}（${candidate.herb_id}），模型分数 ${candidate.score.toFixed(3)}`;
-    offerKnowledge(localActions, candidate.herb_id, "local_candidate");
+    result.textContent = photos.length === 1 ? "本地识别候选" : "多图融合候选";
+    for (const item of candidates) {
+      const row = document.createElement("li");
+      const name = document.createElement("strong");
+      const score = document.createElement("span");
+      name.textContent = item.label;
+      score.className = "candidate-score";
+      score.textContent = `模型分数 ${(item.score * 100).toFixed(1)}%`;
+      row.dataset.herbId = item.herb_id;
+      row.dataset.score = item.score;
+      row.append(name, score);
+      localActions.append(row);
+      offerKnowledge(row, item.herb_id, "local_candidate");
+    }
+    localActions.hidden = false;
     const elapsed = Math.round(performance.now() - start);
     details.textContent = `编码 ${encodedViews.length} 次，模型版本 ${manifest.model_version}，用时 ${elapsed} 毫秒。`;
   } catch (error) {
@@ -375,6 +458,7 @@ button.addEventListener("click", async () => {
 });
 
 function clearCloudReport() {
+  if (!cloudForm) return;
   cloudStatus.textContent = "";
   comparison.textContent = "";
   delete comparison.dataset.state;
@@ -386,7 +470,7 @@ function resetBatch() {
   photoError.textContent = "";
   upload = null;
   review = null;
-  consent.checked = false;
+  if (consent) consent.checked = false;
   clearReport();
   clearCloudReport();
 }
@@ -474,7 +558,7 @@ function showCloudReport(data, images) {
   cloudCandidates.hidden = data.candidates.length === 0;
 }
 
-cloudButton.addEventListener("click", async () => {
+cloudButton?.addEventListener("click", async () => {
   if (cloudButton.disabled || !consent.checked) return;
   busy = true;
   updatePhotoControls();
@@ -586,5 +670,5 @@ clearKnowledge.addEventListener("click", () => changeKnowledge(null, "clear"));
 
 loadPilot().catch(error => {
   status.dataset.state = "error";
-  status.textContent = `模型加载失败：${error.message}。可以刷新重试，或使用云端复核。`;
+  status.textContent = `模型加载失败：${error.message}。请刷新重试。`;
 });

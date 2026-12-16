@@ -87,3 +87,24 @@ v6 页面在融合结果下显示每张照片的单图首选、药材 ID、模�
 4. 拔掉 USB，开启飞行模式并确认 Wi-Fi 关闭。保持同一浏览器和网址，刷新后按原顺序重新选择三张图并标注。对照连接时的 ID、权重及模型版本。
 
 使用同株照片进行三图飞行模式真机复测、同株独立测试组、十类训练及范围外拒识仍待补齐。模型效果和正式验收按 [T05/T12 判据](tasks.md#t05) 执行。
+
+
+## 十类端侧模型与前三候选
+
+根据 2026-12-16 的训练要求，从「测试图片」的 46 张已知类别照片按来源组选取 20 张训练，26 张留作开发验证。训练使用清单中来源明确的 CC0、公有领域及 CC BY 图像并保留署名。炙甘草照片取自原文图 1。原始清单保留原有用途标记。多视图、范围外及甘草对照保持留出。这次参与训练的 20 张图须从后续 T12 独立评测中移除。[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [CC0](https://creativecommons.org/publicdomain/zero/1.0/) · [炙甘草图 1 来源](https://pdf.hanspub.org/PI20190500000_16406053.pdf#page=2)
+
+| 版本 | 类别 | 开发验证 | ONNX 与 PyTorch 最大绝对误差 |
+|---|---:|---|---|
+| `3abf16f18e0d45a8` | 10 | Top-1 10/26，Top-3 21/26 | 编码器 1.8e-5，分类头 1.3e-5 |
+
+炙甘草仅一张，已用于训练，暂无独立验证样本。以上是小样留出结果。浏览器前三候选按十类 softmax 模型分数降序展示。候选选择仍以知识库实际收录为准。
+
+本机模型目录 `.herbagent/onnx-training/ten-class-2026-12-16` 内的 `sample-plan.json` 保存相对路径、类别、训练或验证分区、来源组、文件 SHA-256 和署名。更换样本时，继续按来源分组划分并生成新计划。可用同一命令重新训练和发布。
+
+```powershell
+$env:TORCH_HOME = (Resolve-Path '.herbagent/t04-input/torch').Path
+& 'D:\HerbAgent\.venv-onnx\Scripts\python.exe' -m src.recognition_train --dataset 'D:\HerbAgent\测试图片' --samples-json '.herbagent/onnx-training/ten-class-2026-12-16/sample-plan.json' --output '.herbagent/onnx-training/ten-class-next'
+.\.venv\Scripts\python.exe -m src.recognition_onnx_web --artifacts '.herbagent/onnx-training/ten-class-next'
+```
+
+普通识别入口可用「拍照添加」启动电脑或手机摄像头。点击「拍摄并添加」后，照片进入与文件选图相同的待识别列表。关闭预览或拍完后释放摄像头。模拟摄像头及权限拒绝由浏览器测试覆盖，实物摄像头的画面取决于设备和浏览器权限。[摄像头 API 与权限](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia)
