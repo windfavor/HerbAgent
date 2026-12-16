@@ -93,6 +93,7 @@ watch([status, () => route.hash], async ([cardStatus, hash]) => {
     <template v-if="status === 'ready'">
       <header class="b-heading">
       <h1>{{ herb.name }}</h1>
+      <SourceLinks v-if="herb.name_sources?.length" :sources="herb.name_sources" />
       <div class="b-actions">
       <RouterLink :to="{ name: 'herb-chat', query: { herb: herb.herb_id } }">古籍问答</RouterLink>
       <RouterLink :to="{ name: 'formulas', query: { herb_id: herb.herb_id } }">既有方剂</RouterLink>

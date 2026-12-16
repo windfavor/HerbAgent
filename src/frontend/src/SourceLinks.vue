@@ -1,13 +1,14 @@
 <script setup>
 import SourceExcerpt from './SourceExcerpt.vue'
 
-defineProps({ sources: { type: Array, required: true } })
+defineProps({ sources: { type: Array, required: true }, preview: Boolean })
+const emit = defineEmits(['preview-loaded'])
 </script>
 
 <template>
   <ul v-if="sources.length" class="sources" aria-label="资料出处">
     <li v-for="source in sources" :key="source.chunk_id">
-      <SourceExcerpt :source="source" />
+      <SourceExcerpt :source="source" :preview="preview" @preview-loaded="emit('preview-loaded')" />
     </li>
   </ul>
 </template>

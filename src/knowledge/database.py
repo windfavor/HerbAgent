@@ -110,16 +110,20 @@ def load_herb_card(herb_id: str) -> dict | None:
             for row in origins
         ]
 
-        aliases = db.execute(
-            """
-            SELECT DISTINCT a.alias FROM herb_aliases a JOIN chunks c USING (chunk_id)
+        names = db.execute(
+            f"""
+            SELECT a.alias, {SOURCE_COLUMNS}
+            FROM herb_aliases a
+            JOIN chunks c USING (chunk_id)
+            JOIN sources s USING (source_id)
             WHERE a.herb_id = ? AND c.license_status = 'verified_for_display'
-            ORDER BY a.alias
+            ORDER BY a.alias, c.chunk_id
             """, (herb["herb_id"],),
-        )
+        ).fetchall()
         return {
             **dict(herb),
-            "aliases": [row["alias"] for row in aliases],
+            "aliases": list(dict.fromkeys(row["alias"] for row in names if row["alias"] != herb["name"])),
+            "name_sources": [source_ref(row) for row in names if row["alias"] == herb["name"]],
             "origins": origin_cards,
             "facts": [record for _, record in fact_records(db, herb_id=herb["herb_id"])],
             "graph_version": version,

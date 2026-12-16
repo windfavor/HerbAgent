@@ -1,13 +1,24 @@
 import json
+import logging
 import os
+import re
 from urllib.parse import urlsplit
 
 import httpx
 
 from .herbs import KnowledgeError
 
+logger = logging.getLogger("uvicorn.error")
 CONNECT_SECONDS = 3
 READ_SECONDS = 12
+
+
+def upstream_request_id(response, key):
+    for name in ("x-request-id", "x-dashscope-request-id", "request-id", "x-acs-request-id"):
+        value = response.headers.get(name, "")
+        if re.fullmatch(r"[A-Za-z0-9_-]{1,128}", value) and (not key or key not in value):
+            return value
+    return "-"
 
 
 class LocalGenerator:
@@ -47,12 +58,18 @@ class CompatibleGenerator:
                 )
                 response.raise_for_status()
         except httpx.TimeoutException as error:
+            logger.warning("generation timeout error_type=%s", type(error).__name__)
             raise KnowledgeError(504, "REQUEST_TIMEOUT", "生成服务响应超时，请重试") from error
         except httpx.HTTPStatusError as error:
+            logger.warning(
+                "generation upstream_http_error status=%s request_id=%s",
+                error.response.status_code, upstream_request_id(error.response, self.key),
+            )
             if error.response.status_code == 429:
                 raise KnowledgeError(429, "RATE_LIMITED", "生成服务暂时限流，请稍后重试") from error
             raise KnowledgeError(503, "MODEL_UNAVAILABLE", "生成服务暂不可用") from error
         except httpx.RequestError as error:
+            logger.warning("generation transport_error error_type=%s", type(error).__name__)
             raise KnowledgeError(503, "MODEL_UNAVAILABLE", "无法连接生成服务") from error
 
         try:
@@ -65,6 +82,10 @@ class CompatibleGenerator:
                 raise ValueError("Unknown or duplicate evidence selection")
             return indices
         except (TypeError, ValueError, KeyError, IndexError) as error:
+            logger.warning(
+                "generation invalid_response status=%s request_id=%s error_type=%s",
+                response.status_code, upstream_request_id(response, self.key), type(error).__name__,
+            )
             raise KnowledgeError(502, "UPSTREAM_INVALID_RESPONSE", "生成服务返回了不可用的结果") from error
 
 

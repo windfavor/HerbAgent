@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, onBeforeUnmount, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import SourceLinks from './SourceLinks.vue'
 import KnowledgeLink from './KnowledgeLink.vue'
@@ -20,14 +20,39 @@ const changing = ref(false)
 const transcript = ref(null)
 const submitted = ref('')
 const viewportHeight = ref('')
+const composer = ref(null)
+const menuOpen = ref(false)
+let followLatest = true
 const viewport = window.visualViewport
+
+function rememberScroll() {
+  const el = transcript.value
+  followLatest = el.scrollHeight - el.clientHeight - el.scrollTop <= 40
+}
+
+function scrollToLatest() {
+  if (followLatest && transcript.value) transcript.value.scrollTop = transcript.value.scrollHeight
+}
+
+function resizeComposer() {
+  const el = composer.value
+  if (!el) return
+  el.style.height = 'auto'
+  el.style.height = el.scrollHeight + 2 + 'px'
+}
 function fitKeyboard() {
   viewportHeight.value = viewport && viewport.height < window.innerHeight ? Math.floor(viewport.height) + 'px' : ''
 }
-onMounted(() => viewport?.addEventListener('resize', fitKeyboard))
-watch([() => turns.value.length, submitted, feedback], () => {
-  if (transcript.value) transcript.value.scrollTop = transcript.value.scrollHeight
-}, { flush: 'post' })
+onMounted(() => {
+  viewport?.addEventListener('resize', fitKeyboard)
+  resizeComposer()
+})
+watch([() => turns.value.length, submitted, feedback], scrollToLatest, { flush: 'post' })
+watch(question, async () => {
+  await nextTick()
+  resizeComposer()
+  scrollToLatest()
+})
 let opening
 let searchController
 let pendingTurn
@@ -96,6 +121,7 @@ async function change(item) {
     })
     session.value = { ...current, ...data }
     activeName.value = item?.name ?? ''
+    menuOpen.value = false
     lookupMessage.value = ''
     candidates.value = []
     pendingTurn = undefined
@@ -156,16 +182,19 @@ onBeforeUnmount(() => {
 
 <template>
   <main class="b-page chat" :style="viewportHeight ? { height: viewportHeight } : undefined">
-    <header class="b-heading">
+    <header class="b-heading chat-header">
+      <h1>古籍问答</h1>
+      <button class="menu-toggle" type="button" aria-controls="chat-menu" :aria-expanded="menuOpen" @click="menuOpen = !menuOpen">菜单</button>
+    </header>
+    <aside id="chat-menu" class="chat-sidebar" :class="{ 'menu-open': menuOpen }">
+
       <nav class="b-actions">
       <RouterLink to="/">返回首页</RouterLink>
       <RouterLink :to="{ name: 'herb-directory' }">本草阁</RouterLink>
       <RouterLink :to="{ name: 'herb-card', params: { herbId: session?.active_herb_id || 'demo_mint' } }">药材知识卡</RouterLink>
       </nav>
-      <h1>古籍问答</h1>
-    </header>
-    <details class="b-panel context">
-      <summary>当前药材 · {{ activeName || '未选择' }}</summary>
+    <section class="b-panel context" aria-label="当前药材">
+      <p>当前药材 · {{ activeName || '未选择' }}</p>
       <div class="row">
 
         <button v-if="activeName || turns.length" type="button" :disabled="changing" @click="change(null)">{{ activeName ? '清除药材' : '清除追问上下文' }}</button>
@@ -186,8 +215,9 @@ onBeforeUnmount(() => {
           </button>
         </li>
       </ul>
-    </details>
-    <section ref="transcript" class="turns" aria-label="对话" role="log" tabindex="0">
+    </section>
+    </aside>
+    <section ref="transcript" @scroll.passive="rememberScroll" class="turns" aria-label="对话" role="log" tabindex="0">
       <article v-for="turn in turns" :key="turn.key">
         <p class="question">{{ turn.question }}</p>
         <div class="answer b-panel">
@@ -203,7 +233,7 @@ onBeforeUnmount(() => {
         </div>
         <div v-if="turn.result.citations.length">
           <h3>引用</h3>
-          <SourceLinks :sources="turn.result.citations" />
+          <SourceLinks :sources="turn.result.citations" preview @preview-loaded="scrollToLatest" />
         </div>
         </div>
       </article>
@@ -215,7 +245,7 @@ onBeforeUnmount(() => {
     <form class="compose b-panel" @submit.prevent="ask">
       <p class="b-muted usage">{{ usageNotice }}</p>
       <label for="chat-question">你的问题</label>
-      <textarea id="chat-question" v-model="question" maxlength="1000" rows="2" :disabled="sending" placeholder="例如：桂枝的性味与归经是什么？"></textarea>
+      <textarea id="chat-question" ref="composer" v-model="question" maxlength="1000" rows="1" :disabled="sending" placeholder="例如：桂枝的性味与归经是什么？"></textarea>
       <div class="row">
         <p v-if="feedback" role="alert">{{ feedback }}</p>
         <button type="submit" :disabled="sending || changing || !question.trim()">{{ feedback ? '重试发送' : '发送' }}</button>
@@ -225,25 +255,34 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.chat { max-width: 52rem; height: 100dvh; min-height: 0; display: flex; flex-direction: column; gap: .5rem; padding-bottom: max(.45rem, env(safe-area-inset-bottom)); overflow: hidden; }
-.b-heading { margin: 0; padding-bottom: .25rem; }
-.b-heading h1 { margin: .1rem 0; }
-.b-actions a { min-height: 36px; }
-.context { flex: none; padding-block: .35rem; max-height: 31dvh; overflow: auto; }
-.context summary { cursor: pointer; min-height: 44px; line-height: 44px; }
-.turns { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: .25rem .2rem; scroll-padding-block: 1rem; }
+.chat { position: relative; max-width: 76rem; height: 100dvh; min-height: 0; display: grid; grid-template-columns: minmax(13rem, 17rem) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: .5rem 1rem; padding-bottom: max(.45rem, env(safe-area-inset-bottom)); overflow: hidden; }
+.chat-header { grid-column: 2; margin: 0; padding-bottom: .25rem; display: flex; align-items: center; justify-content: space-between; }
+.chat-header h1 { margin: .1rem 0; }
+.chat-sidebar { grid-column: 1; grid-row: 1 / -1; overflow: auto; padding: .65rem; background: var(--b-tan); border-radius: .65rem; }
+.chat-sidebar nav { display: grid; gap: 0; margin-bottom: .5rem; }
+.context p { margin-block: .25rem .5rem; }
+.context input { width: 100%; }
+.menu-toggle { display: none; }
+.turns { grid-column: 2; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: .25rem .2rem; scroll-padding-block: 1rem; }
 .question, .answer { width: fit-content; max-width: min(94%, 42rem); box-sizing: border-box; margin-block: .35rem .7rem; }
 .question { margin-inline-start: auto; border-radius: .75rem .75rem .15rem .75rem; padding: .6rem .8rem; background: var(--b-green); color: white; white-space: pre-wrap; }
 .answer { border-radius: .75rem .75rem .75rem .15rem; }
 .answer-text { margin: 0; white-space: pre-wrap; }
 .answer h3 { font-size: .9rem; margin-bottom: .25rem; }
-.compose { flex: none; padding: .5rem .75rem; }
+.compose { grid-column: 2; padding: .5rem .75rem; }
 .usage { margin: 0; }
 label { display: block; font-weight: 600; }
 .row { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
 .row input { flex: 1; }
 .compose .row { justify-content: flex-end; }
-.compose textarea { width: 100%; resize: vertical; max-height: 25dvh; }
+.compose textarea { width: 100%; resize: none; max-height: min(22dvh, 9rem); overflow-y: auto; }
+@media (max-width: 680px) {
+  .chat { grid-template-columns: minmax(0, 1fr); padding-top: .5rem; }
+  .chat-header, .turns, .compose { grid-column: 1; }
+  .menu-toggle { display: block; }
+  .chat-sidebar { display: none; position: absolute; inset: 4rem .85rem auto; max-height: calc(100% - 5rem); z-index: 2; box-shadow: 0 4px 16px #654b3640; }
+  .chat-sidebar.menu-open { display: block; }
+}
 .compose [role=alert] { flex: 1; margin: 0; }
 
 </style>
