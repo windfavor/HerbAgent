@@ -1,5 +1,6 @@
 import asyncio
 import logging
+import re
 from typing import Any, TypedDict
 
 from langgraph.graph import END, START, StateGraph
@@ -14,10 +15,17 @@ from .rag_retrieval import (
 )
 
 logger = logging.getLogger("uvicorn.error")
+BRIEF_FOLLOW_UP = re.compile(r"(?:那[么麼]?[，, ]*)?(?:还有呢|還有呢|为什么|為什麼|继续|繼續|它呢|此药呢|此藥呢)[？?]?")
+DOMAIN_TERMS = re.compile(
+    r"中药|中藥|药材|藥材|药用|藥用|本草|方[剂劑]|伤寒论|傷寒論|古籍|"
+    r"基原|植物来源|來源植物|药典|藥典|归经|歸經|性味|配伍|禁忌|"
+    r"药性|藥性|采收|採收|采集季节|採集季節"
+)
 MESSAGES = {
     "refused": "这里只提供资料和科普，个人诊疗、开方、剂量或食用安全问题请咨询合格的专业人员。",
     "clarify": "请明确要查询的药材，或先在页面选择药材后再提问。",
-    "insufficient_evidence": "当前资料不足以回答该问题。",
+    "insufficient_evidence": "目前收录的资料不足以回答这个问题。",
+    "out_of_scope": "这里主要回答中药材、既有方剂和古籍记载。你可以试试问『桂枝汤由哪些药材组成？』",
     "clarify_formula": f"请提供库内方剂的完整名称；比较时可列出 2 至 {FORMULA_LIMIT} 首。",
     "clarify_formula_list": "请提供一味药材的名称，或提供一个库内主题（例如温通经脉）。",
 }
@@ -79,11 +87,26 @@ async def classify(state: RagState):
     refers_back = bool(HERB_REFERENCE.search(question) or SOURCE_REQUEST.fullmatch(question))
     formula_list = bool(FORMULA_LIST.search(question))
     selected = active if not formula_list or not topics or refers_back else None
-    resolution = await asyncio.to_thread(resolve_herb, question, selected)
+    resolution = await asyncio.to_thread(resolve_herb, question, None)
+    explicit_herb = resolution.get("herb_id")
+    if selected and explicit_herb and selected != explicit_herb:
+        resolution["ambiguous"] = True
+    elif not resolution["ambiguous"] and not explicit_herb:
+        resolution["herb_id"] = selected
     if refers_back and history and not resolution.get("herb_id") and not resolution["ambiguous"]:
         resolution["herb_id"] = history[-1]["target_herb_id"]
     use_history = active or (refers_back and resolution.get("herb_id"))
     topic = topic_for(question, history if use_history else [])
+    standalone_topic = topic_for(question, [])
+    follow_up = bool(resolution.get("herb_id") and history) and (
+        SOURCE_REQUEST.fullmatch(question) or BRIEF_FOLLOW_UP.fullmatch(question)
+        or refers_back and standalone_topic in {
+            "origin", "properties", "cautions", "effects", "authenticity_guide", "harvest_season",
+        }
+    )
+    if not (explicit_herb or resolution["ambiguous"] or formula_list or DOMAIN_TERMS.search(question) or follow_up):
+        log_stage(state, "intent", branch="out_of_scope")
+        return {"branch": "out_of_scope"}
     if formula_list or (topic == "graph" and resolution.get("herb_id")):
         if resolution["ambiguous"] or len(topics) > 1 or not (resolution.get("herb_id") or topics):
             return {"branch": "clarify_formula_list"}
@@ -156,7 +179,7 @@ async def limit_answer(state: RagState):
             answer = "当前资料暂无记录。"
         elif state.get("topic") == "formula_list":
             answer = "当前知识库没有找到符合条件且有可展示出处的方剂。"
-    return {"result": result(state, "clarify" if branch.startswith("clarify") else branch, answer)}
+    return {"result": result(state, "clarify" if branch.startswith("clarify") or branch == "out_of_scope" else branch, answer)}
 
 
 async def generate(state: RagState):
@@ -194,7 +217,7 @@ def build_workflow():
     flow.add_edge(START, "intent")
     flow.add_conditional_edges("intent", lambda state: state["branch"], {
         "retrieve": "retrieve", "refused": "limit_answer", "clarify": "limit_answer",
-        "clarify_formula": "limit_answer", "clarify_formula_list": "limit_answer",
+        "clarify_formula": "limit_answer", "clarify_formula_list": "limit_answer", "out_of_scope": "limit_answer",
     })
     flow.add_edge("retrieve", "evidence")
     flow.add_conditional_edges("evidence", lambda state: state["branch"], {

@@ -1,4 +1,4 @@
-# T04 B 线和 T07 第一阶段开发自测
+# T04 与 T07 开发自测
 
 执行日期为 2026-12-12。基于 `feat/knowledge-card` 的 `358ecd7` 创建 `feat/knowledge-data`。验证环境为 Windows PowerShell、Python 3.10.11、Node 24.21.0 和本机 Edge。
 
@@ -94,3 +94,65 @@ Apriori 复算样例为生姜 → 大枣，`N=30, n(X)=14, n(Y)=14, n(X∪Y)=11`
 - [扩充方剂事务与 Apriori 结果](../data/graph/t04-apriori-expanded.json)
 - [五组真实向量查询及来源定位](../data/graph/t04-vector-results.json)
 - [来源、固定版次与许可](data-manifest.md)
+
+## T04 A 线双类小样测试准备
+
+使用现有 A/B 合并分支、临时 SQLite 数据库和本机 FastAPI 测试客户端。使用 [A 线样本清单](data-manifest.md#t04-a-线识别小样) 的 6 个本地文件。测试使用受控模型输出。
+
+| 用例 | 实际结果 |
+|---|---|
+| 逐个上传两张薄荷、三张金银花和一张 PNG 流程图 | 6/6 返回 201，图片引用和部位字段可读取 |
+| 云端未配置及在复核时拒绝外发 | 6/6 返回 503 `MODEL_UNAVAILABLE`，6/6 返回 403 `CLOUD_CONSENT_REQUIRED`，后者未进入模型适配器 |
+| 用固定模型输出验证类别和范围外场景 | 5 张植物照片的预定候选映射到 `demo_mint` 或 `herb_jinyinhua`，流程图的预定输出为 `unknown` |
+| 直接查询当前 B 线知识库 | 薄荷返回 200，金银花返回 404 |
+
+真实图文复核可用本机测试快照 `.herbagent/t04-input/vision-pilot-graph.json`，其 `graph_version` 为 `t04-a-vision-pilot-test-v1`。快照仅用于这两个 ID 的测试映射。要复跑，请在启动后端的 PowerShell 会话按 [API-03 配置](change-vision.md#api-03-云端复核接线) 设置服务地址、模型 ID、密钥和快照路径。先用一张来源和外发条件已核对的照片，记录请求追踪号、时延、候选及观察依据。
+
+端侧还需补足可分组的标注素材，安装训练与 ONNX 导出环境，再用 Android Chrome 记录真机推理。这轮结果可用于接口回归，模型识别效果和 Android 推理尚待实际测试。
+
+### T04 薄荷的真实云端复核
+
+同一张薄荷照片的净化内容一致。两次请求均返回 HTTP 200，模型 ID 为 `qwen3.8-flash`，映射快照为 `t04-a-vision-pilot-test-v1`。设备对应关系来自 A 线成员实测反馈。
+
+| 设备 | 业务状态 | 首选候选 | 结果 |
+|---|---|---|---|
+| 电脑 | `recognized` | 薄荷 | 映射到 `demo_mint`，其他候选为库外名称 |
+| 手机 | `need_more_views` | 薄荷（唇形科薄荷属） | 暂定名称未精确匹配，建议补拍花、茎和整株 |
+
+这两次请求验证了电脑和手机通过同一后端进行真实图文复核。本轮未采集请求时延及 Android 机型与浏览器版本。金银花的真实复核、跨线知识卡衔接和端侧 ONNX 推理待实测。
+
+### T04 金银花名称映射复查
+
+电脑端真实复核使用模型 `qwen3.8-flash` 和小样快照 `t04-a-vision-pilot-test-v1`。两张提交图来自不同来源页。本次首选输出「忍冬」，证据分别指向提交时标注为花、叶的两张图；返回 `unknown`、`herb_id: null`、`missing_views: []`。这是小样快照只有「金银花」名称时的映射结果，未返回补拍建议。这一组用来排查名称与 ID 映射。
+
+新版小样快照 `t04-a-vision-pilot-test-v2` 为 `herb_jinyinhua` 增加精确识别映射词「忍冬」「Lonicera japonica」「Lonicera japonica Thunb.」。这里映射植物识别候选到科普条目，保留模型给出的原始候选名称。来源说明忍冬与金银花的植物基原关系。[香港植物标本室](https://herbarium.gov.hk/en/hk-plant-database/plant-detail/index.html?oID=5198&pType=species) · [神农 Alpha 的药材出处](https://shennongalpha.westlake.edu.cn/zh/knowledge/nmm-01ae)
+
+本地根据已记录候选与视图复现模型输出时，「忍冬」可映射到 `herb_jinyinhua`。山银花、忍冬属和忍冬藤不会命中该映射。B 线金银花知识卡仍待收录。
+
+### T04 金银花双端真实复测
+
+A 线成员确认电脑和手机均完成复测。服务端记录的两次请求均返回 HTTP 200、`recognized`。模型为 `qwen3.8-flash`，映射快照为 `t04-a-vision-pilot-test-v2`。
+
+| 服务端候选名称 | 药材 ID | 状态 |
+|---|---|---|
+| 金银花 | `herb_jinyinhua` | `recognized` |
+| 忍冬 | `herb_jinyinhua` | `recognized` |
+
+两次请求都提交了一张图片，选择的拍摄部位均为 `whole`。当前服务端记录没有区分设备来源，也没有采集请求时延。ADB 核对手机型号为 RMX3800、Android 16，Chrome 安装包版本为 108.0.5359.128，USB 转发端口为 8000。薄荷和金银花已有真实云端复核记录，手机端 ONNX 推理与离线测试待执行。
+
+### T04 两类模型训练和桌面 ONNX 验证
+
+使用 CPU 版 PyTorch 2.11.0 与 torchvision 0.26.0，加载 MobileNetV3-Small 的 ImageNet 初始权重。冻结编码器，使用归一化的 576 维特征训练薄荷、金银花两类的分类头。训练选择两类的 `group_02`（共 3 张），整组留出薄荷 `group_01`、金银花 `group_03`（共 2 张）。训练与测试之间未发现像素级重复文件。
+
+导出固定单图输入的 `encoder.onnx` 和 `head.onnx`，opset 18。在 Windows ONNX Runtime 1.32.0 CPU 上，逐图检查编码特征和分类结果的数值一致性，绝对、相对容差均为 0.0001。两份模型均通过 ONNX 检查，并复核了文件哈希和输入输出形状。
+
+| 留出样本 | 预期 | ONNX 预测 |
+|---|---|---|
+| 薄荷 `group_01/wikimedia_flower.jpg` | 薄荷 | 金银花 |
+| 金银花 `group_03/wikimedia_stem.jpg` | 金银花 | 金银花 |
+
+两张图仅记录逐图预测。Android 浏览器加载、断网推理、同株多视图融合和效果评估仍待执行。模型文件和逐图结果保存在仓库旁的本机小样目录中。
+
+### T04 Android 真机单图离线复测
+
+2026-12-12，A 线成员确认金银花小样在 RMX3800（Android 16，Chrome 108.0.5359.128）上经 USB 连接运行和断开后重新选图运行均成功，ID 为 `herb_jinyinhua`，且两次模型版本一致。本机发布模型为 `4a22631f8b2719b2`。详见 [端侧实测记录](change-mobile.md#当前实测)。

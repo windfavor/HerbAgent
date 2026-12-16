@@ -28,7 +28,7 @@ npm.cmd --prefix src/frontend ci
 npm.cmd --prefix src/frontend run dev
 ```
 
-打开 [薄荷知识卡](http://127.0.0.1:5173/herbs/demo_mint) 或 [多图预览](http://127.0.0.1:5173/demo/preview)。Vite 将 `/api` 和 `/demo` 转发到同一个 FastAPI 后端。多图预览也可以 [直接从后端打开](http://127.0.0.1:8000/demo/preview)。选择 1–3 张测试图片、填写部位并确认授权后，页面创建匿名会话并提交图片。会话令牌只保存在当页内存。
+打开 [薄荷知识卡](http://127.0.0.1:5173/herbs/demo_mint) 或 [多图预览](http://127.0.0.1:5173/demo/preview)。Vite 将 `/api` 和 `/demo` 转发到同一个 FastAPI 后端。多图预览也可以 [直接从后端打开](http://127.0.0.1:8000/demo/preview)。选择 1–3 张测试图片、填写部位并确认授权后，页面创建匿名会话并提交图片。会话令牌只保存在当页内存。 图片上传后可点「确认外发并复核」。模型或药材图谱快照尚未配置时，页面会提示原因并保留上传结果。见 [云端配置说明](shared/change-vision.md#api-03-云端复核接线)。
 
 图片使用 `.herbagent/runtime.sqlite3`，可用 `HERBAGENT_DB_PATH` 指定。知识库使用 `.herbagent/knowledge.sqlite3`，可用 `HERBAGENT_KNOWLEDGE_DB_PATH` 指定。两者分别保存。向量小样还需安装 `src/knowledge/requirements-vector.txt` 并准备固定版本权重，见 [技术小样报告](shared/poc-report.md#t04-扩充快照实测与逐项验收)。
 
@@ -41,26 +41,7 @@ npm.cmd --prefix src/frontend run dev
 
 ## 使用说明
 
-仓库包含立项与规划材料、A 线本地上传原型及 B 线知识卡和 T04 数据小样。当前验收证据见 shared 目录的开发交接记录。
+仓库包含立项与规划材料、A 线上传与云端复核接口，以及 B 线知识卡、知识图谱、问答和数据小样。当前验收证据见 shared 目录的开发交接记录。
 成员A、成员B仅为实名占位，不代表固定前端/后端岗位。两人均实现各自功能所需的页面、接口、数据与自测，并相互验收。
 全部技术点均已安排；若出现数据授权、端侧兼容或效果问题，先记录证据，再由两名成员决定是否调整，更新任务表与计划，不自动删除功能。
 需补充：两位成员姓名/学号、指导教师、最终10类识别清单、数据授权记录、可用模型账号。评审与批准栏保留待签，不预填通过。
-
-## 运行 B 线知识卡
-
-在仓库根目录安装共享的 Python 依赖，再启动同时提供识别和知识卡的后端。
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m uvicorn src.main:app --host 127.0.0.1 --port 8000
-```
-
-再开一个 PowerShell 终端运行知识卡前端。
-
-```powershell
-Set-Location src/frontend
-npm.cmd ci
-npm.cmd run dev
-```
-
-打开 [薄荷联调样例](http://127.0.0.1:5173/herbs/demo-mint)。

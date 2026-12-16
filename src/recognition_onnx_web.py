@@ -1,0 +1,136 @@
+import argparse
+import json
+import re
+from hashlib import sha256
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from fastapi import APIRouter, HTTPException
+from fastapi.responses import FileResponse
+
+from .recognition_vision import GraphSnapshot
+
+PROJECT = Path(__file__).resolve().parents[1]
+ASSET_ROOT = PROJECT / ".herbagent" / "onnx-web"
+RUNTIME_VERSION = "1.23.2"
+RUNTIME_FILES = ("ort.wasm.min.mjs", "ort-wasm-simd-threaded.mjs", "ort-wasm-simd-threaded.wasm")
+MODEL_FILES = ("encoder.onnx", "head.onnx")
+ASSET_FILES = MODEL_FILES + RUNTIME_FILES
+PREFIX = "/demo/onnx"
+PAGE = Path(__file__).with_name("recognition_onnx.html")
+router = APIRouter(prefix=PREFIX)
+
+
+def file_response(path, *, media_type=None, immutable=False):
+    if not path.is_file():
+        raise HTTPException(404, "端侧小样文件未准备好。")
+    headers = {"Cache-Control": "public, max-age=31536000, immutable" if immutable else "no-cache"}
+    return FileResponse(path, media_type=media_type, headers=headers)
+
+
+@router.get("/", include_in_schema=False)
+def onnx_page():
+    return file_response(PAGE, media_type="text/html")
+
+
+@router.get("/pilot.js", include_in_schema=False)
+def onnx_script():
+    return file_response(PAGE.with_suffix(".js"), media_type="text/javascript")
+
+
+@router.get("/worker.js", include_in_schema=False)
+def onnx_worker():
+    return file_response(PAGE.with_name("recognition_onnx_worker.js"), media_type="text/javascript")
+
+
+@router.get("/models/manifest.json", include_in_schema=False)
+def onnx_manifest():
+    return file_response(ASSET_ROOT / "manifest.json", media_type="application/json")
+
+
+@router.get("/assets/{release}/{filename}", include_in_schema=False)
+def onnx_asset(release: str, filename: str):
+    if not re.fullmatch(r"[a-f0-9]{16}", release) or filename not in ASSET_FILES:
+        raise HTTPException(404)
+    mime = {
+        ".mjs": "text/javascript", ".wasm": "application/wasm", ".onnx": "application/octet-stream",
+    }
+    return file_response(ASSET_ROOT / release / filename, media_type=mime[Path(filename).suffix], immutable=True)
+
+
+def publish(artifacts, package, graph_path=None):
+    training = json.loads((artifacts / "training-result.json").read_text(encoding="utf-8"))
+    package_info = json.loads((package / "package.json").read_text(encoding="utf-8"))
+    if package_info["name"] != "onnxruntime-web" or package_info["version"] != RUNTIME_VERSION:
+        raise ValueError(f"需要 onnxruntime-web@{RUNTIME_VERSION}。")
+    models = {name: (artifacts / name).read_bytes() for name in MODEL_FILES}
+    for name, content in models.items():
+        if sha256(content).hexdigest() != training["models"][name]:
+            raise ValueError(f"{name} 与桌面测试记录中的哈希不一致。")
+    classes = training["classes"]
+    expected_classes = ["demo_mint", "herb_jinyinhua"]
+    if ([item["herb_id"] for item in classes] != expected_classes
+            or [item["index"] for item in classes] != list(range(len(expected_classes)))):
+        raise ValueError("测试清单需要薄荷和金银花，且索引必须与分类头一致。")
+
+    content = models | {name: (package / "dist" / name).read_bytes() for name in RUNTIME_FILES}
+    hashes = {name: sha256(value).hexdigest() for name, value in content.items()}
+    release = sha256(json.dumps([hashes, classes], sort_keys=True).encode()).hexdigest()[:16]
+    classes = [dict(item, class_id=item["herb_id"]) for item in classes]
+    graph = GraphSnapshot.model_validate_json(graph_path.read_bytes()) if graph_path else None
+    if graph is not None and not set(expected_classes).issubset({herb.herb_id for herb in graph.herbs}):
+        raise ValueError("图谱快照需包含薄荷和金银花的小样 ID。")
+
+    base = f"{PREFIX}/assets/{release}/"
+    manifest = {
+        "schema_version": "herbagent-onnx-pilot-v1",
+        "model_version": release,
+        "runtime_version": RUNTIME_VERSION,
+        "opset": training["model_opset"],
+        "classes": classes,
+        "class_map_version": sha256(json.dumps(classes, sort_keys=True).encode()).hexdigest()[:16],
+        "fusion": {
+            "version": "t05-laplacian-v1",
+            "method": "l2_quality_weighted_l2",
+            "quality": "laplacian_variance",
+            "quality_cap": 500,
+        },
+        "assets": {name: {"url": base + name, "sha256": digest} for name, digest in hashes.items()},
+    }
+
+    if graph is not None:
+        manifest["graph_version"] = graph.graph_version
+
+    ASSET_ROOT.mkdir(parents=True, exist_ok=True)
+    target = ASSET_ROOT / release
+    with TemporaryDirectory(prefix="publish-", dir=ASSET_ROOT) as staging_path:
+        staging = Path(staging_path).resolve()
+        pending_release = staging / "assets"
+        pending_release.mkdir()
+        for name, value in content.items():
+            (pending_release / name).write_bytes(value)
+        if not target.exists():
+            if not staging.is_relative_to(ASSET_ROOT.resolve()):
+                raise ValueError("临时资源路径超出模型目录。")
+            pending_release.rename(target)
+        else:
+            for name, digest in hashes.items():
+                if sha256((target / name).read_bytes()).hexdigest() != digest:
+                    raise ValueError(f"本机已发布资源不完整: {name}")
+        pending_manifest = staging / "manifest.json"
+        pending_manifest.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        pending_manifest.replace(ASSET_ROOT / "manifest.json")
+    print(f"两类端侧资源已准备，模型版本 {release}。")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="准备 HerbAgent 本机两类 ONNX 网页资源。")
+    parser.add_argument("--artifacts", type=Path, required=True)
+    parser.add_argument("--runtime", type=Path, default=PROJECT / ".herbagent/onnx-web-deps/node_modules/onnxruntime-web")
+    parser.add_argument("--graph", type=Path, help="当前云端复核使用的药材图谱快照，供端云对照。")
+    args = parser.parse_args()
+    publish(args.artifacts, args.runtime, args.graph)
+
+
+if __name__ == "__main__":
+    main()

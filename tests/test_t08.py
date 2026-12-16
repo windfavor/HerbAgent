@@ -187,6 +187,24 @@ class ChatIntegration(unittest.TestCase):
         self.assertIsNone(source["active_herb_id"])
         self.answer(self.ask(account, 0, "性味是什么？"), "clarify")
 
+    def test_domain_gate_and_evidence_gate_preserve_context(self):
+        account = self.session()
+        self.assertIn("Cinnamomum", self.answer(self.ask(account, 0, "桂枝是什么"))["answer"])
+        with patch("src.knowledge.rag_workflow.configured_generator", side_effect=AssertionError("unexpected model call")):
+            with patch("src.knowledge.rag_workflow.retrieve_evidence", side_effect=AssertionError("unexpected retrieval")):
+                response = self.answer(self.ask(account, 0, "今天北京天气怎么样？"), "clarify")
+                self.assertIn("这里主要回答中药材", response["answer"])
+                self.answer(self.ask(account, 0, "我该用桂枝吗？"), "refused")
+            response = self.answer(self.ask(account, 0, "桂枝可以让时间倒流吗？"), "insufficient_evidence")
+            self.assertIn("目前收录的资料不足以回答这个问题", response["answer"])
+        follow = self.answer(self.ask(account, 0, "它的植物基原是什么？"))
+        self.assertIn("Cinnamomum", follow["answer"])
+        self.answer(self.ask(account, 0, "葛根汤和桂枝汤的组成比较"))
+        with patch("src.knowledge.rag_workflow.configured_generator", side_effect=AssertionError("unexpected model call")):
+            self.answer(self.ask(account, 0, "帮我写一段 JavaScript"), "clarify")
+        result = self.answer(self.ask(account, 0, "后者的出处呢？"))
+        self.assertEqual(result["related_formula_ids"], ["formula_guizhi_tang"])
+
     def test_03_safety_and_idempotency(self):
         account = self.session()
         with patch("src.knowledge.rag_workflow.configured_generator", side_effect=AssertionError("unexpected")):
