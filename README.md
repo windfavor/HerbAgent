@@ -28,7 +28,7 @@ npm.cmd --prefix src/frontend ci
 npm.cmd --prefix src/frontend run dev
 ```
 
-打开 [薄荷知识卡](http://127.0.0.1:5173/herbs/demo_mint) 或 [多图预览](http://127.0.0.1:5173/demo/preview)。Vite 将 `/api` 和 `/demo` 转发到同一个 FastAPI 后端。多图预览也可以 [直接从后端打开](http://127.0.0.1:8000/demo/preview)。选择 1–3 张测试图片、填写部位并确认授权后，页面创建匿名会话并提交图片。会话令牌只保存在当页内存。 图片上传后可点「确认外发并复核」。模型或药材图谱快照尚未配置时，页面会提示原因并保留上传结果。见 [云端配置说明](shared/change-vision.md#api-03-云端复核接线)。
+打开 [薄荷知识卡](http://127.0.0.1:5173/herbs/demo_mint) 或 [药材识别](http://127.0.0.1:5173/demo/onnx/)。Vite 将 `/api` 和 `/demo` 转发到 FastAPI。识别页也可以 [从后端打开](http://127.0.0.1:8000/demo/onnx/)。用户可以选图或拍照，模型按分数列出前三候选。模型训练与发布步骤见 [十类端侧模型](shared/change-mobile.md#十类端侧模型与前三候选)。开发者复核入口见 [云端配置说明](shared/change-vision.md#开发者复核入口)。
 
 图片使用 `.herbagent/runtime.sqlite3`，可用 `HERBAGENT_DB_PATH` 指定。知识库使用 `.herbagent/knowledge.sqlite3`，可用 `HERBAGENT_KNOWLEDGE_DB_PATH` 指定。两者分别保存。向量小样还需安装 `src/knowledge/requirements-vector.txt` 并准备固定版本权重，见 [技术小样报告](shared/poc-report.md#t04-扩充快照实测与逐项验收)。
 

@@ -54,3 +54,10 @@ $env:HERBAGENT_VISION_MANIFEST = (Resolve-Path '.herbagent/onnx-web/manifest.jso
 电脑 Chrome 手机视口使用薄荷两图执行实际浏览器 ONNX 推理，通过真实 FastAPI 会话、图片上传和 API-03 校验了完整请求。图文适配器返回受控结果，覆盖首选一致、冲突、需补图而无法比较、未授权不发送及超时后重试。重试复用已上传图片，云端失败时本地结果保留。模拟断网刷新后，本地仍能推理。本地模型清单无法加载时，开启授权仍可发起云端复核，返回无法比较。
 
 2026-12-12，A 线成员确认手机可以在同一页面看到本地和云端结果。此次反馈验证结果展示，候选 ID、端云对照状态与请求记录待后续联调登记。
+
+
+## 开发者复核入口
+
+从配置了图文模型的 PowerShell 启动服务时，显式设置 `$env:HERBAGENT_DEVELOPER_REVIEW = '1'`。开发者在 `/demo/onnx/developer` 看端云对照，也可在 `/demo/preview` 单独验证旧上传流程。两个页面默认关闭。用户入口为 `/demo/onnx/`。使用本机 `.herbagent/Start-HerbAgentCloud.ps1` 启动复核时会启用开发入口。
+
+十类端侧发布尚未绑定覆盖相同 ID 的图谱快照。开发入口可以复核云端结果。需要做十类端云首选对照时，使用覆盖十类的同版本图谱快照重新发布，并设置同一 `HERBAGENT_VISION_GRAPH` 和对应的 `HERBAGENT_VISION_MANIFEST`。

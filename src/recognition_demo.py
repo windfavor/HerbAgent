@@ -6,7 +6,7 @@ from fastapi.responses import FileResponse
 
 from .recognition_api import lifespan, router
 from .recognition_images import read_image_bytes, validate_image
-from .recognition_onnx_web import router as onnx_router
+from .recognition_onnx_web import developer_review_enabled, router as onnx_router
 
 app = FastAPI(lifespan=lifespan)
 app.include_router(router)
@@ -31,6 +31,8 @@ Part = Literal["leaf", "stem", "root", "fruit", "flower", "whole", "unknown"]
 
 @app.get("/demo/preview")
 def preview_page():
+    if not developer_review_enabled():
+        raise HTTPException(404)
     return FileResponse(Path(__file__).with_name("recognition_preview.html"))
 
 

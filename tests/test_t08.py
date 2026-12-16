@@ -278,5 +278,11 @@ class ChatIntegration(unittest.TestCase):
             files={"files": ("t08.png", image.getvalue(), "image/png")},
         )
         self.assertEqual(response.status_code, 201, response.text)
-        self.assertEqual(self.client.get("/demo/preview").status_code, 200)
+        with patch.dict(os.environ, {"HERBAGENT_DEVELOPER_REVIEW": "0"}):
+            self.assertEqual(self.client.get("/demo/preview").status_code, 404)
+            self.assertEqual(self.client.get("/demo/onnx/developer").status_code, 404)
+        with patch.dict(os.environ, {"HERBAGENT_DEVELOPER_REVIEW": "1"}):
+            self.assertEqual(self.client.get("/demo/preview").status_code, 200)
+            self.assertNotIn("确认外发并复核", self.client.get("/demo/onnx/").text)
+            self.assertIn("确认外发并复核", self.client.get("/demo/onnx/developer").text)
         self.assertEqual(self.client.get("/api/v1/herbs/demo-mint").status_code, 200)

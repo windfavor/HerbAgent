@@ -1,0 +1,15 @@
+      <section class="developer-review" aria-labelledby="cloud-title">
+        <h2 id="cloud-title">云端复核</h2>
+        <fieldset id="cloud-form" class="cloud-form">
+          <label for="cloud-notes">补充观察（可选）</label>
+          <textarea id="cloud-notes" maxlength="300" rows="2"></textarea>
+          <label>
+            <input id="cloud-consent" type="checkbox">
+            我同意将本批照片经服务器净化后，与部位、补充观察及可用的本地结果一起发送给第三方图文模型。
+          </label>
+          <button id="cloud-review" type="button" disabled>确认外发并复核</button>
+        </fieldset>
+        <p id="cloud-status" role="status"></p>
+        <p id="comparison" aria-live="polite"></p>
+        <ol id="cloud-candidates" hidden></ol>
+      </section>

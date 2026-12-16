@@ -1,12 +1,14 @@
 import argparse
 import json
+import os
 import re
 from hashlib import sha256
+from math import isfinite
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from fastapi import APIRouter, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, HTMLResponse
 
 from .recognition_vision import GraphSnapshot
 
@@ -31,6 +33,19 @@ def file_response(path, *, media_type=None, immutable=False):
 @router.get("/", include_in_schema=False)
 def onnx_page():
     return file_response(PAGE, media_type="text/html")
+
+
+def developer_review_enabled():
+    return os.environ.get("HERBAGENT_DEVELOPER_REVIEW") == "1"
+
+
+@router.get("/developer", include_in_schema=False)
+def onnx_developer_page():
+    if not developer_review_enabled():
+        raise HTTPException(404)
+    review = PAGE.with_name("recognition_onnx_review.html").read_text(encoding="utf-8")
+    page = PAGE.read_text(encoding="utf-8").replace("<!-- developer-review -->", review)
+    return HTMLResponse(page, headers={"Cache-Control": "no-store"})
 
 
 @router.get("/pilot.js", include_in_schema=False)
@@ -58,6 +73,19 @@ def onnx_asset(release: str, filename: str):
     return file_response(ASSET_ROOT / release / filename, media_type=mime[Path(filename).suffix], immutable=True)
 
 
+def validate_rejection(rule, class_count):
+    if (
+        rule.get("version") != "softmax-cosine-v1"
+        or not all(0 <= rule[key] <= 1 for key in ("min_score", "min_cosine"))
+        or not rule.get("calibration_data_version")
+        or len(rule["prototypes"]) != class_count
+        or any(not references or any(
+            len(vector) != 576 or not all(isfinite(value) for value in vector) for vector in references
+        ) for references in rule["prototypes"])
+    ):
+        raise ValueError("拒识规则与模型的类别或特征维数不匹配。")
+
+
 def publish(artifacts, package, graph_path=None):
     training = json.loads((artifacts / "training-result.json").read_text(encoding="utf-8"))
     package_info = json.loads((package / "package.json").read_text(encoding="utf-8"))
@@ -68,18 +96,25 @@ def publish(artifacts, package, graph_path=None):
         if sha256(content).hexdigest() != training["models"][name]:
             raise ValueError(f"{name} 与桌面测试记录中的哈希不一致。")
     classes = training["classes"]
-    expected_classes = ["demo_mint", "herb_jinyinhua"]
-    if ([item["herb_id"] for item in classes] != expected_classes
-            or [item["index"] for item in classes] != list(range(len(expected_classes)))):
-        raise ValueError("测试清单需要薄荷和金银花，且索引必须与分类头一致。")
+    herb_ids = [item["herb_id"] for item in classes]
+    if (len(herb_ids) < 2 or len(herb_ids) != len(set(herb_ids))
+            or any(not herb_id.strip() for herb_id in herb_ids)
+            or any(not item["label"].strip() for item in classes)
+            or [item["index"] for item in classes] != list(range(len(classes)))):
+        raise ValueError("模型清单需要连续类别索引及唯一的非空药材 ID。")
 
     content = models | {name: (package / "dist" / name).read_bytes() for name in RUNTIME_FILES}
     hashes = {name: sha256(value).hexdigest() for name, value in content.items()}
-    release = sha256(json.dumps([hashes, classes], sort_keys=True).encode()).hexdigest()[:16]
+    release_data = [hashes, classes]
+    rejection = training.get("rejection")
+    if rejection is not None:
+        validate_rejection(rejection, len(classes))
+        release_data.append(rejection)
+    release = sha256(json.dumps(release_data, sort_keys=True).encode()).hexdigest()[:16]
     classes = [dict(item, class_id=item["herb_id"]) for item in classes]
     graph = GraphSnapshot.model_validate_json(graph_path.read_bytes()) if graph_path else None
-    if graph is not None and not set(expected_classes).issubset({herb.herb_id for herb in graph.herbs}):
-        raise ValueError("图谱快照需包含薄荷和金银花的小样 ID。")
+    if graph is not None and not set(herb_ids).issubset({herb.herb_id for herb in graph.herbs}):
+        raise ValueError("图谱快照需覆盖当前模型的类别 ID。")
 
     base = f"{PREFIX}/assets/{release}/"
     manifest = {
@@ -100,6 +135,8 @@ def publish(artifacts, package, graph_path=None):
 
     if graph is not None:
         manifest["graph_version"] = graph.graph_version
+    if rejection is not None:
+        manifest["rejection"] = rejection
 
     ASSET_ROOT.mkdir(parents=True, exist_ok=True)
     target = ASSET_ROOT / release
@@ -120,11 +157,11 @@ def publish(artifacts, package, graph_path=None):
         pending_manifest = staging / "manifest.json"
         pending_manifest.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         pending_manifest.replace(ASSET_ROOT / "manifest.json")
-    print(f"两类端侧资源已准备，模型版本 {release}。")
+    print(f"{len(classes)} 类端侧资源已准备，模型版本 {release}。")
 
 
 def main():
-    parser = argparse.ArgumentParser(description="准备 HerbAgent 本机两类 ONNX 网页资源。")
+    parser = argparse.ArgumentParser(description="准备 HerbAgent 本机 ONNX 网页资源。")
     parser.add_argument("--artifacts", type=Path, required=True)
     parser.add_argument("--runtime", type=Path, default=PROJECT / ".herbagent/onnx-web-deps/node_modules/onnxruntime-web")
     parser.add_argument("--graph", type=Path, help="当前云端复核使用的药材图谱快照，供端云对照。")

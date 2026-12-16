@@ -87,3 +87,42 @@ v6 页面在融合结果下显示每张照片的单图首选、药材 ID、模�
 4. 拔掉 USB，开启飞行模式并确认 Wi-Fi 关闭。保持同一浏览器和网址，刷新后按原顺序重新选择三张图并标注。对照连接时的 ID、权重及模型版本。
 
 使用同株照片进行三图飞行模式真机复测、同株独立测试组、十类训练及范围外拒识仍待补齐。模型效果和正式验收按 [T05/T12 判据](tasks.md#t05) 执行。
+
+
+## 十类端侧模型与前三候选
+
+根据 2026-12-16 的训练要求，从「测试图片」的 46 张已知类别照片按来源组选取 20 张训练，26 张留作开发验证。训练使用清单中来源明确的 CC0、公有领域及 CC BY 图像并保留署名。炙甘草照片取自原文图 1。原始清单保留原有用途标记。多视图、范围外及甘草对照保持留出。这次参与训练的 20 张图须从后续 T12 独立评测中移除。[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [CC0](https://creativecommons.org/publicdomain/zero/1.0/) · [炙甘草图 1 来源](https://pdf.hanspub.org/PI20190500000_16406053.pdf#page=2)
+
+| 版本 | 类别 | 开发验证 | ONNX 与 PyTorch 最大绝对误差 |
+|---|---:|---|---|
+| `3abf16f18e0d45a8` | 10 | Top-1 10/26，Top-3 21/26 | 编码器 1.8e-5，分类头 1.3e-5 |
+
+炙甘草仅一张，已用于训练，暂无独立验证样本。以上是小样留出结果。浏览器前三候选按十类 softmax 模型分数降序展示。候选选择仍以知识库实际收录为准。
+
+本机模型目录 `.herbagent/onnx-training/ten-class-2026-12-16` 内的 `sample-plan.json` 保存相对路径、类别、训练或验证分区、来源组、文件 SHA-256 和署名。更换样本时，继续按来源分组划分并生成新计划。可用同一命令重新训练和发布。
+
+```powershell
+$env:TORCH_HOME = (Resolve-Path '.herbagent/t04-input/torch').Path
+& 'D:\HerbAgent\.venv-onnx\Scripts\python.exe' -m src.recognition_train --dataset 'D:\HerbAgent\测试图片' --samples-json '.herbagent/onnx-training/ten-class-2026-12-16/sample-plan.json' --output '.herbagent/onnx-training/ten-class-next'
+.\.venv\Scripts\python.exe -m src.recognition_onnx_web --artifacts '.herbagent/onnx-training/ten-class-next'
+```
+
+普通识别入口可用「拍照添加」启动电脑或手机摄像头。点击「拍摄并添加」后，照片进入与文件选图相同的待识别列表。关闭预览或拍完后释放摄像头。模拟摄像头及权限拒绝由浏览器测试覆盖，实物摄像头的画面取决于设备和浏览器权限。[摄像头 API 与权限](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia)
+
+
+## 使用全部已知图训练与范围外拒识
+
+2026-12-16 按用户要求，将 01 的 46 张已知单图和 03 的 24 张多视图作为十类训练正样本。02 的 10 张范围外图仅用于拒识校准。04 的 4 张原甘草或炮制不明图作为容易混淆的对照纳入阈值约束，和 02 的结果分开统计。本轮为本机非商业训练，样本计划保留每张图的署名、许可、来源组与哈希。[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+发布版本 `4ce91ab98724771c`。先计算首选的 softmax 分数，再计算输入特征与该类已知参考图之间的最高余弦相似度。两项分别达到 0.8326 和 0.5000 后才显示前三候选，否则返回 unknown 并隐藏候选。阈值结合 Python 和电脑 Chrome 上实测的 02、04 负样本，按来源组选取最能保留正确已知样本的阈值。浏览器测量与模型权重、样本计划的 SHA-256 绑定。
+
+| 图集 | Chrome 实测 | 用途 |
+|---|---|---|
+| 01 已知单图 | 41/46 首选正确，5/46 拒识 | 训练图回放 |
+| 03 多视图 | 10/10 组融合首选正确 | 训练组回放 |
+| 02 范围外 | 10/10 拒识 | 阈值校准图回放 |
+| 04 甘草对照 | 4/4 拒识 | 阈值约束单列 |
+
+缓存后模拟断网并刷新，02 样本仍返回拒识且不显示候选。按来源组轮流留出预估已知样本影响，69 张可计算样本中，拒识前首选正确 39 张，应用最终阈值后 16 张正确放行、2 张误判放行，其余 51 张拒识。炙甘草只有一个来源组，无法做来源组轮换。以上为训练与阈值开发结果，后续另用已知类和范围外的独立新图片评估。
+
+本机产物目录为 `.herbagent/onnx-training/ten-class-rejection-web-2026-12-16`，包含两个 ONNX、`sample-plan.json`、`browser-calibration.json` 和 `browser-check.json`。复现同一模型时，把这两个计划文件分别传给 `--samples-json` 与 `--runtime-rejection-scores`，并为 `--output` 指定新目录。
