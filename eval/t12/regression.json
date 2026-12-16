@@ -1,0 +1,78 @@
+{
+  "cases": [
+    {
+      "test": "test_01_three_turns_switch_clear_and_isolation (test_t08.ChatIntegration.test_01_three_turns_switch_clear_and_isolation)",
+      "status": "pass"
+    },
+    {
+      "test": "test_02_unbound_names_classics_graph_and_insufficient (test_t08.ChatIntegration.test_02_unbound_names_classics_graph_and_insufficient)",
+      "status": "pass"
+    },
+    {
+      "test": "test_03_safety_and_idempotency (test_t08.ChatIntegration.test_03_safety_and_idempotency)",
+      "status": "pass"
+    },
+    {
+      "test": "test_04_generation_failures_and_claim_audit (test_t08.ChatIntegration.test_04_generation_failures_and_claim_audit)",
+      "status": "pass"
+    },
+    {
+      "test": "test_05_late_answer_and_concurrent_guard (test_t08.ChatIntegration.test_05_late_answer_and_concurrent_guard)",
+      "status": "pass"
+    },
+    {
+      "test": "test_06_existing_recognition_and_card (test_t08.ChatIntegration.test_06_existing_recognition_and_card)",
+      "status": "pass"
+    },
+    {
+      "test": "test_formula_routing_uses_t09_and_follows_named_subject (test_t08.ChatIntegration.test_formula_routing_uses_t09_and_follows_named_subject)",
+      "status": "pass"
+    },
+    {
+      "test": "test_unbound_source_followup_preserves_herb_and_revision (test_t08.ChatIntegration.test_unbound_source_followup_preserves_herb_and_revision)",
+      "status": "pass"
+    },
+    {
+      "test": "test_unselected_mint_reference_and_named_formula_comparison (test_t08.ChatIntegration.test_unselected_mint_reference_and_named_formula_comparison)",
+      "status": "pass"
+    },
+    {
+      "test": "test_formula_queries_and_provenance (test_t09.FormulaIntegration.test_formula_queries_and_provenance)",
+      "status": "pass"
+    },
+    {
+      "test": "test_rule_counts_filter_and_empty_results (test_t09.FormulaIntegration.test_rule_counts_filter_and_empty_results)",
+      "status": "pass"
+    },
+    {
+      "test": "test_snapshot_changes_and_withdrawn_evidence (test_t09.FormulaIntegration.test_snapshot_changes_and_withdrawn_evidence)",
+      "status": "pass"
+    },
+    {
+      "test": "test_missing_and_blank_observations_are_rejected (test_vision_evidence.RecognitionEvidenceTests.test_missing_and_blank_observations_are_rejected)",
+      "status": "pass"
+    },
+    {
+      "test": "test_multiple_observations_on_same_image_are_combined (test_vision_evidence.RecognitionEvidenceTests.test_multiple_observations_on_same_image_are_combined)",
+      "status": "pass"
+    },
+    {
+      "test": "test_out_of_catalog_first_candidate_cannot_be_confirmed (test_vision_evidence.RecognitionEvidenceTests.test_out_of_catalog_first_candidate_cannot_be_confirmed)",
+      "status": "pass"
+    },
+    {
+      "test": "test_out_of_range_reference_is_rejected (test_vision_evidence.RecognitionEvidenceTests.test_out_of_range_reference_is_rejected)",
+      "status": "pass"
+    },
+    {
+      "test": "test_provider_labels_each_image_in_request_order (test_vision_evidence.RecognitionEvidenceTests.test_provider_labels_each_image_in_request_order)",
+      "status": "pass"
+    },
+    {
+      "test": "test_qualified_tentative_name_stays_unmapped (test_vision_evidence.RecognitionEvidenceTests.test_qualified_tentative_name_stays_unmapped)",
+      "status": "pass"
+    }
+  ],
+  "tests_run": 18,
+  "windows_fixture_note": "仅测试进程内显式关闭 T09 测试连接，避免 Windows 清理临时数据库时文件锁冲突。"
+}

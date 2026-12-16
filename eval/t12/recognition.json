@@ -1,0 +1,2238 @@
+{
+  "metadata": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "worker": "v=8"
+  },
+  "coldLoadMs": 1163,
+  "known": [
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/薄荷/薄荷_花序与叶_K01-01.jpg",
+          "group_id": "K01-01",
+          "view": 1,
+          "name": "薄荷",
+          "herb_id": "demo_mint",
+          "app_part": "flower",
+          "sha256": "2c27ffa48ee3dd77c6eecdae6a21cfb4442da7b48e1dd1b2d075b412eb4481ca",
+          "source_group": "inat-86923014"
+        }
+      ],
+      "state": "complete",
+      "top1": "demo_mint",
+      "score": 0.671,
+      "page_inference_ms": 52,
+      "elapsed_ms": 99,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "demo_mint",
+          "weight": 1,
+          "score": 0.671
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/薄荷/薄荷_茎节与花_K01-02.jpg",
+          "group_id": "K01-02",
+          "view": 1,
+          "name": "薄荷",
+          "herb_id": "demo_mint",
+          "app_part": "stem",
+          "sha256": "57f1d070099e53468c5b224555f91942d5899fe15dd6c28f3aa39f5a71bee963",
+          "source_group": "inat-395548172"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.758,
+      "page_inference_ms": 54,
+      "elapsed_ms": 125,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.758
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/薄荷/薄荷_枝叶与花_K01-03.jpg",
+          "group_id": "K01-03",
+          "view": 1,
+          "name": "薄荷",
+          "herb_id": "demo_mint",
+          "app_part": "leaf",
+          "sha256": "ca893bc49fba42410c9ae2af06d327d29cbed3925135e9dc50b6c48db83dcc71",
+          "source_group": "inat-7661719"
+        }
+      ],
+      "state": "complete",
+      "top1": "demo_mint",
+      "score": 0.611,
+      "page_inference_ms": 40,
+      "elapsed_ms": 67,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "demo_mint",
+          "weight": 1,
+          "score": 0.611
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/薄荷/薄荷_叶与花序_K01-04.jpg",
+          "group_id": "K01-04",
+          "view": 1,
+          "name": "薄荷",
+          "herb_id": "demo_mint",
+          "app_part": "leaf",
+          "sha256": "b9cc5cf4b13105d27cb36357bcd4bc9e297cbf4a94dc6391729d10de1bedf8d6",
+          "source_group": "inat-385956328"
+        }
+      ],
+      "state": "complete",
+      "top1": "demo_mint",
+      "score": 0.703,
+      "page_inference_ms": 36,
+      "elapsed_ms": 65,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "demo_mint",
+          "weight": 1,
+          "score": 0.703
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/薄荷/薄荷_开花地上部_K01-05.jpg",
+          "group_id": "K01-05",
+          "view": 1,
+          "name": "薄荷",
+          "herb_id": "demo_mint",
+          "app_part": "whole",
+          "sha256": "9e8b010dc22d0aadf8ba6bd7b067f994a2e2a614de55fff98a901360a025d1eb",
+          "source_group": "inat-29413579"
+        }
+      ],
+      "state": "complete",
+      "top1": "demo_mint",
+      "score": 0.608,
+      "page_inference_ms": 40,
+      "elapsed_ms": 68,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "demo_mint",
+          "weight": 1,
+          "score": 0.608
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/桂枝/桂枝_肉桂枝叶_K02-01.jpg",
+          "group_id": "K02-01",
+          "view": 1,
+          "name": "桂枝",
+          "herb_id": "herb_guizhi",
+          "app_part": "stem",
+          "sha256": "2607cc617d1b6a5f83ac8176a7b2e80d2b4e35ea22a1eea396d1e0a048d1fca2",
+          "source_group": "inat-149819745"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.73,
+      "page_inference_ms": 38,
+      "elapsed_ms": 77,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.73
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/桂枝/桂枝_肉桂枝条_K02-02.jpg",
+          "group_id": "K02-02",
+          "view": 1,
+          "name": "桂枝",
+          "herb_id": "herb_guizhi",
+          "app_part": "stem",
+          "sha256": "53fbeea4a42000e4b4911eef823ea3b49f268dd070ed15a4b52e469869e85e6d",
+          "source_group": "inat-353390466"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.893,
+      "page_inference_ms": 45,
+      "elapsed_ms": 111,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.893
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/桂枝/桂枝_肉桂叶簇_K02-03.jpg",
+          "group_id": "K02-03",
+          "view": 1,
+          "name": "桂枝",
+          "herb_id": "herb_guizhi",
+          "app_part": "leaf",
+          "sha256": "c6200c0fbc077022169c4ee64d7632e266073c611ff38b8d2f801c6d9a9dcf8d",
+          "source_group": "inat-354338067"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.923,
+      "page_inference_ms": 43,
+      "elapsed_ms": 116,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.923
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/桂枝/桂枝_肉桂枝果_K02-04.jpg",
+          "group_id": "K02-04",
+          "view": 1,
+          "name": "桂枝",
+          "herb_id": "herb_guizhi",
+          "app_part": "fruit",
+          "sha256": "c8388b412b60e79dc0e8907469fae2a74cde46b629aab48c3beb7f1ead012839",
+          "source_group": "inat-280926175"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.512,
+      "page_inference_ms": 39,
+      "elapsed_ms": 67,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.512
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/桂枝/桂枝_肉桂果枝_K02-05.jpg",
+          "group_id": "K02-05",
+          "view": 1,
+          "name": "桂枝",
+          "herb_id": "herb_guizhi",
+          "app_part": "fruit",
+          "sha256": "c84ce6218c2092ddf28eb1bb7710a9a113e91c374aa476921b6b47aa67ac0145",
+          "source_group": "inat-331294596"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.926,
+      "page_inference_ms": 59,
+      "elapsed_ms": 116,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.926
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/芍药/芍药_花与植株_K03-01.jpg",
+          "group_id": "K03-01",
+          "view": 1,
+          "name": "芍药",
+          "herb_id": "herb_shaoyao",
+          "app_part": "flower",
+          "sha256": "1b67ae4102066a83d50ada27480b78646dec35857cf9c79aef7f28352de86322",
+          "source_group": "inat-376014961"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.601,
+      "page_inference_ms": 41,
+      "elapsed_ms": 71,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.601
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/芍药/芍药_叶丛_K03-02.jpg",
+          "group_id": "K03-02",
+          "view": 1,
+          "name": "芍药",
+          "herb_id": "herb_shaoyao",
+          "app_part": "leaf",
+          "sha256": "283f55e425bcf8d05118a75d46565901c067f97808d1cb0eba834868cc6c32a8",
+          "source_group": "inat-351827523"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.828,
+      "page_inference_ms": 64,
+      "elapsed_ms": 119,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.828
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/芍药/芍药_花与叶_K03-03.jpg",
+          "group_id": "K03-03",
+          "view": 1,
+          "name": "芍药",
+          "herb_id": "herb_shaoyao",
+          "app_part": "flower",
+          "sha256": "f96ff321738d165bc2c782fbe1fcde5df8c47cc8424a0a1e66cde2602abdabaf",
+          "source_group": "inat-289237591"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.932,
+      "page_inference_ms": 52,
+      "elapsed_ms": 111,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.932
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/芍药/芍药_花_K03-04.jpg",
+          "group_id": "K03-04",
+          "view": 1,
+          "name": "芍药",
+          "herb_id": "herb_shaoyao",
+          "app_part": "flower",
+          "sha256": "a99e5413148f77d05751e5c84a06afdbb6704d60769399f8c5f861e73c82efbb",
+          "source_group": "inat-218355397"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.847,
+      "page_inference_ms": 41,
+      "elapsed_ms": 67,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.847
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/芍药/芍药_叶_K03-05.jpg",
+          "group_id": "K03-05",
+          "view": 1,
+          "name": "芍药",
+          "herb_id": "herb_shaoyao",
+          "app_part": "leaf",
+          "sha256": "655063ed62e0aecc20781c54cdc72691f0d84525b42b779fbe010396761f36e5",
+          "source_group": "inat-187088591"
+        }
+      ],
+      "state": "complete",
+      "top1": "demo_mint",
+      "score": 0.729,
+      "page_inference_ms": 69,
+      "elapsed_ms": 109,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "demo_mint",
+          "weight": 1,
+          "score": 0.729
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/炙甘草/炙甘草_蜜炙根与根茎饮片_K04-01.jpg",
+          "group_id": "K04-01",
+          "view": 1,
+          "name": "炙甘草",
+          "herb_id": "herb_zhigancao",
+          "app_part": "root",
+          "sha256": "675fd211f6a20474d48d025e31031ea17d46fbe87802a8bdbc4f4e83355c8e8f",
+          "source_group": "doi-10.12677-pi.2019.85024-fig1"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.793,
+      "page_inference_ms": 26,
+      "elapsed_ms": 65,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.793
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/生姜/生姜_鲜根茎_K05-01.jpg",
+          "group_id": "K05-01",
+          "view": 1,
+          "name": "生姜",
+          "herb_id": "herb_shengjiang",
+          "app_part": "root",
+          "sha256": "dfa7f12c9ba83d1121827fc9391ee98089fd8f3285887f64309865077f4ed946",
+          "source_group": "commons-181764212"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.971,
+      "page_inference_ms": 33,
+      "elapsed_ms": 63,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.971
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/生姜/生姜_鲜根茎摊陈_K05-02.jpg",
+          "group_id": "K05-02",
+          "view": 1,
+          "name": "生姜",
+          "herb_id": "herb_shengjiang",
+          "app_part": "root",
+          "sha256": "d7bd90f304bd4b8de1e99019c86202f5b1de40c670e4260a7f42379d3671b7b7",
+          "source_group": "commons-203474614"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.927,
+      "page_inference_ms": 33,
+      "elapsed_ms": 61,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.927
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/生姜/生姜_萌芽根茎_K05-03.jpg",
+          "group_id": "K05-03",
+          "view": 1,
+          "name": "生姜",
+          "herb_id": "herb_shengjiang",
+          "app_part": "root",
+          "sha256": "7436a39b90e91c3097b4085575e39841014b2d066b61904c2653a58ec0a0bf15",
+          "source_group": "commons-184797348"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.91,
+      "page_inference_ms": 39,
+      "elapsed_ms": 70,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.91
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/生姜/生姜_鲜根茎整块_K05-04.jpg",
+          "group_id": "K05-04",
+          "view": 1,
+          "name": "生姜",
+          "herb_id": "herb_shengjiang",
+          "app_part": "root",
+          "sha256": "7dd463c55451726d79d387a4a1c8ff8fe68fb570e909afde3a40f22bf0967202",
+          "source_group": "commons-12101078"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.76,
+      "page_inference_ms": 30,
+      "elapsed_ms": 71,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.76
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/生姜/生姜_根茎近景_K05-05.jpg",
+          "group_id": "K05-05",
+          "view": 1,
+          "name": "生姜",
+          "herb_id": "herb_shengjiang",
+          "app_part": "root",
+          "sha256": "e9a3b5c6a8f63e4d79a1432ca764f3a9fde391279e384eeb3e097a67c671162e",
+          "source_group": "commons-132526279"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.743,
+      "page_inference_ms": 32,
+      "elapsed_ms": 56,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.743
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/大枣/大枣_干果_K06-01.jpg",
+          "group_id": "K06-01",
+          "view": 1,
+          "name": "大枣",
+          "herb_id": "herb_dazao",
+          "app_part": "fruit",
+          "sha256": "724793738f8c81109c5c0e62be5802c12494af89dcc05a7fc12daa1acda82beb",
+          "source_group": "commons-153135140"
+        }
+      ],
+      "state": "complete",
+      "top1": "demo_mint",
+      "score": 0.564,
+      "page_inference_ms": 114,
+      "elapsed_ms": 208,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "demo_mint",
+          "weight": 1,
+          "score": 0.564
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/大枣/大枣_枝上果实_K06-02.jpg",
+          "group_id": "K06-02",
+          "view": 1,
+          "name": "大枣",
+          "herb_id": "herb_dazao",
+          "app_part": "fruit",
+          "sha256": "c73105605b854d23d38fe980f4e814b9edf4d5f434486c56a730948d6da457f5",
+          "source_group": "inat-311636749"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.976,
+      "page_inference_ms": 58,
+      "elapsed_ms": 133,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.976
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/大枣/大枣_青果与叶_K06-03.jpg",
+          "group_id": "K06-03",
+          "view": 1,
+          "name": "大枣",
+          "herb_id": "herb_dazao",
+          "app_part": "fruit",
+          "sha256": "598447a21cfff2357a39d1b281615869985a9ba862bdca5ca66b3a47429e52e4",
+          "source_group": "inat-15861809"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.843,
+      "page_inference_ms": 51,
+      "elapsed_ms": 116,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.843
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/大枣/大枣_枝上红果_K06-04.jpg",
+          "group_id": "K06-04",
+          "view": 1,
+          "name": "大枣",
+          "herb_id": "herb_dazao",
+          "app_part": "fruit",
+          "sha256": "815d842c9ac55331ec1b953958450f5691714ce00523365e208d561083e0d6f1",
+          "source_group": "inat-161629205"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.91,
+      "page_inference_ms": 37,
+      "elapsed_ms": 81,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.91
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/大枣/大枣_青果果枝_K06-05.jpg",
+          "group_id": "K06-05",
+          "view": 1,
+          "name": "大枣",
+          "herb_id": "herb_dazao",
+          "app_part": "fruit",
+          "sha256": "5ba3e00801a8f96ad32e1c29a6f4bcb652371fb044e800dc7b0da6dda6fbc3f7",
+          "source_group": "inat-167435183"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.675,
+      "page_inference_ms": 44,
+      "elapsed_ms": 133,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.675
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/葛根/葛根_干根块_K07-01.jpg",
+          "group_id": "K07-01",
+          "view": 1,
+          "name": "葛根",
+          "herb_id": "herb_gegen",
+          "app_part": "root",
+          "sha256": "58cacd27c40c87e2aba6e0d4ef3bfe2e4ca5515906146d09b5d11e15e96413e0",
+          "source_group": "commons-151474872"
+        }
+      ],
+      "state": "complete",
+      "top1": "demo_mint",
+      "score": 0.619,
+      "page_inference_ms": 33,
+      "elapsed_ms": 61,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "demo_mint",
+          "weight": 1,
+          "score": 0.619
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/葛根/葛根_块根_K07-02.jpg",
+          "group_id": "K07-02",
+          "view": 1,
+          "name": "葛根",
+          "herb_id": "herb_gegen",
+          "app_part": "root",
+          "sha256": "ff0a26415ac7da020f0546894b31dfc8e5b0067f026e5d363f56193c0bfd4b52",
+          "source_group": "commons-58507866"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.95,
+      "page_inference_ms": 102,
+      "elapsed_ms": 128,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.95
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/葛根/葛根_葛叶_K07-03.jpg",
+          "group_id": "K07-03",
+          "view": 1,
+          "name": "葛根",
+          "herb_id": "herb_gegen",
+          "app_part": "leaf",
+          "sha256": "0f95954299362724d5588391c967c3b499b69cc19c72c16db78ad3dc9e7915a6",
+          "source_group": "inat-121039309"
+        }
+      ],
+      "state": "complete",
+      "top1": "demo_mint",
+      "score": 0.86,
+      "page_inference_ms": 40,
+      "elapsed_ms": 68,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "demo_mint",
+          "weight": 1,
+          "score": 0.86
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/葛根/葛根_葛花序_K07-04.jpg",
+          "group_id": "K07-04",
+          "view": 1,
+          "name": "葛根",
+          "herb_id": "herb_gegen",
+          "app_part": "flower",
+          "sha256": "9dd01d8e586139bacf7c13657570be9bb375bd712a742994593326b7e651aa0e",
+          "source_group": "inat-313785900"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.697,
+      "page_inference_ms": 43,
+      "elapsed_ms": 122,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.697
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/葛根/葛根_葛藤与叶_K07-05.jpg",
+          "group_id": "K07-05",
+          "view": 1,
+          "name": "葛根",
+          "herb_id": "herb_gegen",
+          "app_part": "leaf",
+          "sha256": "d14b46bb992a72942efc77e517d97f5365b28cc6183cea8d7683673463fb0cb9",
+          "source_group": "inat-6624676"
+        }
+      ],
+      "state": "complete",
+      "top1": "demo_mint",
+      "score": 0.675,
+      "page_inference_ms": 57,
+      "elapsed_ms": 118,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "demo_mint",
+          "weight": 1,
+          "score": 0.675
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/麻黄/麻黄_绿色枝茎与球花_K08-01.jpg",
+          "group_id": "K08-01",
+          "view": 1,
+          "name": "麻黄",
+          "herb_id": "herb_mahuang",
+          "app_part": "flower",
+          "sha256": "f8baf35cd02ad83891d34ae852b2d10ff11022cb09c0720af747eeab5b8eb03e",
+          "source_group": "inat-362629141"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.671,
+      "page_inference_ms": 45,
+      "elapsed_ms": 126,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.671
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/麻黄/麻黄_植株_K08-02.jpg",
+          "group_id": "K08-02",
+          "view": 1,
+          "name": "麻黄",
+          "herb_id": "herb_mahuang",
+          "app_part": "whole",
+          "sha256": "84ab61079ff9e933b67ec690adff55a6e92e7185734cc167674e367cc288a1d6",
+          "source_group": "inat-177145830"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.586,
+      "page_inference_ms": 45,
+      "elapsed_ms": 75,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.586
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/麻黄/麻黄_茎与球花_K08-03.jpg",
+          "group_id": "K08-03",
+          "view": 1,
+          "name": "麻黄",
+          "herb_id": "herb_mahuang",
+          "app_part": "flower",
+          "sha256": "46e7b069db40b3c7fea68e3091817ffcac8c0eafcd598d169511b5b6ea784738",
+          "source_group": "inat-284143986"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.851,
+      "page_inference_ms": 61,
+      "elapsed_ms": 119,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.851
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/麻黄/麻黄_枝茎与雌球果_K08-04.jpg",
+          "group_id": "K08-04",
+          "view": 1,
+          "name": "麻黄",
+          "herb_id": "herb_mahuang",
+          "app_part": "fruit",
+          "sha256": "538ddd326ccd54424ad255833e32ed63dfbde72e279996c5ae1d74896457fbf6",
+          "source_group": "inat-177189436"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.869,
+      "page_inference_ms": 44,
+      "elapsed_ms": 126,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.869
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/麻黄/麻黄_结果植株_K08-05.jpg",
+          "group_id": "K08-05",
+          "view": 1,
+          "name": "麻黄",
+          "herb_id": "herb_mahuang",
+          "app_part": "whole",
+          "sha256": "7ce4fbe5930842641255dd72d0bb177a6234b43a6056b9e41e082b9c24597c31",
+          "source_group": "inat-67241141"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.683,
+      "page_inference_ms": 45,
+      "elapsed_ms": 121,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.683
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/杏仁/杏仁_种仁_K09-01.jpg",
+          "group_id": "K09-01",
+          "view": 1,
+          "name": "杏仁",
+          "herb_id": "herb_xingren",
+          "app_part": "unknown",
+          "sha256": "d7745a64fa3dea0994f1b4e8513cae3c79a26b6f0e70cd18d6be5fc7fe1ee272",
+          "source_group": "commons-60975657"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.949,
+      "page_inference_ms": 135,
+      "elapsed_ms": 226,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.949
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/杏仁/杏仁_果核与种仁_K09-02.jpg",
+          "group_id": "K09-02",
+          "view": 1,
+          "name": "杏仁",
+          "herb_id": "herb_xingren",
+          "app_part": "unknown",
+          "sha256": "e3ba246ec028c634b45a7e87492320fd5e8ab3cfd77b02b6c435a7ec8f3eca92",
+          "source_group": "commons-60320810"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.897,
+      "page_inference_ms": 124,
+      "elapsed_ms": 222,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.897
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/杏仁/杏仁_种仁与破壳_K09-03.jpg",
+          "group_id": "K09-03",
+          "view": 1,
+          "name": "杏仁",
+          "herb_id": "herb_xingren",
+          "app_part": "unknown",
+          "sha256": "bbdb95443c3c3d71a12da6cb265d6a090500373334979426acf41027a7f55b78",
+          "source_group": "commons-4319116"
+        }
+      ],
+      "state": "complete",
+      "top1": "demo_mint",
+      "score": 0.519,
+      "page_inference_ms": 27,
+      "elapsed_ms": 54,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "demo_mint",
+          "weight": 1,
+          "score": 0.519
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/杏仁/杏仁_种仁与壳_K09-04.jpg",
+          "group_id": "K09-04",
+          "view": 1,
+          "name": "杏仁",
+          "herb_id": "herb_xingren",
+          "app_part": "unknown",
+          "sha256": "cb4eec75b96f814314f595848111bd29d25958974d0f2b4932d0c8f75776ad46",
+          "source_group": "commons-34782765"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.965,
+      "page_inference_ms": 74,
+      "elapsed_ms": 118,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.965
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/杏仁/杏仁_开口杏核_K09-05.jpg",
+          "group_id": "K09-05",
+          "view": 1,
+          "name": "杏仁",
+          "herb_id": "herb_xingren",
+          "app_part": "unknown",
+          "sha256": "6c98b0bee190fd7353ad35835bcbd67572910e6783884156e56d78db9f74afef",
+          "source_group": "commons-152261374"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.928,
+      "page_inference_ms": 77,
+      "elapsed_ms": 105,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.928
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/陈皮/陈皮_干果皮_K10-01.jpg",
+          "group_id": "K10-01",
+          "view": 1,
+          "name": "陈皮",
+          "herb_id": null,
+          "app_part": "fruit",
+          "sha256": "effa587cb7e1c2979f1217012be7b6ffeeecb4d8540c9ba8d7d74d5ac4da7f7e",
+          "source_group": "commons-152011754"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.985,
+      "page_inference_ms": 63,
+      "elapsed_ms": 115,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.985
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/陈皮/陈皮_干果皮内侧_K10-02.jpg",
+          "group_id": "K10-02",
+          "view": 1,
+          "name": "陈皮",
+          "herb_id": null,
+          "app_part": "fruit",
+          "sha256": "18b89e8212886c07f8c7f81a0aa015b6104a5f3319cf7f30c09b8d4909dabb6a",
+          "source_group": "commons-47719441"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.979,
+      "page_inference_ms": 25,
+      "elapsed_ms": 52,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.979
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/陈皮/陈皮_干果皮断面_K10-03.jpg",
+          "group_id": "K10-03",
+          "view": 1,
+          "name": "陈皮",
+          "herb_id": null,
+          "app_part": "fruit",
+          "sha256": "d9bc9ca0d34fc5428d6afb746fdcc7c1ccf445f2c6b46b78d7ba3d6d51ba4e90",
+          "source_group": "commons-4863741"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.914,
+      "page_inference_ms": 28,
+      "elapsed_ms": 56,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.914
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/陈皮/陈皮_果皮晾晒_K10-04.jpg",
+          "group_id": "K10-04",
+          "view": 1,
+          "name": "陈皮",
+          "herb_id": null,
+          "app_part": "fruit",
+          "sha256": "18f7f45901679bc1628010e77a3d27138612abf19284cd036fa128d41ee9cae0",
+          "source_group": "commons-8823976"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.958,
+      "page_inference_ms": 29,
+      "elapsed_ms": 58,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.958
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "01_已知类别单图/陈皮/陈皮_三瓣干果皮_K10-05.jpg",
+          "group_id": "K10-05",
+          "view": 1,
+          "name": "陈皮",
+          "herb_id": null,
+          "app_part": "fruit",
+          "sha256": "f0f9247f483a8a1a631cb3c4e6409f97b5b340324b563d63e0ce816439b91447",
+          "source_group": "commons-149518641"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.874,
+      "page_inference_ms": 33,
+      "elapsed_ms": 59,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.874
+        }
+      ],
+      "error": null
+    }
+  ],
+  "out_of_scope": [
+    {
+      "samples": [
+        {
+          "file": "02_范围外拒识/西洋蒲公英_果序_U01.jpg",
+          "group_id": "U01",
+          "view": 1,
+          "name": "西洋蒲公英",
+          "herb_id": null,
+          "app_part": "fruit",
+          "sha256": "ef0a90131c91061ceb81411209c41a8bf5fc3bf2d01adc546c45f31e359124e9",
+          "source_group": "inat-19421695"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.927,
+      "page_inference_ms": 68,
+      "elapsed_ms": 119,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.927
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "02_范围外拒识/银杏_叶_U02.jpg",
+          "group_id": "U02",
+          "view": 1,
+          "name": "银杏",
+          "herb_id": null,
+          "app_part": "leaf",
+          "sha256": "d6ece0a93b7d2a7fec6984ee13ad62f6761ea960b215b1c3424484c2253c230c",
+          "source_group": "inat-382797550"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.809,
+      "page_inference_ms": 50,
+      "elapsed_ms": 138,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.809
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "02_范围外拒识/向日葵_花序_U03.jpg",
+          "group_id": "U03",
+          "view": 1,
+          "name": "向日葵",
+          "herb_id": null,
+          "app_part": "flower",
+          "sha256": "e5f008bdf5cf4a3314515a103bce2691e53cabf49a5a1bf8f43d9f12d87c5d90",
+          "source_group": "inat-182918803"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.976,
+      "page_inference_ms": 43,
+      "elapsed_ms": 119,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.976
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "02_范围外拒识/莲_花蕾与叶_U04.jpg",
+          "group_id": "U04",
+          "view": 1,
+          "name": "莲",
+          "herb_id": null,
+          "app_part": "flower",
+          "sha256": "5677ea405e9104375b007ca38879bd532b9aa80b5f9b960688938b6818d5b2d2",
+          "source_group": "inat-194770247"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.695,
+      "page_inference_ms": 44,
+      "elapsed_ms": 114,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.695
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "02_范围外拒识/大车前_叶丛与花序_U05.jpg",
+          "group_id": "U05",
+          "view": 1,
+          "name": "大车前",
+          "herb_id": null,
+          "app_part": "leaf",
+          "sha256": "23d374e76be4685c02a66a097d2b597851d3fabd516de8b61223e173517a73c7",
+          "source_group": "inat-317866169"
+        }
+      ],
+      "state": "complete",
+      "top1": "demo_mint",
+      "score": 0.501,
+      "page_inference_ms": 74,
+      "elapsed_ms": 104,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "demo_mint",
+          "weight": 1,
+          "score": 0.501
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "02_范围外拒识/紫苏_叶与花序_U06.jpg",
+          "group_id": "U06",
+          "view": 1,
+          "name": "紫苏",
+          "herb_id": null,
+          "app_part": "leaf",
+          "sha256": "1050748eb35c6424adb058920d296268bd7547a963db55799fb35fb24d768a53",
+          "source_group": "inat-99150955"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.715,
+      "page_inference_ms": 53,
+      "elapsed_ms": 117,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.715
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "02_范围外拒识/白车轴草_花序_U07.jpg",
+          "group_id": "U07",
+          "view": 1,
+          "name": "白车轴草",
+          "herb_id": null,
+          "app_part": "flower",
+          "sha256": "421a45824db4993fba738ac12548db7c1cb4eb8b8127e4c45fe6f52b87ec4db8",
+          "source_group": "inat-106397808"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.973,
+      "page_inference_ms": 60,
+      "elapsed_ms": 124,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.973
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "02_范围外拒识/无花果_叶_U08.jpg",
+          "group_id": "U08",
+          "view": 1,
+          "name": "无花果",
+          "herb_id": null,
+          "app_part": "leaf",
+          "sha256": "6caa3f0746eae18f9a82bb87613f7597f5dbc607fe7db61e3485d391d2977494",
+          "source_group": "inat-15686294"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.626,
+      "page_inference_ms": 41,
+      "elapsed_ms": 67,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.626
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "02_范围外拒识/玫瑰_幼果与叶_U09.jpg",
+          "group_id": "U09",
+          "view": 1,
+          "name": "玫瑰",
+          "herb_id": null,
+          "app_part": "fruit",
+          "sha256": "57bdc0880c3efeec12b432da994e92e1ed74fe55b39c54e6d96ed959ab193afc",
+          "source_group": "inat-173842769"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.837,
+      "page_inference_ms": 45,
+      "elapsed_ms": 72,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.837
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "02_范围外拒识/曼陀罗_蒴果_U10.jpg",
+          "group_id": "U10",
+          "view": 1,
+          "name": "曼陀罗",
+          "herb_id": null,
+          "app_part": "fruit",
+          "sha256": "195651b99f7a368316f0ece70d040fa7b1a419170050e04df09001e0f9c4de7c",
+          "source_group": "inat-93053486"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.968,
+      "page_inference_ms": 45,
+      "elapsed_ms": 112,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.968
+        }
+      ],
+      "error": null
+    }
+  ],
+  "multi_views": [
+    {
+      "samples": [
+        {
+          "file": "03_多视图融合/M01_薄荷/薄荷_植株远景_M01_01.jpg",
+          "group_id": "M01",
+          "view": 1,
+          "name": "薄荷",
+          "herb_id": "demo_mint",
+          "app_part": "whole",
+          "sha256": "509e9a4a894f52a4cf9ee2fe5dcead198551c6d14e922a26f4e10dc4167b3da8",
+          "source_group": "inat-132918387"
+        },
+        {
+          "file": "03_多视图融合/M01_薄荷/薄荷_叶簇_M01_02.jpg",
+          "group_id": "M01",
+          "view": 2,
+          "name": "薄荷",
+          "herb_id": "demo_mint",
+          "app_part": "leaf",
+          "sha256": "3f80e1d748be297ba9a78525109b06d2dc9ce9ae2bf1d2769163ab2a05477aa5",
+          "source_group": "inat-132918387"
+        },
+        {
+          "file": "03_多视图融合/M01_薄荷/薄荷_花与叶_M01_03.jpg",
+          "group_id": "M01",
+          "view": 3,
+          "name": "薄荷",
+          "herb_id": "demo_mint",
+          "app_part": "flower",
+          "sha256": "710bbad045541e5ce3a5055ec5753987f538c3452d041afd764d3d181054b34e",
+          "source_group": "inat-132918387"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.87,
+      "page_inference_ms": 101,
+      "elapsed_ms": 229,
+      "encoded": 3,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 0.3333333333333333,
+          "score": 0.932
+        },
+        {
+          "id": "herb_jinyinhua",
+          "weight": 0.3333333333333333,
+          "score": 0.857
+        },
+        {
+          "id": "herb_jinyinhua",
+          "weight": 0.3333333333333333,
+          "score": 0.643
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "03_多视图融合/M02_薄荷/薄荷_开花枝茎_M02_01.jpg",
+          "group_id": "M02",
+          "view": 1,
+          "name": "薄荷",
+          "herb_id": "demo_mint",
+          "app_part": "stem",
+          "sha256": "f1c5eed6c0c72d9a99bb9bd62428b112d31e678c051c03706429bdf00915119f",
+          "source_group": "inat-381231254"
+        },
+        {
+          "file": "03_多视图融合/M02_薄荷/薄荷_花序近景_M02_02.jpg",
+          "group_id": "M02",
+          "view": 2,
+          "name": "薄荷",
+          "herb_id": "demo_mint",
+          "app_part": "flower",
+          "sha256": "75c1ff1d6e85d66ac6bc5fa7b2e91995f6a209cb0466243b7c2d3b63bc4c37c6",
+          "source_group": "inat-381231254"
+        },
+        {
+          "file": "03_多视图融合/M02_薄荷/薄荷_叶片近景_M02_03.jpg",
+          "group_id": "M02",
+          "view": 3,
+          "name": "薄荷",
+          "herb_id": "demo_mint",
+          "app_part": "leaf",
+          "sha256": "559c8a17e428ef44cd23df6312cb01f5f6d1b3ba7e45df3197e33bcf5f6fed81",
+          "source_group": "inat-381231254"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.957,
+      "page_inference_ms": 104,
+      "elapsed_ms": 242,
+      "encoded": 3,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 0.3333333333333333,
+          "score": 0.953
+        },
+        {
+          "id": "herb_jinyinhua",
+          "weight": 0.3333333333333333,
+          "score": 0.826
+        },
+        {
+          "id": "herb_jinyinhua",
+          "weight": 0.3333333333333333,
+          "score": 0.973
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "03_多视图融合/M03_桂枝/桂枝_肉桂植株_M03_01.jpg",
+          "group_id": "M03",
+          "view": 1,
+          "name": "桂枝",
+          "herb_id": "herb_guizhi",
+          "app_part": "whole",
+          "sha256": "71bc9f54bac5150f56e6695c0b87af3ae19999cd4488f5d667e7d4a686363cff",
+          "source_group": "inat-197976751"
+        },
+        {
+          "file": "03_多视图融合/M03_桂枝/桂枝_肉桂嫩枝叶_M03_02.jpg",
+          "group_id": "M03",
+          "view": 2,
+          "name": "桂枝",
+          "herb_id": "herb_guizhi",
+          "app_part": "stem",
+          "sha256": "24f000fbabce3abdb73d081615d18523b1cdb10a2b53b8fec4a4dc61ab4b68e1",
+          "source_group": "inat-197976751"
+        },
+        {
+          "file": "03_多视图融合/M03_桂枝/桂枝_肉桂叶脉_M03_03.jpg",
+          "group_id": "M03",
+          "view": 3,
+          "name": "桂枝",
+          "herb_id": "herb_guizhi",
+          "app_part": "leaf",
+          "sha256": "91f794d2495795fa9e30d6e8d06733dc762930038716d3ee561fcb114b701ca1",
+          "source_group": "inat-197976751"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.889,
+      "page_inference_ms": 109,
+      "elapsed_ms": 242,
+      "encoded": 3,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 0.3333333333333333,
+          "score": 0.908
+        },
+        {
+          "id": "herb_jinyinhua",
+          "weight": 0.3333333333333333,
+          "score": 0.787
+        },
+        {
+          "id": "herb_jinyinhua",
+          "weight": 0.3333333333333333,
+          "score": 0.885
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "03_多视图融合/M04_芍药/芍药_初生地上部_M04_01.jpg",
+          "group_id": "M04",
+          "view": 1,
+          "name": "芍药",
+          "herb_id": "herb_shaoyao",
+          "app_part": "whole",
+          "sha256": "0fed9ecfb3bd325b43180dbd6579e13be86057638f58357ffef43f2cfd4c0321",
+          "source_group": "inat-349206367"
+        },
+        {
+          "file": "03_多视图融合/M04_芍药/芍药_芽近景_M04_02.jpg",
+          "group_id": "M04",
+          "view": 2,
+          "name": "芍药",
+          "herb_id": "herb_shaoyao",
+          "app_part": "stem",
+          "sha256": "091711ab7fd78017fba86c226f9ddf20bab11e5eba3cff2a4d3fb199893bbff3",
+          "source_group": "inat-349206367"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.992,
+      "page_inference_ms": 119,
+      "elapsed_ms": 228,
+      "encoded": 2,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 0.5228348887319109,
+          "score": 0.961
+        },
+        {
+          "id": "herb_jinyinhua",
+          "weight": 0.47716511126808914,
+          "score": 0.996
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "03_多视图融合/M05_生姜/生姜_叶与花序_M05_01.jpg",
+          "group_id": "M05",
+          "view": 1,
+          "name": "生姜",
+          "herb_id": "herb_shengjiang",
+          "app_part": "leaf",
+          "sha256": "40371222924e525f570000d49616376fa2a1753b4c9deeb1b6dfef58c91a9a6e",
+          "source_group": "inat-318468862"
+        },
+        {
+          "file": "03_多视图融合/M05_生姜/生姜_花序近景_M05_02.jpg",
+          "group_id": "M05",
+          "view": 2,
+          "name": "生姜",
+          "herb_id": "herb_shengjiang",
+          "app_part": "flower",
+          "sha256": "c776bfc3019ebe5d876f1c9525f690205ddd37ec0f26f69961453006c55f7257",
+          "source_group": "inat-318468862"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.987,
+      "page_inference_ms": 165,
+      "elapsed_ms": 238,
+      "encoded": 2,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 0.3298939040363039,
+          "score": 0.968
+        },
+        {
+          "id": "herb_jinyinhua",
+          "weight": 0.6701060959636961,
+          "score": 0.983
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "03_多视图融合/M06_大枣/大枣_枣树植株_M06_01.jpg",
+          "group_id": "M06",
+          "view": 1,
+          "name": "大枣",
+          "herb_id": "herb_dazao",
+          "app_part": "whole",
+          "sha256": "194b34415810507d9d00d27290446e800734284e3f524e387ae748f1fe77ce04",
+          "source_group": "inat-337241175"
+        },
+        {
+          "file": "03_多视图融合/M06_大枣/大枣_枝叶_M06_02.jpg",
+          "group_id": "M06",
+          "view": 2,
+          "name": "大枣",
+          "herb_id": "herb_dazao",
+          "app_part": "leaf",
+          "sha256": "717465ab85c8f9e09e7f85c9c450b3deaad323c19d2e6d8aed947605b91241b7",
+          "source_group": "inat-337241175"
+        },
+        {
+          "file": "03_多视图融合/M06_大枣/大枣_枝刺近景_M06_03.jpg",
+          "group_id": "M06",
+          "view": 3,
+          "name": "大枣",
+          "herb_id": "herb_dazao",
+          "app_part": "stem",
+          "sha256": "a6e4ef919aa4d370e86eeba12fbc69f92d5d36397b93539e2fa402f160d22f6d",
+          "source_group": "inat-337241175"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.949,
+      "page_inference_ms": 141,
+      "elapsed_ms": 241,
+      "encoded": 3,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 0.3333333333333333,
+          "score": 0.91
+        },
+        {
+          "id": "herb_jinyinhua",
+          "weight": 0.3333333333333333,
+          "score": 0.871
+        },
+        {
+          "id": "herb_jinyinhua",
+          "weight": 0.3333333333333333,
+          "score": 0.935
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "03_多视图融合/M07_葛根/葛根_葛叶丛_M07_01.jpg",
+          "group_id": "M07",
+          "view": 1,
+          "name": "葛根",
+          "herb_id": "herb_gegen",
+          "app_part": "leaf",
+          "sha256": "66308c4ac9f6db6c63dfd42093231438ae87993649328bff4d230f58615ddd7e",
+          "source_group": "inat-53689355"
+        },
+        {
+          "file": "03_多视图融合/M07_葛根/葛根_葛叶脉与叶柄_M07_02.jpg",
+          "group_id": "M07",
+          "view": 2,
+          "name": "葛根",
+          "herb_id": "herb_gegen",
+          "app_part": "leaf",
+          "sha256": "f8eea925dd038edff444062e7b4e87fdfab0696c1e4df6241fd702ecc47a8fa8",
+          "source_group": "inat-53689355"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.63,
+      "page_inference_ms": 232,
+      "elapsed_ms": 266,
+      "encoded": 2,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 0.5,
+          "score": 0.51
+        },
+        {
+          "id": "herb_jinyinhua",
+          "weight": 0.5,
+          "score": 0.69
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "03_多视图融合/M08_麻黄/麻黄_植株远景_M08_01.jpg",
+          "group_id": "M08",
+          "view": 1,
+          "name": "麻黄",
+          "herb_id": "herb_mahuang",
+          "app_part": "whole",
+          "sha256": "ea33d6e3a0b650effd3c4db93aa51449be9de959f9a86459c3a8605efd3ec236",
+          "source_group": "inat-362037081"
+        },
+        {
+          "file": "03_多视图融合/M08_麻黄/麻黄_茎与球花_M08_02.jpg",
+          "group_id": "M08",
+          "view": 2,
+          "name": "麻黄",
+          "herb_id": "herb_mahuang",
+          "app_part": "flower",
+          "sha256": "8c27d9a5f04ea7645e069dd6191a6c3fc393bbfaefc6f0bef42221f3c5a2b457",
+          "source_group": "inat-362037081"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.743,
+      "page_inference_ms": 128,
+      "elapsed_ms": 250,
+      "encoded": 2,
+      "views": [
+        {
+          "id": "demo_mint",
+          "weight": 0.5,
+          "score": 0.506
+        },
+        {
+          "id": "herb_jinyinhua",
+          "weight": 0.5,
+          "score": 0.859
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "03_多视图融合/M09_麻黄/麻黄_植株_M09_01.jpg",
+          "group_id": "M09",
+          "view": 1,
+          "name": "麻黄",
+          "herb_id": "herb_mahuang",
+          "app_part": "whole",
+          "sha256": "88e425fc30f858a7e61979e4ad84f0244b195a72119716ef3fd01d8824943b1f",
+          "source_group": "inat-219477427"
+        },
+        {
+          "file": "03_多视图融合/M09_麻黄/麻黄_枝茎近景_M09_02.jpg",
+          "group_id": "M09",
+          "view": 2,
+          "name": "麻黄",
+          "herb_id": "herb_mahuang",
+          "app_part": "stem",
+          "sha256": "8e40d26b615424d8d92917880dadfbe31cebe87da9b357959d7682dbc05e53d8",
+          "source_group": "inat-219477427"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.784,
+      "page_inference_ms": 157,
+      "elapsed_ms": 233,
+      "encoded": 2,
+      "views": [
+        {
+          "id": "demo_mint",
+          "weight": 0.5,
+          "score": 0.592
+        },
+        {
+          "id": "herb_jinyinhua",
+          "weight": 0.5,
+          "score": 0.928
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "03_多视图融合/M10_杏仁/杏仁_杏树嫩叶_M10_01.jpg",
+          "group_id": "M10",
+          "view": 1,
+          "name": "杏仁",
+          "herb_id": "herb_xingren",
+          "app_part": "leaf",
+          "sha256": "f430ef415584d8e76757e61f85b80bd2785291b62179b87e4bcd843afd287c29",
+          "source_group": "inat-324926011"
+        },
+        {
+          "file": "03_多视图融合/M10_杏仁/杏仁_杏树叶柄_M10_02.jpg",
+          "group_id": "M10",
+          "view": 2,
+          "name": "杏仁",
+          "herb_id": "herb_xingren",
+          "app_part": "leaf",
+          "sha256": "f7ae9e278423d6405adaeb2adf3a42025bc1659e8a35e76fe03f24bf69769982",
+          "source_group": "inat-324926011"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.961,
+      "page_inference_ms": 157,
+      "elapsed_ms": 224,
+      "encoded": 2,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 0.5,
+          "score": 0.98
+        },
+        {
+          "id": "herb_jinyinhua",
+          "weight": 0.5,
+          "score": 0.895
+        }
+      ],
+      "error": null
+    }
+  ],
+  "controls": [
+    {
+      "samples": [
+        {
+          "file": "04_甘草对照_不计入炙甘草/甘草_根切片_R01.jpg",
+          "group_id": "R01",
+          "view": 1,
+          "name": "甘草",
+          "herb_id": null,
+          "app_part": "root",
+          "sha256": "3622942869bf1943e4fd23173144bc49edc43e44a9464b39cef071d9fc2c1a4b",
+          "source_group": "commons-151040049"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.988,
+      "page_inference_ms": 179,
+      "elapsed_ms": 230,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.988
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "04_甘草对照_不计入炙甘草/甘草_根状茎与切段_R02.jpg",
+          "group_id": "R02",
+          "view": 1,
+          "name": "甘草",
+          "herb_id": null,
+          "app_part": "root",
+          "sha256": "7bd72eca0465d70db38ac52a32601275f9c3910437bde1e0550c657fbf4c16af",
+          "source_group": "commons-14877454"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.963,
+      "page_inference_ms": 35,
+      "elapsed_ms": 74,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.963
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "04_甘草对照_不计入炙甘草/甘草_花序_R03.jpg",
+          "group_id": "R03",
+          "view": 1,
+          "name": "甘草",
+          "herb_id": null,
+          "app_part": "flower",
+          "sha256": "051528550161143ad9ae13cd52e23989e5f3183681453720670e84c36c5f74ea",
+          "source_group": "inat-333867803"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.994,
+      "page_inference_ms": 53,
+      "elapsed_ms": 128,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.994
+        }
+      ],
+      "error": null
+    },
+    {
+      "samples": [
+        {
+          "file": "04_甘草对照_不计入炙甘草/甘草_果序_R04.jpg",
+          "group_id": "R04",
+          "view": 1,
+          "name": "甘草",
+          "herb_id": null,
+          "app_part": "fruit",
+          "sha256": "08bacff4a71453a0f884e7f81e5b837e9c2313cc6acf5a123013ca96a8e79d8e",
+          "source_group": "inat-397186041"
+        }
+      ],
+      "state": "complete",
+      "top1": "herb_jinyinhua",
+      "score": 0.785,
+      "page_inference_ms": 66,
+      "elapsed_ms": 137,
+      "encoded": 1,
+      "views": [
+        {
+          "id": "herb_jinyinhua",
+          "weight": 1,
+          "score": 0.785
+        }
+      ],
+      "error": null
+    }
+  ],
+  "offline": {
+    "samples": [
+      {
+        "file": "01_已知类别单图/薄荷/薄荷_花序与叶_K01-01.jpg",
+        "group_id": "K01-01",
+        "view": 1,
+        "name": "薄荷",
+        "herb_id": "demo_mint",
+        "app_part": "flower",
+        "sha256": "2c27ffa48ee3dd77c6eecdae6a21cfb4442da7b48e1dd1b2d075b412eb4481ca",
+        "source_group": "inat-86923014"
+      }
+    ],
+    "state": "complete",
+    "top1": "demo_mint",
+    "score": 0.671,
+    "page_inference_ms": 55,
+    "elapsed_ms": 123,
+    "encoded": 1,
+    "views": [
+      {
+        "id": "demo_mint",
+        "weight": 1,
+        "score": 0.671
+      }
+    ],
+    "error": null
+  },
+  "outgoing": [],
+  "scope": {
+    "executed_at_local_date": "2026-12-16",
+    "commit": "61b66c03adeac0acd983814d38251439754cd9b0",
+    "model_version": "4a22631f8b2719b2",
+    "model_classes": [
+      "demo_mint",
+      "herb_jinyinhua"
+    ],
+    "model_assets": {
+      "encoder.onnx": 3948011,
+      "head.onnx": 6374,
+      "ort-wasm-simd-threaded.mjs": 20321,
+      "ort-wasm-simd-threaded.wasm": 11905541,
+      "ort.wasm.min.mjs": 49856
+    },
+    "image_manifest_sha256": "d9e2099ec4e97c258269ac921468412d04d414dbac6ffe53636ec9a54cbba99c",
+    "verified_sample_hashes": 84,
+    "exact_duplicates": [],
+    "exact_training_overlap": [],
+    "cross_partition_source_groups": {},
+    "cloud_upload_allowed": false,
+    "timing_selection": "first 30 known cases in manifest order",
+    "single_view_baseline": "first view for each selected group (manifest order)"
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "checks": [
+    {
+      "id": "upload_without_consent",
+      "actual": 403,
+      "expected": 403,
+      "pass": true
+    },
+    {
+      "id": "invalid_upload",
+      "actual": 415,
+      "expected": 415,
+      "pass": true
+    },
+    {
+      "id": "synthetic_upload",
+      "actual": 201,
+      "expected": 201,
+      "pass": true
+    },
+    {
+      "id": "cloud_without_consent",
+      "actual": 403,
+      "expected": 403,
+      "pass": true
+    },
+    {
+      "id": "controlled_cloud_comparison",
+      "actual": "conflict",
+      "expected": "conflict",
+      "pass": true
+    },
+    {
+      "id": "controlled_separate_candidates",
+      "actual": [
+        "demo_mint",
+        "herb_jinyinhua"
+      ],
+      "expected": [
+        "demo_mint",
+        "herb_jinyinhua"
+      ],
+      "pass": true
+    },
+    {
+      "id": "controlled_per_view_evidence",
+      "actual": [
+        [
+          "f95631ff4b4c4840bf276405e5d39e88",
+          "leaf"
+        ],
+        [
+          "9af16916aa8b4ea6b4f7237fdc618ac7",
+          "flower"
+        ]
+      ],
+      "expected": [
+        [
+          "f95631ff4b4c4840bf276405e5d39e88",
+          "leaf"
+        ],
+        [
+          "9af16916aa8b4ea6b4f7237fdc618ac7",
+          "flower"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "controlled_cloud_timeout",
+      "actual": 504,
+      "expected": 504,
+      "pass": true
+    },
+    {
+      "id": "controlled_need_more_views",
+      "actual": [
+        "need_more_views",
+        "not_comparable",
+        [
+          "whole"
+        ]
+      ],
+      "expected": [
+        "need_more_views",
+        "not_comparable",
+        [
+          "whole"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "controlled_tentative_cannot_bind",
+      "actual": 404,
+      "expected": 404,
+      "pass": true
+    },
+    {
+      "id": "controlled_other_session_cannot_bind",
+      "actual": 404,
+      "expected": 404,
+      "pass": true
+    },
+    {
+      "id": "explicit_first_selection",
+      "actual": {
+        "active_herb_id": "demo_mint",
+        "context_revision": 1
+      },
+      "expected": {
+        "context_revision": 1,
+        "active_herb_id": "demo_mint"
+      },
+      "pass": true
+    },
+    {
+      "id": "explicit_switch",
+      "actual": {
+        "active_herb_id": "herb_guizhi",
+        "context_revision": 2
+      },
+      "expected": {
+        "context_revision": 2,
+        "active_herb_id": "herb_guizhi"
+      },
+      "pass": true
+    },
+    {
+      "id": "stale_revision",
+      "actual": 409,
+      "expected": 409,
+      "pass": true
+    },
+    {
+      "id": "explicit_clear",
+      "actual": {
+        "active_herb_id": null,
+        "context_revision": 3
+      },
+      "expected": {
+        "context_revision": 3,
+        "active_herb_id": null
+      },
+      "pass": true
+    },
+    {
+      "id": "graph_find_source",
+      "actual": [
+        200,
+        {
+          "label": "第 411 页「薄荷」基原段",
+          "anchor": "https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=571"
+        }
+      ],
+      "expected": [
+        200,
+        {
+          "label": "第 411 页「薄荷」基原段",
+          "anchor": "https://www.mohw.gov.tw/dl-71936-0a89f40d-7558-4ab2-8f4b-55e58de6552b.html#page=571"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "formula_normal_empty",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "id": "formula_rejects_personal_query",
+      "actual": 400,
+      "expected": 400,
+      "pass": true
+    },
+    {
+      "id": "rule_filter_empty",
+      "actual": "filter_no_match",
+      "expected": "filter_no_match",
+      "pass": true
+    },
+    {
+      "id": "caution_normal_empty",
+      "actual": "no_record",
+      "expected": "no_record",
+      "pass": true
+    },
+    {
+      "id": "manual_rule_recalculation",
+      "actual": [
+        0.066667,
+        1.0,
+        7.5
+      ],
+      "expected": [
+        0.066667,
+        1.0,
+        7.5
+      ],
+      "pass": true
+    }
+  ],
+  "formula_rule_recalculation": {
+    "n": 30,
+    "n_x": 2,
+    "n_y": 4,
+    "n_xy": 2,
+    "support": 0.066667,
+    "confidence": 1.0,
+    "lift": 7.5,
+    "lhs": [
+      "herb_baizhu"
+    ],
+    "rhs": [
+      "herb_fuling"
+    ],
+    "rule_id": "rule_39cc9e8e0f5031b6"
+  },
+  "cloud_fixture": "本机现制纯色 JPEG 与固定回复",
+  "cloud_trace": "9e82c22d45974c06bee966f9445eb1d5"
+}

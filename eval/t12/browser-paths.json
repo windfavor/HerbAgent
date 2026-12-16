@@ -1,0 +1,67 @@
+{
+  "origin": "http://127.0.0.1:8001",
+  "commit": "61b66c03adeac0acd983814d38251439754cd9b0",
+  "device": "Windows Chrome, mobile viewport",
+  "checks": [
+    {
+      "id": "local_candidate_explicit_binding",
+      "actual": "K01-01",
+      "status": "pass"
+    },
+    {
+      "id": "知识卡",
+      "actual": "薄荷",
+      "status": "pass"
+    },
+    {
+      "id": "知识图谱",
+      "actual": "资料关系",
+      "status": "pass"
+    },
+    {
+      "id": "配伍注意",
+      "actual": "当前资料暂无记录",
+      "status": "pass"
+    },
+    {
+      "id": "鉴别资料",
+      "actual": "暂无资料",
+      "status": "pass"
+    },
+    {
+      "id": "采集季节",
+      "actual": "暂无资料",
+      "status": "pass"
+    },
+    {
+      "id": "既有方剂",
+      "actual": "未找到匹配的既有方剂",
+      "status": "pass"
+    },
+    {
+      "id": "关联规则",
+      "actual": "没有包含所选药材的达标规则",
+      "status": "pass"
+    },
+    {
+      "id": "overall_rules",
+      "actual": 53,
+      "status": "pass"
+    },
+    {
+      "id": "name_lookup",
+      "actual": true,
+      "status": "pass"
+    },
+    {
+      "id": "real_local_chat_and_citation",
+      "actual": true,
+      "status": "pass"
+    },
+    {
+      "id": "clear_chat_and_recognition",
+      "actual": true,
+      "status": "pass"
+    }
+  ]
+}
