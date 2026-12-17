@@ -31,8 +31,18 @@ def file_response(path, *, media_type=None, immutable=False):
 
 
 @router.get("/", include_in_schema=False)
-def onnx_page():
-    return file_response(PAGE, media_type="text/html")
+def recognition_home():
+    return render_recognition_page()
+
+
+def render_recognition_page(*, review=False):
+    page = PAGE.read_text(encoding="utf-8")
+    knowledge = PAGE.with_name("recognition_onnx_knowledge.html").read_text(encoding="utf-8")
+    page = page.replace("<!-- knowledge -->", knowledge)
+    if review:
+        section = PAGE.with_name("recognition_onnx_review.html").read_text(encoding="utf-8")
+        page = page.replace("<!-- developer-review -->", section)
+    return HTMLResponse(page, headers={"Cache-Control": "no-cache"})
 
 
 def developer_review_enabled():
@@ -43,9 +53,9 @@ def developer_review_enabled():
 def onnx_developer_page():
     if not developer_review_enabled():
         raise HTTPException(404)
-    review = PAGE.with_name("recognition_onnx_review.html").read_text(encoding="utf-8")
-    page = PAGE.read_text(encoding="utf-8").replace("<!-- developer-review -->", review)
-    return HTMLResponse(page, headers={"Cache-Control": "no-store"})
+    response = render_recognition_page(review=True)
+    response.headers["Cache-Control"] = "no-store"
+    return response
 
 
 @router.get("/pilot.js", include_in_schema=False)
@@ -55,7 +65,14 @@ def onnx_script():
 
 @router.get("/worker.js", include_in_schema=False)
 def onnx_worker():
-    return file_response(PAGE.with_name("recognition_onnx_worker.js"), media_type="text/javascript")
+    response = file_response(PAGE.with_name("recognition_onnx_worker.js"), media_type="text/javascript")
+    response.headers["Service-Worker-Allowed"] = "/"
+    return response
+
+
+@router.get("/mint-plate.jpg", include_in_schema=False)
+def onnx_mint_plate():
+    return file_response(PAGE.with_name("recognition_mint_plate.jpg"), media_type="image/jpeg")
 
 
 @router.get("/models/manifest.json", include_in_schema=False)

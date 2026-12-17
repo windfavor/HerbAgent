@@ -10,6 +10,7 @@ const addButton = document.querySelector("#add-photo");
 const photoCount = document.querySelector("#photo-count");
 const photoError = document.querySelector("#photo-error");
 const button = document.querySelector("#recognize");
+const resultsPanel = document.querySelector(".results");
 const result = document.querySelector("#result");
 const details = document.querySelector("#details");
 const parts = document.querySelector("#parts");
@@ -33,8 +34,9 @@ const selectedPhotos = [];
 const partNames = Object.fromEntries(Array.from(photoRow.content.querySelectorAll("option"),
   option => [option.value, option.textContent]));
 
-const manifestUrl = new URL("./models/manifest.json", location.href);
-const cacheName = "herbagent-onnx-pilot-v10";
+const recognitionBase = new URL("./", import.meta.url);
+const manifestUrl = new URL("./models/manifest.json", recognitionBase);
+const cacheName = "herbagent-onnx-pilot-v12";
 const modelNames = ["encoder.onnx", "head.onnx"];
 const runtimeNames = ["ort.wasm.min.mjs", "ort-wasm-simd-threaded.mjs", "ort-wasm-simd-threaded.wasm"];
 const assetNames = [...modelNames, ...runtimeNames];
@@ -68,7 +70,7 @@ async function get(url) {
 }
 
 async function verifiedAsset(name, info, base) {
-  const url = new URL(info?.url, location.href);
+  const url = new URL(info?.url, recognitionBase);
   if (url.href !== new URL(name, base).href || !/^[a-f0-9]{64}$/.test(info.sha256)) {
     throw new Error("模型资源地址或哈希无效。");
   }
@@ -81,11 +83,12 @@ async function verifiedAsset(name, info, base) {
 }
 
 async function cacheOffline(assets, manifestResponse) {
-  const workerUrl = new URL("./worker.js?v=10", location.href);
+  const workerUrl = new URL("./worker.js?v=12", recognitionBase);
   const workers = navigator.serviceWorker;
   const usesThisWorker = () => workers.controller?.scriptURL === workerUrl.href;
   if (!usesThisWorker()) {
-    await workers.register(workerUrl, {updateViaCache: "none"});
+    const scope = location.pathname === "/" ? "/" : new URL(".", workerUrl).pathname;
+    await workers.register(workerUrl, {scope, updateViaCache: "none"});
     await new Promise((resolve, reject) => {
       const finish = error => {
         clearTimeout(timer);
@@ -136,7 +139,7 @@ async function loadPilot() {
   )) {
     throw new Error("模型拒识配置无效。");
   }
-  const base = new URL(`./assets/${config.model_version}/`, location.href);
+  const base = new URL(`./assets/${config.model_version}/`, recognitionBase);
   const assets = Object.fromEntries(await Promise.all(
     assetNames.map(async name => [name, await verifiedAsset(name, config.assets[name], base)]),
   ));
@@ -273,6 +276,8 @@ function updatePhotoControls() {
   parts.disabled = busy;
   if (cloudForm) cloudForm.disabled = busy;
   parts.hidden = count === 0;
+  resultsPanel.hidden = count === 0;
+  photoCount.hidden = count === 0;
   photoCount.textContent = `已添加 ${count}/${maxPhotos} 张`;
 }
 
@@ -343,7 +348,7 @@ takePhoto.addEventListener("click", async () => {
   } catch {
     if (request !== cameraRequest) return;
     stopCamera();
-    photoError.textContent = "摄像头暂不可用。请检查浏览器权限，或点「添加照片」选择文件。";
+    photoError.textContent = "摄像头暂不可用。请检查浏览器权限，或点「选择图片」从设备添加。";
   }
 });
 
@@ -456,9 +461,12 @@ button.addEventListener("click", async () => {
     details.textContent = `编码 ${encodedViews.length} 次，模型版本 ${manifest.model_version}，用时 ${elapsed} 毫秒。`;
     if (!candidate) {
       result.dataset.state = "unknown";
-      result.textContent = manifest.rejection
-        ? "无法确认属于当前识别范围。可以补拍同一株的整株、叶或花，或按名称查找。"
-        : "当前模型缺少拒识配置，请切换到已校准的模型版本。";
+      if (manifest.rejection) {
+        result.textContent = "无法确认属于当前识别范围。可以补拍同一株的整株、叶或花。";
+        if (knowledgeSelection) result.textContent += "也可以按名称查找。";
+      } else {
+        result.textContent = "当前模型缺少拒识配置，请切换到已校准的模型版本。";
+      }
       return;
     }
     result.dataset.state = "complete";
@@ -652,6 +660,7 @@ function showKnowledgeSelection(herb) {
 }
 
 function offerKnowledge(container, herbId, origin, recognitionId) {
+  if (!knowledgeSelection) return;
   const slot = document.createElement("div");
   container.append(slot);
   void addKnowledgeAction(slot, herbId, origin, recognitionId);
@@ -697,7 +706,7 @@ async function changeKnowledge(herb, origin, recognitionId) {
   }
 }
 
-clearKnowledge.addEventListener("click", () => changeKnowledge(null, "clear"));
+clearKnowledge?.addEventListener("click", () => changeKnowledge(null, "clear"));
 
 loadPilot().catch(error => {
   status.dataset.state = "error";

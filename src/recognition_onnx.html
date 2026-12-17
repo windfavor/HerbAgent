@@ -3,118 +3,189 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HerbAgent 药材识别</title>
+  <title>HerbAgent · 药材识别</title>
   <style>
-    body { margin: 0; background: #f3f5ef; color: #23322a; font: 16px/1.6 system-ui, sans-serif; }
-    main { max-width: 52rem; margin: auto; padding: 2rem 1rem; }
-    section { background: white; border: 1px solid #d5dfd3; border-radius: 12px; padding: 1.2rem; }
-    h1 { line-height: 1.2; margin-top: 0; } label, input, button { display: block; margin-top: 0.6rem; }
-    [hidden] { display: none; }
-    button { min-height: 44px; background: #254735; color: white; padding: 0.55rem 0.9rem; border: 0; border-radius: 6px; font: inherit; }
-    button:disabled { opacity: 0.6; } output { display: block; margin-top: 0.8rem; }
-    fieldset { margin: 0.8rem 0; border: 1px solid #d5dfd3; border-radius: 6px; }
+    :root {
+      --paper: #f5f0e3;
+      --wash: #eee4d2;
+      --ink: #2c2921;
+      --muted: #665844;
+      --seal: #8f392a;
+      --rule: #c9bda7;
+      --serif: "Songti SC", "Noto Serif SC", SimSun, serif;
+    }
+    *, *::before { box-sizing: border-box; }
+    body { min-height: 100vh; display: flex; flex-direction: column; margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 system-ui, sans-serif; }
+    .shell { width: min(calc(100% - 2 * clamp(1rem, 4.15vw, 5rem)), 110rem); margin-inline: auto; }
+    .masthead { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: clamp(4.5rem, 6.45vw, 7.7rem); border-bottom: 1px solid var(--rule); }
+    .brand { display: inline-flex; align-items: center; gap: clamp(.5rem, 1vw, 1.2rem); font: 700 clamp(1.45rem, 1.97vw, 2.4rem)/1 Georgia, serif; letter-spacing: -.06em; }
+    .seal { display: grid; place-items: center; width: 1.25em; height: 1.52em; border: 1px solid; border-radius: 50%; color: var(--seal); letter-spacing: 0; }
+    .seal-mark { font: 700 .58em/1 var(--serif); }
+    .masthead nav { display: flex; flex-wrap: wrap; gap: .25rem clamp(1rem, 3vw, 3.6rem); font: 700 clamp(.9rem, 1.12vw, 1.35rem)/1.2 var(--serif); }
+    .masthead a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: none; }
+    .masthead a:hover { text-decoration: underline; text-underline-offset: .28em; }
+    main { flex: 1; display: grid; align-content: center; padding-block: clamp(1.5rem, 2.25vw, 2.7rem) clamp(2rem, 4.8vw, 5.7rem); }
+    .recognition-layout { display: grid; grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); align-items: center; }
+    .intro { padding-inline-start: clamp(0px, .85vw, 1rem); min-width: 0; }
+    h1 { margin: 0; font: 700 clamp(3.05rem, 7.6vw, 9.1rem)/1.08 var(--serif); letter-spacing: -.08em; }
+    h1 em { color: var(--seal); font-style: normal; }
+    #photo-help { margin: clamp(1.25rem, 2.35vw, 2.8rem) 0 clamp(1.4rem, 2.4vw, 2.85rem); font: clamp(1rem, 1.4vw, 1.65rem)/1.75 var(--serif); letter-spacing: .03em; color: var(--muted); }
+    .specimen { position: relative; margin: 0; isolation: isolate; background: var(--paper); }
+    .plate { position: relative; display: grid; place-items: center; width: min(100%, 37.55vw, 45rem); margin-inline: auto; }
+    .plate::before { content: ""; position: absolute; width: 82.5%; aspect-ratio: 1; border: 1px solid var(--rule); border-radius: 50%; }
+    .plate img { position: relative; width: 100%; height: auto; mix-blend-mode: multiply; filter: brightness(1.15); }
+    .specimen figcaption { position: absolute; right: 15%; bottom: 3%; display: grid; gap: .18em; text-align: right; color: var(--muted); font-size: clamp(.85rem, 1.22vw, 1.45rem); }
+    .specimen strong { color: var(--ink); font: 700 1.36em/1.3 var(--serif); text-decoration: underline; text-underline-offset: .22em; }
+    .specimen i { font-family: Georgia, serif; }
+    label, input, button { display: block; margin-top: .6rem; }
+    [hidden] { display: none !important; }
+    button { min-height: 44px; padding: .55rem 1rem; border: 1px solid var(--seal); background: var(--seal); color: #fffaf1; font: inherit; font-weight: 650; cursor: pointer; }
+    button:not(:disabled):hover { background: #742e20; color: #fffaf1; }
+    button:disabled { opacity: .64; cursor: default; }
+    button:focus-visible, a:focus-visible, select:focus-visible { outline: 2px solid var(--seal); outline-offset: 3px; }
+    .secondary-button { color: var(--seal); background: transparent; }
+    output { display: block; margin-top: .8rem; font-weight: 650; }
+    fieldset { min-width: 0; margin: .8rem 0; border: 1px solid var(--rule); }
     select { display: block; min-height: 44px; width: 100%; margin-top: 0.2rem; padding: 0.35rem; font: inherit; }
     #photo-list { margin: 0 0 0.3rem; padding-left: 1.4rem; }
-    #photo-list li + li { margin-top: 0.8rem; padding-top: 0.8rem; border-top: 1px solid #d5dfd3; }
+    #photo-list li + li { margin-top: 0.8rem; padding-top: 0.8rem; border-top: 1px solid var(--rule); }
     .photo-card { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 0.75rem; align-items: start; }
-    .photo-preview { width: 100%; height: 9rem; display: block; object-fit: contain; background: #e8eee8; border-radius: 6px; }
-    .photo-preview[hidden] { display: none; }
-    .preview-error { margin: 0; color: #44594c; }
-    .photo-name { font-weight: 600; }
-    .remove-photo { color: #23322a; background: #e8eee8; }
-    .photo-inputs { display: flex; flex-wrap: wrap; gap: 0.65rem; }
-    #photo-count { margin: 0.4rem 0 0; }
-    a { color: #254735; } #details, #parts { overflow-wrap: anywhere; }
-    #views, #details, #cloud-candidates { color: #44594c; }
+    .photo-preview { width: 100%; height: 9rem; display: block; object-fit: contain; background: var(--wash); }
+    .preview-error { margin: 0; color: var(--seal); }
+    .photo-name { font-weight: 600; overflow-wrap: anywhere; }
+    .remove-photo { color: var(--seal); background: transparent; }
+    .photo-inputs { display: flex; flex-wrap: wrap; gap: .65rem; }
+    .photo-inputs button { margin-top: 0; }
+    .hero-actions { gap: .65rem clamp(.65rem, 1.65vw, 2rem); }
+    .hero-actions button { font: 700 clamp(1rem, 1.14vw, 1.35rem)/1.2 var(--serif); padding: clamp(.65rem, 1.2vw, 1.45rem) clamp(.75rem, 1.35vw, 1.65rem); }
+    #take-photo { display: inline-flex; align-items: center; gap: clamp(.55rem, 1.35vw, 1.65rem); }
+    #add-photo { padding-inline: 0; color: var(--ink); border-color: transparent; text-decoration: underline; text-underline-offset: .3em; }
+    #add-photo:hover { color: var(--seal); background: transparent; }
+    #photo-count { margin: .65rem 0 0; color: var(--muted); font-variant-numeric: tabular-nums; }
+    #photo-error { color: var(--seal); }
+    a { color: var(--seal); }
+    #details, #parts { overflow-wrap: anywhere; }
+    #views, #details, #cloud-candidates { color: var(--muted); }
     #camera-panel { margin-top: .75rem; }
-    #camera-video { display: block; aspect-ratio: 4/3; max-height: 20rem; width: 100%; background: #16251c; border-radius: 6px; object-fit: contain; }
+    #camera-video { display: block; aspect-ratio: 4/3; max-height: 20rem; width: 100%; background: var(--ink); object-fit: contain; margin-bottom: .65rem; }
     #local-actions { padding-left: 1.55rem; }
     #local-actions li { margin-block: .5rem; padding: .35rem 0; }
-    .candidate-score { color: #44594c; margin-left: .55rem; font-variant-numeric: tabular-nums; }
-    .results { display: grid; gap: 1rem; margin-top: 1rem; }
+    .candidate-score { color: var(--muted); margin-left: .55rem; font-variant-numeric: tabular-nums; }
+    .results { display: grid; gap: 1rem; margin-top: 1.4rem; border-top: 1px solid var(--rule); padding-top: 1.05rem; }
     .results section { min-width: 0; overflow-wrap: anywhere; }
-    h2 { margin-top: 0; font-size: 1.25rem; }
+    h2 { margin: 0; font: 700 1.45rem/1.35 var(--serif); }
+    #load-status { margin: .4rem 0 .65rem; color: var(--muted); font-size: .9rem; }
+    #load-status[data-state="error"] { color: var(--seal); }
+    #result:empty, #details:empty, #photo-error:empty { margin: 0; }
     .cloud-form { padding: 0; border: 0; margin-inline: 0; min-width: 0; }
     .cloud-form textarea { width: 100%; box-sizing: border-box; font: inherit; }
     .cloud-form input { display: inline; margin-right: 0.35rem; }
     #comparison { font-weight: 600; }
-    #knowledge { margin-top: 1rem; }
+    #knowledge { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
     .knowledge-links { display: flex; flex-wrap: wrap; gap: 0.55rem 1rem; padding: 0; list-style: none; }
     .knowledge-links a { display: inline-flex; align-items: center; min-height: 44px; }
-    @media (min-width: 48rem) { .results:has(.developer-review) { grid-template-columns: 1fr 1fr; align-items: start; } }
+    .safety-note { color: var(--muted); font-size: .875rem; }
+    .footer-note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; border-top: 1px solid var(--rule); padding-block: clamp(.75rem, .9vw, 1.1rem); font: clamp(.8rem, 1vw, 1.15rem)/1.8 var(--serif); color: var(--muted); }
+    @media (max-width: 46rem) {
+      .masthead { min-height: 4.5rem; flex-wrap: wrap; gap: 0 1rem; }
+      .brand { margin-block: .5rem; }
+      .recognition-layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+      h1 { font-size: clamp(3.25rem, 12vw, 5.5rem); }
+      .plate { width: min(100%, 28rem); }
+      .specimen figcaption { right: 4%; bottom: 1%; }
+    }
+    @media (max-width: 24rem) {
+      .masthead nav { column-gap: .65rem; }
+      .photo-card { grid-template-columns: minmax(0, 1fr); }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <h1>药材识别</h1>
-    <section>
-      <p id="photo-help">选择同一种植物或药材的 1–3 张照片。模型在当前浏览器里运行。</p>
-      <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
-      <input id="camera" type="file" accept="image/*" capture="environment" hidden>
-      <div class="photo-inputs">
-        <button id="add-photo" type="button" aria-describedby="photo-help photo-count">添加照片</button>
-        <button id="take-photo" type="button" aria-describedby="photo-help photo-count">拍照添加</button>
-      </div>
-      <div id="camera-panel" hidden>
-        <video id="camera-video" autoplay muted playsinline aria-label="摄像头预览"></video>
-        <div class="photo-inputs">
-          <button id="camera-capture" type="button" disabled>拍摄并添加</button>
-          <button id="camera-close" type="button">关闭摄像头</button>
-        </div>
-      </div>
-      <p id="photo-count" role="status">已添加 0/3 张</p>
-      <p id="photo-error" role="status"></p>
-      <fieldset id="parts" hidden>
-        <legend>已选照片</legend>
-        <ol id="photo-list"></ol>
-      </fieldset>
-      <template id="photo-row">
-        <li>
-          <div class="photo-card">
-            <div>
-              <img class="photo-preview" alt="" decoding="async">
-              <p class="preview-error" role="status" hidden>无法预览，请移除后重选。</p>
-            </div>
-            <div>
-              <span class="photo-name"></span>
-              <label>拍摄部位
-                <select>
-                  <option value="unknown">不确定</option>
-                  <option value="whole">整株</option>
-                  <option value="leaf">叶</option>
-                  <option value="stem">茎</option>
-                  <option value="root">根</option>
-                  <option value="flower">花</option>
-                  <option value="fruit">果实</option>
-                </select>
-              </label>
-              <button class="remove-photo" type="button">移除照片</button>
+  <header class="masthead shell">
+    <a class="brand" href="/" aria-label="HerbAgent 首页"><span class="seal" aria-hidden="true"><span class="seal-mark">草</span></span>HerbAgent</a>
+    <nav aria-label="主导航">
+      <a href="/herbs">药材图鉴</a>
+      <a href="/chat">草药问答</a>
+    </nav>
+  </header>
+  <main class="shell">
+    <div class="recognition-layout">
+      <div class="intro">
+        <h1>一叶，<br>识<em>百草</em>。</h1>
+        <section aria-label="添加识别图片">
+          <p id="photo-help">拍下不认识的草药，查看识别候选，<br>再循着有出处的资料读懂它。</p>
+          <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+          <input id="camera" type="file" accept="image/*" capture="environment" hidden>
+          <div class="photo-inputs hero-actions">
+            <button id="take-photo" type="button" aria-describedby="photo-help">拍照识别<span aria-hidden="true">↗</span></button>
+            <button id="add-photo" class="secondary-button" type="button" aria-describedby="photo-help">选择图片</button>
+          </div>
+          <div id="camera-panel" hidden>
+            <video id="camera-video" autoplay muted playsinline aria-label="摄像头预览"></video>
+            <div class="photo-inputs">
+              <button id="camera-capture" type="button" disabled>拍摄并添加</button>
+              <button id="camera-close" type="button">关闭摄像头</button>
             </div>
           </div>
-        </li>
-      </template>
-    </section>
-    <div class="results">
-      <section aria-labelledby="local-title">
-        <h2 id="local-title">本地识别</h2>
-        <p id="load-status" role="status">正在加载模型…</p>
-        <button id="recognize" type="button" disabled>运行本地识别</button>
-        <output id="result" aria-live="polite"></output>
-        <p id="details"></p>
-        <ol id="local-actions" hidden aria-label="识别候选"></ol>
-        <ul id="views" hidden></ul>
-      </section>
-      <!-- developer-review -->
+          <p id="photo-count" role="status" hidden></p>
+          <p id="photo-error" role="status"></p>
+          <fieldset id="parts" hidden>
+            <legend>已选照片</legend>
+            <ol id="photo-list"></ol>
+          </fieldset>
+          <template id="photo-row">
+            <li>
+              <div class="photo-card">
+                <div>
+                  <img class="photo-preview" alt="" decoding="async">
+                  <p class="preview-error" role="status" hidden>无法预览，请移除后重选。</p>
+                </div>
+                <div>
+                  <span class="photo-name"></span>
+                  <label>拍摄部位
+                    <select>
+                      <option value="unknown">不确定</option>
+                      <option value="whole">整株</option>
+                      <option value="leaf">叶</option>
+                      <option value="stem">茎</option>
+                      <option value="root">根</option>
+                      <option value="flower">花</option>
+                      <option value="fruit">果实</option>
+                    </select>
+                  </label>
+                  <button class="remove-photo" type="button">移除照片</button>
+                </div>
+              </div>
+            </li>
+          </template>
+        </section>
+        <div class="results" hidden>
+          <section aria-labelledby="local-title">
+            <h2 id="local-title">本地识别</h2>
+            <p id="load-status" role="status">正在加载模型…</p>
+            <button id="recognize" class="secondary-button" type="button" disabled>开始识别</button>
+            <output id="result" aria-live="polite"></output>
+            <p id="details"></p>
+            <ol id="local-actions" hidden aria-label="识别候选"></ol>
+            <ul id="views" hidden></ul>
+            <p class="safety-note">识别结果仅供参考，请勿据此判断药材真伪或食用安全。</p>
+          </section>
+          <!-- developer-review -->
+          <!-- knowledge -->
+        </div>
+      </div>
+      <figure class="specimen">
+        <div class="plate">
+          <img src="/demo/onnx/mint-plate.jpg" width="1050" height="1050" alt="薄荷枝条的植物示意插图" fetchpriority="high">
+        </div>
+        <figcaption><strong>薄荷</strong><i lang="la">Mentha canadensis</i></figcaption>
+      </figure>
     </div>
-    <section id="knowledge" aria-labelledby="knowledge-title">
-      <h2 id="knowledge-title">药材知识</h2>
-      <p id="knowledge-selection">请从识别候选中选择，或按名称查找。</p>
-      <ul id="knowledge-links" class="knowledge-links" hidden></ul>
-      <p id="knowledge-feedback" role="status"></p>
-      <a href="/herbs">按名称或别名查找药材</a>
-      <button id="clear-knowledge" type="button" hidden>清除当前药材</button>
-    </section>
   </main>
-  <script type="module" src="./pilot.js?v=10"></script>
+  <footer class="footer-note shell">
+    <span>中草药识别与知识科普</span>
+    <span>植物插图为示意</span>
+  </footer>
+  <script type="module" src="/demo/onnx/pilot.js?v=12"></script>
 </body>
 </html>
