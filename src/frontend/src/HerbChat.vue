@@ -152,6 +152,13 @@ async function chooseSuggestion(id) {
   }
 }
 
+function handleComposerEnter(event) {
+  if (event.shiftKey || event.isComposing || event.keyCode === 229) return
+
+  event.preventDefault()
+  if (!event.repeat) ask()
+}
+
 async function ask() {
   const text = question.value.trim()
   if (!text || sending.value || changing.value || loadingCardHerb.value) return
@@ -252,7 +259,7 @@ onBeforeUnmount(() => {
     <form class="compose b-panel" @submit.prevent="ask">
       <p class="b-muted usage">{{ usageNotice }}</p>
       <label for="chat-question">你的问题</label>
-      <textarea id="chat-question" ref="composer" v-model="question" maxlength="1000" rows="1" :disabled="sending" placeholder="例如：桂枝的性味与归经是什么？"></textarea>
+      <textarea id="chat-question" ref="composer" v-model="question" maxlength="1000" rows="1" :disabled="sending" @keydown.enter="handleComposerEnter" placeholder="例如：桂枝的性味与归经是什么？"></textarea>
       <div class="row">
         <p v-if="feedback" role="alert">{{ feedback }}</p>
         <button type="submit" :disabled="sending || changing || loadingCardHerb || !question.trim()">{{ feedback ? '重试发送' : '发送' }}</button>
