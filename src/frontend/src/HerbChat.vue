@@ -17,6 +17,7 @@ const turns = ref([])
 const feedback = ref('')
 const sending = ref(false)
 const changing = ref(false)
+const loadingCardHerb = ref(Boolean(suggestion.value))
 const transcript = ref(null)
 const submitted = ref('')
 const viewportHeight = ref('')
@@ -46,6 +47,7 @@ function fitKeyboard() {
 onMounted(() => {
   viewport?.addEventListener('resize', fitKeyboard)
   resizeComposer()
+  if (suggestion.value) chooseSuggestion(suggestion.value)
 })
 watch([() => turns.value.length, submitted, feedback], scrollToLatest, { flush: 'post' })
 watch(question, async () => {
@@ -55,6 +57,7 @@ watch(question, async () => {
 })
 let opening
 let searchController
+let cardController
 let pendingTurn
 
 async function fetchData(path, options) {
@@ -133,19 +136,25 @@ async function change(item) {
   }
 }
 
-async function chooseSuggestion() {
+async function chooseSuggestion(id) {
+  cardController?.abort()
+  const controller = new AbortController()
+  cardController = controller
+  loadingCardHerb.value = true
   feedback.value = ''
   try {
-    const data = await fetchData('/herbs/' + encodeURIComponent(suggestion.value))
-    await change(data)
+    const data = await fetchData('/herbs/' + encodeURIComponent(id), { signal: controller.signal })
+    if (!controller.signal.aborted) await change(data)
   } catch {
-    feedback.value = '无法载入该药材，请按名称查询。'
+    if (!controller.signal.aborted) feedback.value = '无法载入该药材，请按名称查询。'
+  } finally {
+    if (cardController === controller) loadingCardHerb.value = false
   }
 }
 
 async function ask() {
   const text = question.value.trim()
-  if (!text || sending.value || changing.value) return
+  if (!text || sending.value || changing.value || loadingCardHerb.value) return
   feedback.value = ''
   sending.value = true
   submitted.value = text
@@ -176,30 +185,28 @@ async function ask() {
 
 onBeforeUnmount(() => {
   searchController?.abort()
+  cardController?.abort()
   viewport?.removeEventListener('resize', fitKeyboard)
 })
 </script>
 
 <template>
   <main class="b-page chat" :style="viewportHeight ? { height: viewportHeight } : undefined">
-    <header class="b-heading chat-header">
+    <header class="b-heading chat-header" @keydown.esc="menuOpen = false">
       <h1>古籍问答</h1>
-      <button class="menu-toggle" type="button" aria-controls="chat-menu" :aria-expanded="menuOpen" @click="menuOpen = !menuOpen">菜单</button>
-    </header>
-    <aside id="chat-menu" class="chat-sidebar" :class="{ 'menu-open': menuOpen }">
-
-      <nav class="b-actions">
-      <RouterLink to="/">返回首页</RouterLink>
-      <RouterLink :to="{ name: 'herb-directory' }">本草阁</RouterLink>
-      <RouterLink :to="{ name: 'herb-card', params: { herbId: session?.active_herb_id || 'demo_mint' } }">药材知识卡</RouterLink>
+      <nav class="chat-actions" aria-label="问答导航">
+        <RouterLink to="/">返回首页</RouterLink>
+        <RouterLink :to="{ name: 'herb-directory' }">本草阁</RouterLink>
+        <RouterLink :to="{ name: 'herb-card', params: { herbId: session?.active_herb_id || suggestion || 'demo_mint' } }">药材知识卡</RouterLink>
+        <button type="button" aria-controls="chat-menu" :aria-expanded="menuOpen" :disabled="loadingCardHerb || changing" @click="menuOpen = !menuOpen">
+          {{ loadingCardHerb ? '正在载入药材…' : activeName ? '药材 · ' + activeName : '选择药材' }}
+        </button>
       </nav>
-    <section class="b-panel context" aria-label="当前药材">
-      <p>当前药材 · {{ activeName || '未选择' }}</p>
-      <div class="row">
-
-        <button v-if="activeName || turns.length" type="button" :disabled="changing" @click="change(null)">{{ activeName ? '清除药材' : '清除追问上下文' }}</button>
-        <button v-if="!activeName && suggestion" type="button" :disabled="changing" @click="chooseSuggestion">选择知识卡中的药材</button>
-      </div>
+      <section v-show="menuOpen" id="chat-menu" class="b-panel context" aria-label="当前药材">
+        <p>当前药材 · {{ activeName || '未选择' }}</p>
+        <button v-if="activeName || turns.length" type="button" :disabled="changing" @click="change(null)">
+          {{ activeName ? '清除药材' : '清除追问上下文' }}
+        </button>
       <form role="search" @submit.prevent="search">
         <label for="chat-herb">查找药材</label>
         <div class="row">
@@ -215,8 +222,8 @@ onBeforeUnmount(() => {
           </button>
         </li>
       </ul>
-    </section>
-    </aside>
+      </section>
+    </header>
     <section ref="transcript" @scroll.passive="rememberScroll" class="turns" aria-label="对话" role="log" tabindex="0">
       <article v-for="turn in turns" :key="turn.key">
         <p class="question">{{ turn.question }}</p>
@@ -248,40 +255,37 @@ onBeforeUnmount(() => {
       <textarea id="chat-question" ref="composer" v-model="question" maxlength="1000" rows="1" :disabled="sending" placeholder="例如：桂枝的性味与归经是什么？"></textarea>
       <div class="row">
         <p v-if="feedback" role="alert">{{ feedback }}</p>
-        <button type="submit" :disabled="sending || changing || !question.trim()">{{ feedback ? '重试发送' : '发送' }}</button>
+        <button type="submit" :disabled="sending || changing || loadingCardHerb || !question.trim()">{{ feedback ? '重试发送' : '发送' }}</button>
       </div>
     </form>
   </main>
 </template>
 
 <style scoped>
-.chat { position: relative; max-width: 76rem; height: 100dvh; min-height: 0; display: grid; grid-template-columns: minmax(13rem, 17rem) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: .5rem 1rem; padding-bottom: max(.45rem, env(safe-area-inset-bottom)); overflow: hidden; }
-.chat-header { grid-column: 2; margin: 0; padding-bottom: .25rem; display: flex; align-items: center; justify-content: space-between; }
+.chat { max-width: 76rem; height: 100dvh; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: .5rem; padding-bottom: max(.45rem, env(safe-area-inset-bottom)); overflow: hidden; }
+.chat-header { position: relative; margin: 0; padding-bottom: .45rem; display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .85rem; }
 .chat-header h1 { margin: .1rem 0; }
-.chat-sidebar { grid-column: 1; grid-row: 1 / -1; overflow: auto; padding: .65rem; background: var(--b-tan); border-radius: .65rem; }
-.chat-sidebar nav { display: grid; gap: 0; margin-bottom: .5rem; }
+.chat-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem; }
+.chat-actions a { display: inline-flex; align-items: center; min-height: 44px; padding: .35rem .6rem; border: 1px solid #907e67; border-radius: .5rem; background: var(--b-wood); color: var(--b-surface); text-decoration: none; box-sizing: border-box; }
+.context { position: absolute; top: 100%; left: 0; z-index: 2; width: min(100%, 22rem); box-sizing: border-box; max-height: 45dvh; overflow: auto; box-shadow: 0 4px 16px #654b3640; }
 .context p { margin-block: .25rem .5rem; }
 .context input { width: 100%; }
-.menu-toggle { display: none; }
-.turns { grid-column: 2; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: .25rem .2rem; scroll-padding-block: 1rem; }
+.turns { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: .25rem .2rem; scroll-padding-block: 1rem; }
 .question, .answer { width: fit-content; max-width: min(94%, 42rem); box-sizing: border-box; margin-block: .35rem .7rem; }
 .question { margin-inline-start: auto; border-radius: .75rem .75rem .15rem .75rem; padding: .6rem .8rem; background: var(--b-green); color: white; white-space: pre-wrap; }
 .answer { border-radius: .75rem .75rem .75rem .15rem; }
 .answer-text { margin: 0; white-space: pre-wrap; }
 .answer h3 { font-size: .9rem; margin-bottom: .25rem; }
-.compose { grid-column: 2; padding: .5rem .75rem; }
+.compose { padding: .5rem .75rem; }
 .usage { margin: 0; }
 label { display: block; font-weight: 600; }
 .row { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
 .row input { flex: 1; }
 .compose .row { justify-content: flex-end; }
 .compose textarea { width: 100%; resize: none; max-height: min(22dvh, 9rem); overflow-y: auto; }
-@media (max-width: 680px) {
-  .chat { grid-template-columns: minmax(0, 1fr); padding-top: .5rem; }
-  .chat-header, .turns, .compose { grid-column: 1; }
-  .menu-toggle { display: block; }
-  .chat-sidebar { display: none; position: absolute; inset: 4rem .85rem auto; max-height: calc(100% - 5rem); z-index: 2; box-shadow: 0 4px 16px #654b3640; }
-  .chat-sidebar.menu-open { display: block; }
+@media (max-width: 480px) {
+  .chat { padding-top: .5rem; }
+  .chat-actions :is(a, button) { font-size: .875rem; padding-inline: .45rem; }
 }
 .compose [role=alert] { flex: 1; margin: 0; }
 

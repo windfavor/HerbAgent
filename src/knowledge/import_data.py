@@ -27,7 +27,7 @@ def import_data(database: Path) -> None:
         import_expansion(connection)
         graph_seed = "\n".join(
             (PROJECT_ROOT / "data" / "graph" / name).read_text(encoding="utf-8")
-            for name in ("t07.sql", "card-enrichment.sql")
+            for name in ("t07.sql", "card-enrichment.sql", "directory-enrichment.sql")
         )
         # execute statements on the open transaction; executescript would commit it.
         statement = ""

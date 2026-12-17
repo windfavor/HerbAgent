@@ -63,6 +63,22 @@ class FormulaIntegration(unittest.TestCase):
         self.response("formulas", 400, "INVALID_ARGUMENT", question="新增一个方子")
         self.response("formulas", 400, "INVALID_ARGUMENT", limit=11)
 
+    def test_graph_exploration_from_formula_and_empty_entity(self):
+        root = self.response("graph", herb_id="herb_renshen", max_hops=1)
+        formula = next(node for node in root["nodes"] if node["label"] == "白虎加人参汤")
+        branch = self.response("graph/nodes/" + formula["id"], max_hops=1)
+        nodes = {node["id"] for node in branch["nodes"]}
+        self.assertEqual(len(nodes), len(branch["nodes"]))
+        self.assertTrue({"herb_renshen", "herb_shigao", "herb_jingmi"} <= nodes)
+        for edge in branch["edges"]:
+            self.assertEqual(edge["from_id"], formula["id"])
+            self.assertEqual(edge["type"], "CONTAINS")
+            self.assertTrue(edge["sources"])
+        expanded = self.response("graph/nodes/" + formula["id"], max_hops=2)
+        self.assertGreater(len(expanded["nodes"]), len(nodes))
+        self.assertEqual(self.response("graph/nodes/tw_thp4_2021")["edges"], [])
+        self.response("graph/nodes/unknown", 404, "NOT_FOUND")
+
     def test_rule_counts_filter_and_empty_results(self):
         result = self.response("association-rules", limit=100)
         self.assertEqual(result["n_transactions"], 30)
