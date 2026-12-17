@@ -9,7 +9,7 @@ from fastapi.routing import APIRoute
 
 from .catalog import load_cautions, load_source, lookup_herbs, normalize_name
 from .database import find_herb, graph_version, load_herb_card, read_knowledge
-from .graph import walk_graph
+from .graph import nodes_for, placeholders, walk_graph
 
 logger = logging.getLogger(__name__)
 
@@ -87,6 +87,26 @@ def get_herb(request: Request, herb_id: str):
     if herb is None:
         raise not_found()
     return success(request, herb)
+
+
+@router.get("/graph/nodes/{node_id}")
+def explore_graph_node(request: Request, node_id: str, max_hops: int = Query(1, ge=1, le=2)):
+    checked_query(request, "max_hops")
+    with read_knowledge() as db:
+        version = graph_version(db)
+        if not nodes_for(db, {node_id}):
+            raise not_found("未找到该图谱节点")
+        graph = walk_graph(db, node_id, max_hops)
+        taxa = [node for node in graph["nodes"] if node["type"] == "Taxon"]
+        if taxa:
+            marks = placeholders(taxa)
+            scientific_names = dict(db.execute(
+                f"SELECT taxon_id, scientific_name FROM taxa WHERE taxon_id IN ({marks})",
+                [node["id"] for node in taxa],
+            ).fetchall())
+            for node in taxa:
+                node["scientific_name"] = scientific_names.get(node["id"])
+        return success(request, {"graph_version": version, **graph})
 
 
 @router.get("/graph")

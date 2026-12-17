@@ -1,10 +1,9 @@
 <script setup>
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref } from 'vue'
 
 const items = ref([])
 const state = ref('loading')
 const query = ref('')
-const visible = ref(24)
 let pending
 
 const matches = computed(() => {
@@ -13,7 +12,6 @@ const matches = computed(() => {
     name => name.normalize('NFKC').toLowerCase().includes(term),
   ))
 })
-watch(query, () => { visible.value = 24 })
 
 async function load() {
   pending?.abort()
@@ -51,13 +49,12 @@ onBeforeUnmount(() => pending?.abort())
       <template v-else>
         <p role="status">找到 {{ matches.length }} 味药材</p>
         <ul class="cabinet" aria-label="药材目录">
-          <li v-for="item in matches.slice(0, visible)" :key="item.herb_id">
+          <li v-for="item in matches" :key="item.herb_id">
             <RouterLink :to="{ name: 'herb-card', params: { herbId: item.herb_id } }">
               <span>{{ item.name }}</span>
             </RouterLink>
           </li>
         </ul>
-        <button v-if="matches.length > visible" type="button" @click="visible += 24">显示更多药材</button>
       </template>
     </template>
   </main>

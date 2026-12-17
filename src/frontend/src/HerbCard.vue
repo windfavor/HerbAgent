@@ -1,9 +1,8 @@
 <script setup>
 import { usageNotice } from './usageNotice.js'
-import { nextTick, ref, watch } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import SourceLinks from './SourceLinks.vue'
-import HerbLookup from './HerbLookup.vue'
 import HerbGraph from './HerbGraph.vue'
 
 const props = defineProps({
@@ -25,12 +24,20 @@ const factSections = [
 ]
 
 function medicinalPart(partId) {
-  if (!partId) return '暂无资料'
-  return herb.value.origins.find((origin) => origin.part_id === partId)?.medicinal_part ?? '暂无资料'
+  return partId ? herb.value.origins.find((origin) => origin.part_id === partId)?.medicinal_part : undefined
 }
 
-function factsFor(field) {
-  return herb.value.facts.filter((fact) => fact.field === field)
+const supportedSections = computed(() => factSections.map(([field, title]) => ({
+  field, title, facts: herb.value?.facts.filter(fact => fact.field === field) ?? [],
+})).filter(section => section.facts.length))
+
+function harvestDetails(fact) {
+  const part = medicinalPart(fact.value.part_id)
+  return [
+    part && '部位：' + part,
+    fact.value.season && '季节：' + fact.value.season,
+    fact.value.region && '地区：' + fact.value.region,
+  ].filter(Boolean).join(' · ')
 }
 
 
@@ -89,7 +96,6 @@ watch([status, () => route.hash], async ([cardStatus, hash]) => {
       <a href="/demo/onnx/">返回识别</a>
       <RouterLink :to="{ name: 'herb-directory' }">本草阁</RouterLink>
     </nav>
-    <HerbLookup />
     <template v-if="status === 'ready'">
       <header class="b-heading">
       <h1>{{ herb.name }}</h1>
@@ -99,33 +105,35 @@ watch([status, () => route.hash], async ([cardStatus, hash]) => {
       <RouterLink :to="{ name: 'formulas', query: { herb_id: herb.herb_id } }">既有方剂</RouterLink>
       <RouterLink :to="{ name: 'association-rules', query: { herb_id: herb.herb_id } }">关联规则</RouterLink>
       <a href="#knowledge-graph">知识图谱</a>
-      <a href="#cautions">配伍注意</a>
+      <a v-if="cautions?.facts.length" href="#cautions">配伍注意</a>
       </div>
       <p class="notice b-muted">{{ usageNotice }}</p>
       <p v-if="herb.graph_version === 'demo'" class="demo">联调样例</p>
             </header>
-      <section class="b-panel"><h2>药材别名</h2>
-      <p>{{ herb.aliases.join('、') || '暂无资料' }}</p></section>
-      <section class="b-panel">
+      <section v-if="herb.aliases.length" class="b-panel"><h2>药材别名</h2>
+      <p>{{ herb.aliases.join('、') }}</p></section>
+      <section v-if="herb.origins.length" class="b-panel">
         <h2>基原与药用部位</h2>
-        <p v-if="!herb.origins.length">暂无资料</p>
         <div v-for="origin in herb.origins" :key="JSON.stringify(origin)">
           <dl>
-            <dt>基原植物</dt>
+            <dt>基原</dt>
             <dd>{{ origin.botanical_name }} <i v-if="origin.scientific_name">{{ origin.scientific_name }}</i></dd>
-            <dt>药用部位</dt>
-            <dd>{{ origin.medicinal_part ?? '暂无资料' }}</dd>
-            <dt>药材形态</dt>
-            <dd>{{ materialStates[origin.material_state] ?? '暂无资料' }}</dd>
+            <template v-if="origin.medicinal_part">
+              <dt>药用部位</dt>
+              <dd>{{ origin.medicinal_part }}</dd>
+            </template>
+            <template v-if="materialStates[origin.material_state]">
+              <dt>药材形态</dt>
+              <dd>{{ materialStates[origin.material_state] }}</dd>
+            </template>
           </dl>
           <p v-if="origin.scope">{{ origin.scope }}</p>
           <SourceLinks :sources="origin.sources" />
         </div>
       </section>
-      <section id="cautions" class="b-panel">
+      <section v-if="cautions?.facts.length || cautionsStatus === 'error'" id="cautions" class="b-panel">
         <h2>配伍注意</h2>
-        <p v-if="cautionsStatus === 'loading'" role="status">正在查询配伍资料…</p>
-        <p v-else-if="cautionsStatus === 'error'" role="alert">配伍资料暂不可用，请刷新重试。</p>
+        <p v-if="cautionsStatus === 'error'" role="alert">配伍资料暂不可用，请刷新重试。</p>
         <template v-else>
           <p>{{ cautions.notice }}</p>
           <div v-for="fact in cautions.facts" :key="fact.fact_id">
@@ -135,19 +143,16 @@ watch([status, () => route.hash], async ([cardStatus, hash]) => {
           </div>
         </template>
       </section>
-      <section v-for="[field, title] in factSections" :id="field" :key="field" class="b-panel">
+      <section v-for="{ field, title, facts } in supportedSections" :id="field" :key="field" class="b-panel">
         <h2>{{ title }}</h2>
-        <p v-if="!factsFor(field).length">暂无资料</p>
-        <div v-for="fact in factsFor(field)" :key="fact.fact_id">
+        <div v-for="fact in facts" :key="fact.fact_id">
           <p>{{ fact.value.text }}</p>
           <p v-if="fact.value.scope">资料范围：{{ fact.value.scope }}</p>
-          <p v-if="fact.field === 'authenticity_guide'">资料形态：{{ materialStates[fact.value.material_state] ?? '暂无资料' }}</p>
+          <p v-if="fact.field === 'authenticity_guide' && materialStates[fact.value.material_state]">资料形态：{{ materialStates[fact.value.material_state] }}</p>
           <ul v-if="fact.value.observable_features?.length">
             <li v-for="feature in fact.value.observable_features" :key="feature">{{ feature }}</li>
           </ul>
-          <p v-if="fact.field === 'harvest_season'">
-            部位：{{ medicinalPart(fact.value.part_id) }} · 季节：{{ fact.value.season ?? '暂无资料' }} · 地区：{{ fact.value.region ?? '暂无资料' }}
-          </p>
+          <p v-if="fact.field === 'harvest_season' && harvestDetails(fact)">{{ harvestDetails(fact) }}</p>
           <SourceLinks :sources="fact.sources" />
         </div>
       </section>

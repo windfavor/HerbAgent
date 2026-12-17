@@ -212,7 +212,7 @@ def retrieve_evidence(question: str, herb_id: str | None, topic: str | None, ver
                 scientific = f"（{row['scientific_name']}）" if row["scientific_name"] else ""
                 part = f"，药用部位为{row['medicinal_part']}" if row["medicinal_part"] else ""
                 shape = {"fresh": "鲜品", "dried": "干燥品", "processed": "加工品"}.get(row["material_state"])
-                text = f"资料列出的基原植物为{name}{scientific}{part}"
+                text = f"资料列出的基原为{name}{scientific}{part}"
                 if shape:
                     text += f"，记载的药材形态为{shape}"
                 if row["scope"]:
